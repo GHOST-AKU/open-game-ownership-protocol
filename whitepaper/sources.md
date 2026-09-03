@@ -1,0 +1,148 @@
+# Open License Protocol 资料来源与证据用途
+
+访问日期统一为 2026-09-03。本文件记录正文重要外部论断的证据边界；协议结构、状态机和分层方式属于本文提案，不应被误写成来源已经证明的事实。
+
+## 技术标准
+
+### ERC-721: Non-Fungible Token Standard
+
+- 发布方：Ethereum Improvement Proposals
+- 年份：2018
+- URL：https://eips.ethereum.org/EIPS/eip-721
+- 支持：`ownerOf`、转移、授权和元数据接口可作为一证一权的 EVM 参考底座。
+- 限制：ERC-721 只表达 token 控制关系，不自动规定软件许可证的法律内容、设备激活或退款规则。
+
+### ERC-1155: Multi Token Standard
+
+- 发布方：Ethereum Improvement Proposals
+- 年份：2018
+- URL：https://eips.ethereum.org/EIPS/eip-1155
+- 支持：同一合约容纳多种 token 类型、批量余额查询和批量转移，可作为规模化发行的替代参考。
+- 限制：同一 token 类型的份额通常彼此可替代，不天然提供每一份许可证的独立来源链。
+
+### EIP-712: Typed Structured Data Hashing and Signing
+
+- 发布方：Ethereum Improvement Proposals
+- 年份：2017
+- URL：https://eips.ethereum.org/EIPS/eip-712
+- 支持：为钱包挑战、设备授权和域分隔提供可读的结构化签名格式；规范同时提醒实现者处理重放和抢跑风险。
+
+### ERC-1271: Standard Signature Validation Method for Contracts
+
+- 发布方：Ethereum Improvement Proposals
+- 年份：2018
+- URL：https://eips.ethereum.org/EIPS/eip-1271
+- 支持：软件验证器不能只支持普通外部账户签名，还应允许智能合约钱包用 `isValidSignature` 表达有效授权。
+
+### ERC-4337: Account Abstraction Using Alt Mempool
+
+- 发布方：Ethereum Improvement Proposals
+- 年份：2021，持续演进
+- URL：https://eips.ethereum.org/EIPS/eip-4337
+- 支持：智能账户可以采用自定义签名、多签、恢复和代付费逻辑，说明“自托管必然只有一把不可恢复私钥”并非唯一 UX。
+- 限制：具体钱包实现、升级和恢复政策仍会引入各自的信任与安全边界。
+
+### Web Authentication Level 3
+
+- 发布方：W3C
+- 状态：2026-05-26 Candidate Recommendation Snapshot
+- URL：https://www.w3.org/TR/webauthn-3/
+- 支持：认证器生成并保存公私钥，私钥不暴露给依赖方；本地用户验证可以保护密钥操作。
+- 限制：WebAuthn 凭证按 relying party 范围隔离，因此本文借用的是“本地认证解锁密钥”的安全模式，而不是声称一个网站凭证天然成为全局链上身份。
+
+## 法律与公共政策
+
+### UsedSoft GmbH v. Oracle International Corp., C-128/11
+
+- 机构：欧盟法院
+- 日期：2012-07-03
+- URL：https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62011CJ0128
+- 支持：在该案所涉永久软件许可与下载安排下，欧盟法院认可特定条件下发行权用尽，并要求原取得者在转让后使自己的副本不可用。
+- 限制：判决条件具体，不能推广成“所有数字内容或所有司法辖区都允许自由转售”。
+
+### Vernor v. Autodesk, Inc., 621 F.3d 1102
+
+- 机构：美国第九巡回上诉法院
+- 日期：2010-09-10
+- URL：https://cdn.ca9.uscourts.gov/datastore/opinions/2010/09/10/09-35969.pdf
+- 支持：美国法下“特定副本的所有人”与仅获许可者的区分会影响首次销售原则和软件必要步骤抗辩的适用。
+- 限制：这是第九巡回区判例，且法律结论取决于交易与许可条款。
+
+### Capitol Records, LLC v. ReDigi Inc., 910 F.3d 649
+
+- 机构：美国第二巡回上诉法院
+- 日期：2018-12-12
+- URL：https://law.justia.com/cases/federal/appellate-courts/ca2/16-2321/16-2321-2018-12-12.html
+- 支持：数字文件传送即使设计为一进一出，也可能产生新的复制行为；链上转移许可证不能自动解决文件复制的版权问题。
+- 限制：案件对象为数字音乐文件，不是本文协议的预先裁定。
+
+### Software-Enabled Consumer Products
+
+- 发布方：美国版权局
+- 日期：2016-12-15
+- URL：https://www.copyright.gov/policy/software/software-full-report.pdf
+- 支持：美国版权局系统梳理了软件“所有”与“许可”、首次销售、维修和互操作问题，并指出第 109 与 117 条中的关键门槛是是否属于特定副本的所有人。
+
+### Directive (EU) 2019/770
+
+- 发布方：欧洲议会与欧盟理事会
+- 日期：2019-05-20
+- URL：https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770
+- 支持：欧盟数字内容与数字服务合同存在交付、符合性、救济和修改等消费者保护义务，协议不能把退款与持续合规简化为一次链上交易。
+
+### Stop Destroying Videogames - Commission Communication
+
+- 发布方：欧盟委员会
+- 日期：2026-07-09
+- URL：https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026XC03601
+- 支持：停止服务器支持导致已售或已许可游戏失去可玩性，已经形成明确的消费者和产业政策问题；欧盟委员会计划在 2026 年底前推动行业与消费者对话。
+- 限制：委员会当时没有提出强制保持可玩性的立法义务，因此不能表述为欧盟已经确立永久可玩权。
+
+### 37 C.F.R. Section 201.40
+
+- 发布方：美国版权局
+- 当前规则来源：2024 年第九轮 Section 1201 程序
+- URL：https://www.copyright.gov/title37/201/37cfr201-40.html
+- 支持：现行临时豁免对因外部认证服务器停止而无法游玩的特定游戏提供有限的规避空间，也承认保存机构的特定保存需求。
+- 限制：豁免对象、主体、用途和地点受到限制，不等于一般消费者获得无条件破解权。
+
+## 实证研究与经济环境
+
+### Revenue Effects of Denuvo Digital Rights Management on PC Video Games
+
+- 作者：William M. Volckmann II
+- 期刊：Entertainment Computing 52 (2025), 100885
+- DOI：https://doi.org/10.1016/j.entcom.2024.100885
+- 支持：研究利用 Denuvo 被破解时间差异估计收入影响，报告快速破解与较大的收入损失相关，而保护持续约 12 周后长期继续使用 Denuvo 的边际理由减弱。
+- 限制：样本、模型设定与未观测混杂决定了估计外推范围；本文仅用其支持“延迟而非永久消灭破解”的目标，不把单一估计当作所有游戏的固定比例。
+
+### International VAT/GST Guidelines
+
+- 发布方：OECD
+- 年份：2017
+- DOI：https://doi.org/10.1787/9789264271401-en
+- 支持：跨境 B2C 服务和无形产品通常围绕消费者通常居所确定征税地；在线软件、数字内容和在线游戏属于指南讨论的远程供应示例。
+- 限制：OECD 指南不是每一司法辖区直接适用的税法，实施细节必须按地区验证。
+
+### itch.io - Accepting Payments and Getting Paid
+
+- 发布方：itch.io
+- URL：https://itch.io/docs/creators/payments
+- 支持：平台费用、支付处理、退款、拒付、VAT 与 Merchant of Record 角色是可分解的成本项；开放分成说明平台模式并非只有统一抽成。
+- 限制：条款和费率会变化，正文只作带日期示例。
+
+### Epic Games Store Distribution
+
+- 发布方：Epic Games
+- URL：https://store.epicgames.com/distribution
+- 支持：截至访问日，Epic 官方页面列出分层后的 88/12 标准收入分成，并同时强调全球支付、愿望单、成就和促销等平台服务。
+- 限制：商业条款可能变化，不作为协议成立的前提。
+
+### Cloudflare R2 Pricing
+
+- 发布方：Cloudflare
+- 更新时间：2026-08-07
+- URL：https://developers.cloudflare.com/r2/pricing/
+- 支持：截至访问日，R2 对直接出站不收数据传输费，同时对存储、操作和特定检索计费，说明纯下载带宽可以很低但并非全部运营成本。
+- 限制：单一供应商价格不能代表所有地区、性能层级和供应商锁定成本。
+
