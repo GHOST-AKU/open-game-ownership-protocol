@@ -1,7 +1,8 @@
 tmp/
+__pycache__/
+*.pyc
 whitepaper/*.aux
 whitepaper/*.log
 whitepaper/*.out
 whitepaper/*.synctex.gz
 whitepaper/*.toc
-
