@@ -6,13 +6,16 @@ Open License Protocol（OLP）是一个面向买断制游戏与其他软件的�
 
 ## 文档入口
 
+- [白皮书 PDF](whitepaper/open-license-protocol-whitepaper.pdf)
+- [白皮书 Word 文档](whitepaper/open-license-protocol-whitepaper.docx)
 - [白皮书 Markdown 源稿](whitepaper/open-license-protocol-whitepaper.md)
+- [白皮书 LaTeX 源稿](whitepaper/open-license-protocol-whitepaper.tex)
 - [参考文献数据库](whitepaper/references.bib)
 - [资料来源与证据用途](whitepaper/sources.md)
 - [白皮书设计规格](design/2026-09-03-whitepaper-design.md)
 - [制作与验证计划](design/2026-09-03-whitepaper-implementation-plan.md)
 
-正式 PDF、LaTeX 与 DOCX 将由同一 Markdown 源稿生成，以减少格式之间的内容漂移。
+PDF、LaTeX 与 DOCX 均由同一 Markdown 源稿和 BibTeX 文献库生成，以减少格式之间的内容漂移。`tools/build_pdf.ps1` 与 `tools/build_docx.ps1` 可以重建正式版本。
 
 ## 状态
 
