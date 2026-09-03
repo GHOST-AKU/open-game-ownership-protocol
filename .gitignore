@@ -1,0 +1,7 @@
+tmp/
+whitepaper/*.aux
+whitepaper/*.log
+whitepaper/*.out
+whitepaper/*.synctex.gz
+whitepaper/*.toc
+
