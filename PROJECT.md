@@ -1,0 +1,65 @@
+# PROJECT
+
+## project_name
+
+OGOP by OGO
+
+## identity
+
+- OGO：Open Gaming Oasis，组织、社区与治理主体。
+- OGOP：Open Game Ownership Protocol，由 OGO 制定的电子游戏数字所有权协议。
+
+## objective
+
+建立一套开放、可独立实现的协议，使买断制电子游戏许可证可以由玩家控制的钱包持有，被多个兼容商店、钱包、启动器和游戏验证，并按公开规则激活、离线使用、委托、转让和继承。
+
+## core_promise
+
+购买完成后，玩家得到的不应只是某个平台愿意继续承认的一行数据库记录，而应是一份由自己控制、由游戏直接验证、可以跨兼容生态存在的数字使用权。
+
+## scope
+
+- 电子游戏许可证所有权与转让；
+- 钱包/智能账户和 License NFT；
+- 设备授权与限时本地 capability；
+- 玩家身份、存档、成就、DLC 和家庭共享扩展；
+- 商业、支付、税务、退款和市场适配器；
+- 开放规范、测试向量和独立实现。
+
+## non_goals
+
+- 不取得或转让游戏著作权；
+- 不保证删除旧文件或绝对阻止破解；
+- 不构建全数字资产通用协议；
+- 不把发行方服务器、商店、支付或税务系统变成运行信任根；
+- 不在当前阶段建立官方商店、发行代币或自研硬件。
+
+## current_phase
+
+阶段收尾完成，下一阶段为 OGOP Core Specification v0.2 的信任与状态模型修订。
+
+## frozen
+
+- `OGOP by OGO` 正式名称和组织关系；
+- OGOP 是完整 Protocol，不是 Profile；
+- 研究对象限定为电子游戏；
+- Ownership、Delegation、Entitlement、Executability 与 Copyright 分离；
+- 默认本地派生和发行方退出可继续验证；
+- 多设备、未来家庭共享、默认开放转让；
+- DRM 目标是延迟和增加维护成本，不是不可破解。
+
+## authoritative_files
+
+1. `HANDOFF_NEXT_THREAD.md`
+2. `DECISIONS.md`
+3. `TASK_QUEUE.md`
+4. `STATE_SNAPSHOT.md`
+5. `design/2026-09-05-ogop-naming-decision.md`
+6. `whitepaper/open-game-ownership-protocol-whitepaper.md`
+
+## repository
+
+- Local: `E:\project\open-license-protocol`
+- GitHub: `https://github.com/GHOST-AKU/open-game-ownership-protocol`
+- Visibility: Private
+- Default branch: `main`

@@ -1,0 +1,91 @@
+# DECISIONS
+
+本文件记录已经确认、后续线程不得擅自推翻的决定。候选想法和未解决问题不放入“已决定”。
+
+## OGOP-DEC-0001：正式命名
+
+- 状态：Accepted
+- 决定：使用 **OGOP — Open Game Ownership Protocol, by OGO — Open Gaming Oasis**。
+- 结果：OGO 是组织/社区/治理主体；OGOP 是标准。
+- 旧工作名只保留在历史记录和原始外部评审中。
+
+## OGOP-DEC-0002：Protocol 而非 Profile
+
+- 状态：Accepted
+- 决定：OGOP 是完整的游戏协议，不是通用数字许可协议的 Game Profile。
+- 原因：当前核心语义直接来自游戏安装、离线执行、存档、DLC、家庭共享、多人服务、转售和发行方退出；现在抽象全数字资产 Core 会造成范围爆炸。
+
+## OGOP-DEC-0003：Ownership 的边界
+
+- 状态：Accepted
+- 决定：Ownership 指对唯一标识、可转让游戏许可证的协议承认最终权限，包括转让、授权用户或设备、取得新凭证。
+- 排除：不代表游戏著作权，不承诺旧文件被删除，不承诺旧离线凭证瞬间失效。
+
+## OGOP-DEC-0004：协议分层
+
+- 状态：Accepted with revision required
+- 决定：保留所有权内核、玩家权益、商业适配、开放生态的概念分离。
+- 待修：规范层面应把开放生态更准确地表达为治理/实现平面，并明确 transfer 在内核与商业流程中的职责边界。
+
+## OGOP-DEC-0005：本地派生与发行方退出
+
+- 状态：Accepted
+- 决定：Owner 签署绑定 license、ownership epoch、device key、scope 和期限的 DeviceGrant；设备据此和链状态派生本地 capability。发行方在线服务只能增强，不能成为唯一签发根。
+- 退出：停止销售和增发；现有许可证继续激活、刷新、转让和继承。
+
+## OGOP-DEC-0006：离线策略
+
+- 状态：Accepted
+- 决定：周期可由产品配置；活跃设备静默滚动刷新；不活跃设备的授权可以过期，但 License NFT 不撤销。
+- 限制：恶意本地主机可修改程序、时钟和快照，强制过期不是无条件密码学保证。
+
+## OGOP-DEC-0007：设备、家庭与转让
+
+- 状态：Accepted
+- 决定：允许多台设备；未来支持家庭共享；转让默认开放。
+- 待设计：设备数量、并发、批量预激活、家庭角色和 ownership epoch 的正式状态机。
+
+## OGOP-DEC-0008：链中立
+
+- 状态：Accepted
+- 决定：Ethereum/EVM 是参考配置而非品牌或永久依赖；Solana、其他 L2/L3 或未来系统可以提供 profile。
+
+## OGOP-DEC-0009：生物识别与恢复
+
+- 状态：Accepted
+- 决定：生物识别只在本地解锁随机密码学密钥，不直接成为私钥；不得上传或上链生物模板。用户可在不可恢复自托管与 guardian/passkey/多签恢复之间选择。
+
+## OGOP-DEC-0010：DRM 与存档
+
+- 状态：Accepted
+- 决定：安全目标是延迟低成本破解并增加持续维护成本；Verified Save 和服务端权益可以提高正版价值，但不得宣称本地存档或程序不可破解。
+
+## OGOP-DEC-0011：支付、税务与采用
+
+- 状态：Accepted
+- 决定：支付、税务、退款、MoR、CDN 和市场是适配器；先与独立开发者和小型商店试点，不先建设 Steam 替代品。
+
+## OGOP-DEC-0012：品牌视觉
+
+- 状态：Accepted direction, not a complete brand system
+- 决定：OGO 保留黑底 RGB 像素字标的鲜明社区视觉；OGOP 规范采用同家族的克制单色视觉。
+- 原始附件：`brand/OGO1.0.png`；权威母版目录：`E:\一些知识产权\OGO`。
+
+## OGOP-DEC-0013：开源与商标
+
+- 状态：Open decision
+- 当前倾向：代码 Apache-2.0；普通文档 CC BY 4.0；规范与贡献在 OWFa/OWF CLA 和 Community Specification 1.0 之间比较；Logo 和名称单独商标政策。
+- 禁止误报：仓库目前没有正式 LICENSE，此项尚未裁决。
+
+## OGOP-DEC-0014：外部评审状态
+
+- 状态：Accepted as unresolved evidence
+- 决定：白皮书 v0.1 的外部评审结论为 Reject and Resubmit。下一版本必须先修 capability authority、恶意主机边界、设备模型和 prior art，不得把 v0.1 称为成熟标准。
+
+## Evidence log
+
+- ChatGPT 对话《制作买断制游戏》：原始愿景、DRM、NFT、设备、本地凭证、存档、品牌、OGO Key、命名和许可讨论。
+- ChatGPT 对话《比较分发成本》：自营与平台成本、社交媒体获客、税务、MoR、开放生态和适配器边界。
+- `research/peer-reviews/2026-09-04-external-peer-review-original.md`：独立同行评审原文。
+- `whitepaper/references.bib` 与 `whitepaper/sources.md`：已有外部证据库。
+- Git commits `d77ca95`、`4af3e4a`：OGOP by OGO 命名迁移和旧内部标识清理。

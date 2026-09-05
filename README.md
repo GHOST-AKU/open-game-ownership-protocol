@@ -8,6 +8,12 @@ Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数
 
 ## 文档入口
 
+- [下一线程完整交接](HANDOFF_NEXT_THREAD.md)
+- [项目总览](PROJECT.md)
+- [已确认决策](DECISIONS.md)
+- [任务队列](TASK_QUEUE.md)
+- [当前状态快照](STATE_SNAPSHOT.md)
+- [OGO 品牌资产交接](brand/README.md)
 - [白皮书 PDF](whitepaper/open-game-ownership-protocol-whitepaper.pdf)
 - [白皮书 Word 文档](whitepaper/open-game-ownership-protocol-whitepaper.docx)
 - [白皮书 Markdown 源稿](whitepaper/open-game-ownership-protocol-whitepaper.md)
@@ -16,6 +22,7 @@ Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数
 - [资料来源与证据用途](whitepaper/sources.md)
 - [白皮书设计规格](design/2026-09-03-whitepaper-design.md)
 - [制作与验证计划](design/2026-09-03-whitepaper-implementation-plan.md)
+- [外部同行评审原文（历史旧名）](research/peer-reviews/2026-09-04-external-peer-review-original.md)
 
 PDF、LaTeX 与 DOCX 均由同一 Markdown 源稿和 BibTeX 文献库生成，以减少格式之间的内容漂移。`tools/build_pdf.ps1` 与 `tools/build_docx.ps1` 可以重建正式版本。
 
