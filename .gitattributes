@@ -1,0 +1,2 @@
+# Keep conformance fixture and report digests stable across Windows/Unix checkouts.
+specification/** text eol=lf

@@ -84,6 +84,7 @@
 
 ## Evidence log
 
+- 2026-09-06：用户授权“我们先完成 P0 吧”。`specification/core-v0.2.md` 已交付信任/状态模型草案；107 个语义案例在两个不共享判定代码的模型中通过。新增设备登记、冷却和迁移细节是本次工程草案，不追溯标为此前 Accepted 决策；具体选择与限制见 `specification/p0-review.md`。
 - ChatGPT 对话《制作买断制游戏》：原始愿景、DRM、NFT、设备、本地凭证、存档、品牌、OGO Key、命名和许可讨论。
 - ChatGPT 对话《比较分发成本》：自营与平台成本、社交媒体获客、税务、MoR、开放生态和适配器边界。
 - `research/peer-reviews/2026-09-04-external-peer-review-original.md`：独立同行评审原文。

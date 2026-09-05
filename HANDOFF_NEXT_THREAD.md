@@ -1,5 +1,19 @@
 # OGOP by OGO：下一线程完整交接
 
+## 2026-09-06 更新：P0 模型规范交付完成
+
+当前进展以本更新、`TASK_QUEUE.md`、`STATE_SNAPSHOT.md` 和 `specification/p0-review.md` 为准。下方 2026-09-05 内容保留为完整背景；其中“下一线程唯一 P0”与“尚未完成模型修订”描述属于更新前状态。
+
+- 用户已授权并完成 P0：`specification/core-v0.2.md` 为当前信任/状态模型草案。
+- 核心：Owner 签 DeviceGrant、链上登记授权、ownership/authorization epoch、本地确定性派生；能力期限以已验证链证据时间为起点，无发行方 capability signer。
+- 107 个显式案例在 Python 与 JavaScript 两个不共享判定代码的模型中通过，完整输出与人工预期一致；见 `specification/conformance/REPORT.md`。
+- 新增设备登记有链交易成本；多设备配额只限制登记 slot，不能限制克隆密钥、离线并发或跨多个转让 epoch 的旧副本总量。完整快照回滚仍无强制到期保证。
+- 两个模型消费已验证事实，不实现真实签名/链 proof；同一作者编写，不能当作跨团队互操作或独立安全审计。
+- prior-art 和法律/退款 P1 已解阻但尚未执行。白皮书及 PDF/DOCX/TeX 仍为 v0.1；许可与品牌未作新裁决。
+- 命名和项目范围继续冻结。后续先读 Core v0.2 与完成记录，不从白皮书 v0.1 重建已被修订的能力签发模型。
+
+---
+
 更新时间：2026-09-05 23:35 +08:00  
 交接状态：阶段收尾，项目继续  
 当前真相源：本文件、`PROJECT.md`、`DECISIONS.md`、`TASK_QUEUE.md`、`STATE_SNAPSHOT.md`

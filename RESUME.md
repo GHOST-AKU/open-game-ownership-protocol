@@ -2,10 +2,10 @@
 
 task_name: `OGOP by OGO — Core v0.2 specification revision`
 
-current_phase: `HANDOFF_COMPLETE → SPECIFICATION_REVISION`
+current_phase: `P0_MODEL_SPEC_COMPLETE → P1_READY_NOT_STARTED`
 
-status: `项目继续；完整对话、品牌、协议决策、外部评审和仓库状态已写入交接文件。`
+status: `Core v0.2 信任/状态模型与 107 个双模型案例已完成；不是生产协议安全认证。`
 
-next_action: `读取 HANDOFF_NEXT_THREAD.md 后，只推进 OGOP-TASK-0001：用 DeviceGrant、ownership_epoch 和本地派生重写信任与状态模型。`
+next_action: `读取交接顶部更新、specification/core-v0.2.md、specification/p0-review.md 和 conformance/REPORT.md，再按用户选择推进已解阻 P1。`
 
 context_files: `HANDOFF_NEXT_THREAD.md, PROJECT.md, DECISIONS.md, TASK_QUEUE.md, STATE_SNAPSHOT.md, brand/README.md, whitepaper/open-game-ownership-protocol-whitepaper.md`

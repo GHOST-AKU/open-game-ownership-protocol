@@ -1,11 +1,13 @@
 # TASK_QUEUE
 
-## P0 — 下一线程唯一主线
+## P0 — 已完成的模型规范交付
 
 ### OGOP-TASK-0001：修订 OGOP Core Specification v0.2 的信任与状态模型
 
-- 状态：READY
+- 状态：DONE_MODEL_SPEC（2026-09-06；非生产部署验收）
 - 输出：独立规范草案或白皮书 v0.2 的核心技术章节。
+- 已交付：`specification/core-v0.2.md`、`specification/p0-review.md`、`specification/conformance/`。
+- 验证：107 个显式语义案例，Python / JavaScript 两个不共享判定代码的模型，完整输出与人工预期一致；见 `specification/conformance/REPORT.md`。
 - 必须覆盖：
   - `DeviceGrant + ownership_epoch + local derivation`；
   - 诚实客户端与恶意本地主机的不同安全性质；
@@ -14,17 +16,18 @@
   - 发行方退出、signer 生命周期和 chain migration；
   - rights manifest 的规范序列化与长期可获得性。
 - 完成标准：两套独立实现可以仅凭规范对同一状态和消息得到一致判断；安全声明不依赖隐含服务器或不可验证的设备属性。
+- 验收解释：本次完成的是已验证事实输入后的信任/状态模型；两个模型由同一作者编写，不是独立团队的生产互操作。真实链 proof、签名字节格式、合约和独立安全审查仍为部署门槛。
 
 ## P1 — P0 完成后
 
 ### OGOP-TASK-0002：建立 prior-art comparison matrix
 
-- 状态：BLOCKED_BY_OGOP-TASK-0001
+- 状态：READY（P0 模型规范交付完成；尚未执行）
 - 比较：Valist、Madine et al. 2023、ERC-4907、ERC-5643、传统授权系统，以及 OGOP 的组合差异。
 
 ### OGOP-TASK-0003：补全电子游戏法律和退款状态机
 
-- 状态：BLOCKED_BY_OGOP-TASK-0001
+- 状态：READY（P0 模型规范交付完成；尚未执行）
 - 范围：美国判例辖区限制、Nintendo、Tom Kabinet、2024 Valve/UFC、发行方主动授权转售、撤回权与后续救济、拒付和下游买家。
 
 ### OGOP-TASK-0004：完成 naming clearance
@@ -53,6 +56,7 @@
 
 ## 已完成
 
+- Core v0.2 信任与状态模型草案、107 个语义案例和双模型一致性验证（非生产认证）；
 - 独立 Git 项目迁移；
 - 私有 GitHub 仓库建立与改名；
 - 白皮书 v0.1 Markdown/PDF/DOCX/TeX 和参考文献包；
