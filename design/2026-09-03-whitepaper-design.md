@@ -1,11 +1,11 @@
-# Open License Protocol 白皮书设计规格
+# OGOP by OGO 白皮书设计规格
 
 - 日期：2026-09-03
 - 状态：已完成架构确认，待用户审阅书面规格
 - 产物类型：协议白皮书
-- 暂定协议名称：Open License Protocol（OLP）
+- 正式协议名称：Open Game Ownership Protocol（OGOP），由 Open Gaming Oasis（OGO）制定；对外表达为 OGOP by OGO
 - 参考实现：Ethereum/EVM
-- 核心对象：面向买断制游戏及其他软件的可验证数字使用权
+- 核心对象：面向买断制电子游戏的可验证数字使用权
 
 ## 1. 写作目的
 
@@ -13,7 +13,7 @@
 
 核心命题是：
 
-> Open License Protocol 不标准化软件如何出售，而是标准化钱包持有人如何取得、证明、激活和转移软件的数字使用权。
+> Open Game Ownership Protocol 不标准化游戏如何出售，而是标准化钱包持有人如何取得、证明、激活和转移游戏的数字使用权。
 
 白皮书首先面向独立游戏开发者、数字发行平台、钱包与客户端开发者、协议研究者；同时应让具备一般技术素养的玩家理解其价值。
 
@@ -21,7 +21,7 @@
 
 现有买断制数字游戏常把付款记录、账号、运行资格和平台服务绑定在同一中心化系统内。用户支付后得到的通常是平台内部的 entitlement，而非可以跨商店验证、携带和转移的独立许可证。平台或发行方停止服务时，付款记录、授权验证和软件运行能力可能一起失效。
 
-OLP 将下列对象解耦：
+OGOP 将下列对象解耦：
 
 1. 软件文件；
 2. 数字使用权；
@@ -174,7 +174,7 @@ License NFT 转移完成后，新持有人立即取得链上控制权并可以�
 2. 转让后旧持有人立即失效；
 3. 不控制或监视用户设备。
 
-OLP 默认选择限时离线凭证，使离线可用性与转让收敛取得明确、可配置的折中。该结论是安全边界，而不是待开发功能。
+OGOP 默认选择限时离线凭证，使离线可用性与转让收敛取得明确、可配置的折中。该结论是安全边界，而不是待开发功能。
 
 ## 7. 安全与隐私边界
 
@@ -195,7 +195,7 @@ OLP 默认选择限时离线凭证，使离线可用性与转让收敛取得明�
 
 ## 8. DRM 与盗版定位
 
-OLP 不是“不可破解 DRM”。本地运行的软件最终可以被修改，License 检查、存档限制和设备凭证都可能被逆向工程绕过。
+OGOP 不是“不可破解 DRM”。本地运行的软件最终可以被修改，License 检查、存档限制和设备凭证都可能被逆向工程绕过。
 
 协议的目标是：
 
@@ -266,14 +266,14 @@ OLP 不是“不可破解 DRM”。本地运行的软件最终可以被修改，
 
 ## 13. 子项目与交付物
 
-子项目位于 `projects/open-license-protocol/`，不修改现有个人 ERC-20 代币项目的状态、决策和任务队列。
+子项目位于 `projects/open-game-ownership-protocol/`，不修改现有个人 ERC-20 代币项目的状态、决策和任务队列。
 
 计划交付：
 
 - `README.md`：子项目定位与文件入口；
-- `whitepaper/open-license-protocol-whitepaper.tex`：LaTeX 主源稿；
-- `whitepaper/open-license-protocol-whitepaper.pdf`：正式 PDF；
-- `whitepaper/open-license-protocol-whitepaper.docx`：可编辑 Word 版本；
+- `whitepaper/open-game-ownership-protocol-whitepaper.tex`：LaTeX 主源稿；
+- `whitepaper/open-game-ownership-protocol-whitepaper.pdf`：正式 PDF；
+- `whitepaper/open-game-ownership-protocol-whitepaper.docx`：可编辑 Word 版本；
 - `whitepaper/references.bib`：可导入 Zotero 的 BibTeX；
 - `whitepaper/sources.md`：资料来源、访问日期和用途说明。
 
@@ -282,7 +282,7 @@ PDF 与 DOCX 必须分别完成渲染检查。最终产物不得包含未解析�
 ## 14. 成功标准
 
 1. 读者可以仅凭白皮书理解四层边界和第一层完整状态机。
-2. 另一位开发者可以据此起草 OLP v0.1 接口，而不必猜测购买、激活、刷新和转移的语义。
+2. 另一位开发者可以据此起草 OGOP v0.1 接口，而不必猜测购买、激活、刷新和转移的语义。
 3. 文档明确承认离线运行与即时撤销的冲突，以及无法证明旧副本删除的限制。
 4. 玩家身份、存档、成就和商业模块均不成为第一层的隐式依赖。
 5. 文档不把 NFT 控制权夸大成全球统一的法律所有权。

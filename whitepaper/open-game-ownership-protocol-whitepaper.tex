@@ -49,7 +49,7 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{OLPMuted} Open License Protocol}
+\fancyhead[L]{\footnotesize\sffamily\color{OLPMuted} OGOP by OGO}
 \fancyhead[R]{\footnotesize\sffamily\color{OLPMuted} Whitepaper v0.1}
 \fancyfoot[C]{\footnotesize\sffamily\color{OLPMuted}\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
@@ -61,8 +61,8 @@
   urlcolor=OLPTeal,
   citecolor=OLPTeal,
   pdfborder={0 0 0},
-  pdftitle={Open License Protocol},
-  pdfauthor={Open License Protocol}
+  pdftitle={Open Game Ownership Protocol},
+  pdfauthor={Open Gaming Oasis (OGO)}
 }
 \urlstyle{same}
 
@@ -88,16 +88,17 @@
 \pagecolor{OLPInk}
 \color{white}
 \vspace*{24mm}
-{\sffamily\bfseries\fontsize{34}{40}\selectfont Open License
+{\sffamily\bfseries\fontsize{34}{40}\selectfont Open Game Ownership
 Protocol\par}
 \vspace{5mm}
 {\color{OLPTeal}\rule{\textwidth}{2pt}\par}
 \vspace{9mm}
-{\sffamily\fontsize{19}{26}\selectfont 面向买断制软件的可携带数字使用权协议\par}
+{\sffamily\fontsize{19}{26}\selectfont OGOP by
+OGO：面向买断制电子游戏的可携带数字使用权协议\par}
 \vfill
 {\sffamily\large 白皮书 v0.1\par}
 \vspace{3mm}
-{\sffamily\normalsize 2026-09-03\par}
+{\sffamily\normalsize 2026-09-05\par}
 \vspace{10mm}
 {\sffamily\small
 钱包控制 · License NFT · 限时本地能力 · 开放生态\par}
@@ -107,11 +108,12 @@ Protocol\par}
 
 \section*{执行摘要}
 \addcontentsline{toc}{section}{执行摘要}
-本文提出 Open License Protocol（OLP）：一种以钱包、License NFT
-与限时本地能力凭证为内核的买断制软件数字使用权协议。OLP
-将软件使用权从单一商店账号中分离出来，使购买、持有、激活、离线使用和转移能够由不同平台共同识别。协议向上分为玩家身份与权益、销售支付税务与流转、开放生态三个组合层；这些上层能力均不得成为最小使用权内核的强制依赖。本文给出产品、许可证、钱包证明、设备激活与凭证刷新状态机，明确讨论离线连续性、转让后即时失效和无设备控制三者不可兼得的边界，并分析
-DRM、分发经济与不同司法辖区下的数字转售限制。OLP 不把 NFT
-等同于著作权，也不承诺软件不可破解；它标准化的是发行方授予、用户控制、软件可以验证的数字使用权。
+本文提出由 Open Gaming Oasis（OGO）制定的 Open Game Ownership
+Protocol（OGOP）：一种以钱包、License NFT
+与限时本地能力凭证为内核的买断制电子游戏数字使用权协议。OGOP
+将游戏使用权从单一商店账号中分离出来，使购买、持有、激活、离线使用和转移能够由不同平台共同识别。协议向上分为玩家身份与权益、销售支付税务与流转、开放生态三个组合层；这些上层能力均不得成为最小使用权内核的强制依赖。本文给出产品、许可证、钱包证明、设备激活与凭证刷新状态机，明确讨论离线连续性、转让后即时失效和无设备控制三者不可兼得的边界，并分析
+DRM、分发经济与不同司法辖区下的数字游戏转售限制。OGOP 不把 NFT
+等同于著作权，也不承诺游戏不可破解；它标准化的是发行方授予、玩家控制、游戏可以验证的数字使用权。
 \clearpage
 
 \tableofcontents
@@ -121,10 +123,10 @@ DRM、分发经济与不同司法辖区下的数字转售限制。OLP 不把 NFT
 \section*{摘要}\label{ux6458ux8981}}
 \addcontentsline{toc}{section}{摘要}
 
-数字软件的复制成本已接近零，但``购买''仍经常被实现为某个平台数据库中的可撤销记录。付款、账号、许可证、软件下载、更新、存档、成就、社区和税务被捆绑在同一个服务中。当平台退出、发行商关闭认证服务器、账户被封或商业关系终止时，用户已经支付的软件可能随之失效。
+数字游戏的复制成本已接近零，但``购买''仍经常被实现为某个平台数据库中的可撤销记录。付款、账号、许可证、游戏下载、更新、存档、成就、社区和税务被捆绑在同一个服务中。当平台退出、发行商关闭认证服务器、账户被封或商业关系终止时，玩家已经支付的游戏可能随之失效。
 
-Open License
-Protocol（OLP）提出一种分层替代方案。最内层只处理数字使用权：购买完成后为钱包铸造
+Open Game Ownership
+Protocol（OGOP）提出一种分层替代方案。最内层只处理数字使用权：购买完成后为钱包铸造
 License
 NFT；软件通过钱包签名和链上状态完成首次激活；设备生成本地密钥并取得限时能力凭证；凭证有效期内可以离线运行；到期前重新验证
 NFT 持有人并刷新。玩家身份、存档、成就、DLC
@@ -133,18 +135,19 @@ NFT 持有人并刷新。玩家身份、存档、成就、DLC
 本文的中心主张不是``把游戏做成 NFT''，而是：
 
 \begin{quote}
-\textbf{我们不标准化软件如何出售。我们标准化钱包持有人如何取得、证明、激活和转移软件的数字使用权。}
+\textbf{我们不标准化游戏如何出售。我们标准化钱包持有人如何取得、证明、激活和转移游戏的数字使用权。}
 \end{quote}
 
-\textbf{English abstract.} Open License Protocol is a layered
-digital-use-rights protocol for buy-to-own software. Its kernel combines
-wallet control, a License NFT, device activation, and a time-bounded
-local capability. Player identity and benefits, commerce and compliance,
-and an open implementation ecosystem remain composable outer layers. OLP
+\textbf{English abstract.} Open Game Ownership Protocol (OGOP),
+developed by Open Gaming Oasis (OGO), is a layered digital-use-rights
+protocol for buy-to-own video games. Its kernel combines wallet control,
+a License NFT, device authorization, and a time-bounded local
+capability. Player identity and benefits, commerce and compliance, and
+an open implementation ecosystem remain composable outer layers. OGOP
 does not transfer copyright, guarantee deletion of old files, or promise
 uncrackable DRM. It defines a portable, verifiable relationship among a
-product, an issuer, a rights manifest, a current controller, and
-software that consumes proof of that relationship.
+game, an issuer, a rights manifest, a current owner, and software that
+consumes proof of that relationship.
 
 \hypertarget{ux5f15ux8a00ux8d2dux4e70ux8bb0ux5f55ux4e0dux662fux53efux643aux5e26ux4f7fux7528ux6743}{%
 \section{引言：购买记录不是可携带使用权}\label{ux5f15ux8a00ux8d2dux4e70ux8bb0ux5f55ux4e0dux662fux53efux643aux5e26ux4f7fux7528ux6743}}
@@ -164,7 +167,7 @@ Videogames''公民倡议的正式回应也承认了这一产业和消费者问�
 
 第三，分发平台的价格难以按功能拆分。文件下载本身可能很便宜，但税务、支付、欺诈、退款、社区、推荐和信任并不便宜。开发者因而很难判断平台分成究竟购买了多少增量需求，又有多少只是为原本由社交媒体带来的用户提供最后一公里交易。
 
-OLP
+OGOP
 不试图消灭平台。它把平台从``使用权的唯一真相源''变为多个兼容发行、验证与服务节点之一。一个平台可以继续提供完整体验；独立开发者也可以只采用核心许可证；第三方则可以在核心之上提供身份、云存档、市场或税务服务。
 
 \hypertarget{ux95eeux9898ux6a21ux578bux672fux8bedux4e0eux76eeux6807}{%
@@ -182,25 +185,26 @@ OLP
 
 \textbf{数字使用权}是发行方依据公开许可证条款授予的运行、备份、更新、转移或访问相关服务的权限集合。
 
-\textbf{License NFT}是特定链上合约按照 OLP
+\textbf{License NFT}是特定链上合约按照 OGOP
 语义记录的控制对象。它引用使用权条款，但不凭空创造条款中不存在的法律权利。
 
+\textbf{协议所有权（Ownership）}是对一份唯一标识、可转让游戏许可证的协议承认最终权限，包括转让该许可证、授权被允许的用户或设备，以及取得新有效凭证的权限。它不授予游戏著作权或其他底层知识产权，也不表示转让发生时，此前签发的离线凭证会立即停止执行或旧文件会被删除。
+
 因此，\texttt{持有\ License\ NFT} 不等于
-\texttt{拥有游戏著作权}，也不必然等于每个司法辖区都承认的物权所有权。OLP
-使用``数字使用权''作为核心法律中立术语；``所有权''只在描述协议控制关系或特定法律材料时使用。
+\texttt{拥有游戏著作权}，也不必然等于每个司法辖区都承认的物权所有权。唯一的是协议承认的当前最终处分权，而不是世界上唯一仍可执行的游戏副本。被委托的家庭成员或设备可以拥有有限使用能力，但不因此取得最终处分权。
 
 \hypertarget{ux76eeux6807}{%
 \subsection{目标}\label{ux76eeux6807}}
 
-OLP v0.1 有六个目标：
+OGOP v0.1 有六个目标：
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  让发行方把一份软件使用权铸造给用户指定的钱包；
+  让发行方把一份游戏使用权铸造给玩家指定的钱包；
 \item
-  让软件不依赖某个商店账号即可验证当前持有人；
+  让游戏不依赖某个商店账号即可验证当前持有人；
 \item
   让一次在线验证产生可在限定时间内离线使用的本地凭证；
 \item
@@ -214,7 +218,7 @@ OLP v0.1 有六个目标：
 \hypertarget{ux975eux76eeux6807}{%
 \subsection{非目标}\label{ux975eux76eeux6807}}
 
-OLP v0.1 不解决以下问题：
+OGOP v0.1 不解决以下问题：
 
 \begin{itemize}
 \tightlist
@@ -241,7 +245,7 @@ OLP v0.1 不解决以下问题：
 \hypertarget{fig:layers}{%
 \centering
 \includegraphics[width=0.92\textwidth,height=\textheight]{assets/four-layer-architecture.png}
-\caption{OLP
+\caption{OGOP
 四层协议架构。外层可以更换，第一层保持最小、稳定和可验证。}\label{fig:layers}
 }
 \end{figure}
@@ -253,7 +257,7 @@ OLP v0.1 不解决以下问题：
 NFT、钱包证明、设备密钥和限时本地凭证组成。它回答``哪一个账户获得了哪一款软件的什么使用权，以及软件如何在不持续联网的情况下验证并消费该使用权''。
 
 支付可以触发铸造，但支付轨道不属于内核。玩家身份可以引用许可证，但身份服务不属于内核。任何实现若要求访问
-OLP 维护方的专有服务器才能验证，就不符合最小内核的开放性目标。
+OGOP 维护方的专有服务器才能验证，就不符合最小内核的开放性目标。
 
 \hypertarget{ux7b2cux4e8cux5c42ux73a9ux5bb6ux8eabux4efdux4e0eux6743ux76ca}{%
 \subsection{第二层：玩家身份与权益}\label{ux7b2cux4e8cux5c42ux73a9ux5bb6ux8eabux4efdux4e0eux6743ux76ca}}
@@ -288,7 +292,7 @@ RPC、唯一索引器、唯一元数据服务器或唯一合规服务。官方�
 \hypertarget{ux89c4ux8303ux5bf9ux8c61}{%
 \subsection{规范对象}\label{ux89c4ux8303ux5bf9ux8c61}}
 
-OLP 内核定义五个稳定对象。
+OGOP 内核定义五个稳定对象。
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}
@@ -325,7 +329,7 @@ EVM 参考配置优先以 ERC-721 表示一证一权。ERC-721 已定义唯一 t
 (\protect\hyperlink{ref-erc721}{Entriken 等 2018})。ERC-1155
 可以在一个合约中表示多种 token
 并批量查询或转移，适合大规模同版许可证，但同一类型份额不天然提供每份许可证的独立来源链
-(\protect\hyperlink{ref-erc1155}{Radomski 等 2018})。因此 OLP v0.1 把
+(\protect\hyperlink{ref-erc1155}{Radomski 等 2018})。因此 OGOP v0.1 把
 ERC-721 作为规范参考，把 ERC-1155 兼容映射留作后续配置。
 
 一个合格的参考合约至少应满足以下不变量：
@@ -351,7 +355,7 @@ ERC-721 作为规范参考，把 ERC-1155 兼容映射留作后续配置。
 \hypertarget{ux8f6cux79fbux7b56ux7565}{%
 \subsection{转移策略}\label{ux8f6cux79fbux7b56ux7565}}
 
-OLP 不把所有许可证伪装成同一种商品。\texttt{policy} 至少公开声明：
+OGOP 不把所有许可证伪装成同一种商品。\texttt{policy} 至少公开声明：
 
 \begin{itemize}
 \tightlist
@@ -436,7 +440,7 @@ nonce，使支付重试不会铸造多份许可证。退款与拒付不能靠发
 
 \begin{verbatim}
 ActivationRequest {
-  protocol: "OLP",
+  protocol: "OGOP",
   version: "0.1",
   chain_id,
   verifying_contract,
@@ -481,7 +485,7 @@ ERC-1271 的 \texttt{isValidSignature} 语义
 \hypertarget{ux751fux7269ux8bc6ux522bux7684ux6b63ux786eux4f4dux7f6e}{%
 \subsection{生物识别的正确位置}\label{ux751fux7269ux8bc6ux522bux7684ux6b63ux786eux4f4dux7f6e}}
 
-指纹和人脸不具备密码学私钥所需的稳定性、保密性与可撤销性。OLP
+指纹和人脸不具备密码学私钥所需的稳定性、保密性与可撤销性。OGOP
 禁止从生物模板直接派生 Owner Key。正确链路是：
 
 \begin{verbatim}
@@ -496,7 +500,7 @@ ERC-1271 的 \texttt{isValidSignature} 语义
 
 WebAuthn
 的安全模型说明，认证器负责生成并保存作用域化公钥凭证，私钥预期不暴露给依赖方，用户验证只控制认证器是否执行操作
-(\protect\hyperlink{ref-webauthn3}{Cappalli 等 2026})。OLP
+(\protect\hyperlink{ref-webauthn3}{Cappalli 等 2026})。OGOP
 可以借鉴这一模式，但不能把某个 relying party 的 WebAuthn
 凭证误称为天然全局钱包身份。
 
@@ -538,7 +542,7 @@ owner 变化、或卖家主动注销时失效。
 \hypertarget{fig:tradeoff}{%
 \centering
 \includegraphics[width=0.82\textwidth,height=\textheight]{assets/offline-transfer-tradeoff.png}
-\caption{OLP
+\caption{OGOP
 明确承认的不可兼得条件。普通离线设备上，三项目标不能同时得到绝对保证。}\label{fig:tradeoff}
 }
 \end{figure}
@@ -556,7 +560,7 @@ owner 变化、或卖家主动注销时失效。
   不控制、不监视用户设备。
 \end{enumerate}
 
-OLP 的滚动凭证选择``有限期离线 +
+OGOP 的滚动凭证选择``有限期离线 +
 有界收敛''。这不是待修复漏洞，而是公开的系统边界。若产品要求转让后立即失效，它必须缩短甚至取消离线期；若产品要求永久离线，则必须接受旧副本无法被技术证明删除。
 
 \hypertarget{ux73a9ux5bb6ux8eabux4efdux5b58ux6863ux6210ux5c31ux4e0eux7279ux6b8aux5185ux5bb9}{%
@@ -627,7 +631,7 @@ License、官方服务资格或受服务端验证的来源链。安全收益来�
 \hypertarget{ux9002ux914dux5668ux800cux975eux5185ux6838ux4f9dux8d56}{%
 \subsection{适配器而非内核依赖}\label{ux9002ux914dux5668ux800cux975eux5185ux6838ux4f9dux8d56}}
 
-OLP 的商业路径是：
+OGOP 的商业路径是：
 
 \begin{verbatim}
 银行卡 / 银行转账 / 稳定币 / 平台余额
@@ -672,7 +676,7 @@ Council of the European Union 2019})。不可撤销 NFT
   由 Merchant of Record 承担消费者交易，再向核心协议提交最终状态。
 \end{enumerate}
 
-OLP
+OGOP
 不规定唯一方案，但要求实现方公开``付款何时最终''``许可证何时可自由转移''``拒付发生时谁承担损失''。秘密管理员扣押不应成为默认答案。
 
 \hypertarget{ux4e8cux624bux6d41ux8f6c}{%
@@ -728,7 +732,7 @@ RPC 或索引路径。
 \hypertarget{ux4e00ux81f4ux6027ux6d4bux8bd5}{%
 \subsection{一致性测试}\label{ux4e00ux81f4ux6027ux6d4bux8bd5}}
 
-OLP 的开放性应由机器可执行测试保护，而不是只靠商标。v0.1
+OGOP 的开放性应由机器可执行测试保护，而不是只靠商标。v0.1
 测试向量至少覆盖：
 
 \begin{itemize}
@@ -753,7 +757,7 @@ OLP 的开放性应由机器可执行测试保护，而不是只靠商标。v0.1
   发行方退出后的只读验证。
 \end{itemize}
 
-``OLP Compatible''应表示通过公开版本化测试，而不是向某公司支付授权费。
+``OGOP Compatible''应表示通过公开版本化测试，而不是向某公司支付授权费。
 
 \hypertarget{ux6cbbux7406ux4e0eux7248ux672c}{%
 \subsection{治理与版本}\label{ux6cbbux7406ux4e0eux7248ux672c}}
@@ -826,7 +830,7 @@ guardian；明确自托管风险 \\
 \subsection{DRM 的诚实目标}\label{drm-ux7684ux8bdaux5b9eux76eeux6807}}
 
 PC
-上的本地程序必须获得足以运行的代码与数据，因此有能力的逆向工程者最终可能绕过本地检查。OLP
+上的本地程序必须获得足以运行的代码与数据，因此有能力的逆向工程者最终可能绕过本地检查。OGOP
 不以``永不被破解''为安全声明。
 
 近期针对 Denuvo
@@ -835,7 +839,7 @@ PC
 (\protect\hyperlink{ref-volckmann2025}{William M. Volckmann II
 2025})。这项研究的外推受样本和模型限制，但支持一个更克制的产品目标：保护首发窗口、提高完整破解和版本维护成本，而不是永久控制每一台玩家电脑。
 
-OLP 可以形成纵深防御：
+OGOP 可以形成纵深防御：
 
 \begin{verbatim}
 链上 License
@@ -911,7 +915,7 @@ Record 模式分别列出 (\protect\hyperlink{ref-itchpayments2026}{itch.io
 (\protect\hyperlink{ref-epicdistribution2026}{Epic Games
 2026})。这些例子说明平台并非只卖带宽。
 
-OLP 的经济价值不是把所有平台费用降到零，而是让开发者能够选择：
+OGOP 的经济价值不是把所有平台费用降到零，而是让开发者能够选择：
 
 \begin{itemize}
 \tightlist
@@ -944,7 +948,7 @@ the Ninth Circuit 2010})。在 \emph{Capitol Records v. ReDigi}
 (\protect\hyperlink{ref-redigi2018}{United States Court of Appeals for
 the Second Circuit 2018})。
 
-因此，OLP
+因此，OGOP
 的链上转移不能自行合法化未经授权的文件复制。发行方必须在权利清单中明确授权转让所必需的复制、下载和使用步骤，并由专业法律审查确认其效力。
 
 \hypertarget{ux6b27ux76dfux8f6fux4ef6ux7528ux5c3dux7684ux7279ux5b9aux8defux5f84}{%
@@ -955,13 +959,13 @@ the Second Circuit 2018})。
 (\protect\hyperlink{ref-usedsoft2012}{Court of Justice of the European
 Union 2012})。
 
-该判决为可转让软件许可证提供了重要参考，也直接暴露技术难题：法律可以要求卖方使副本不可用，普通开放协议却不能证明某个离线硬盘已经删除文件。OLP
+该判决为可转让软件许可证提供了重要参考，也直接暴露技术难题：法律可以要求卖方使副本不可用，普通开放协议却不能证明某个离线硬盘已经删除文件。OGOP
 用链上唯一控制者和限时凭证表达合法资格，但不会把``最终技术收敛''冒充``已证明彻底删除''。
 
 \hypertarget{ux534fux8baeux58f0ux660e}{%
 \subsection{协议声明}\label{ux534fux8baeux58f0ux660e}}
 
-每个 OLP 产品必须展示三层声明：
+每个 OGOP 产品必须展示三层声明：
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -974,7 +978,7 @@ Union 2012})。
   \textbf{司法辖区声明}：退款、消费者保护、税务与转让限制由哪些主体承担。
 \end{enumerate}
 
-本文不是法律意见。OLP
+本文不是法律意见。OGOP
 的开放标准不能替代实际发行地区的消费者、税务、反洗钱、制裁、证券、数据保护与知识产权审查。
 
 \hypertarget{ux53c2ux8003ux5b9eux73b0ux4e0eux5206ux9636ux6bb5ux91c7ux7528ux8defux7ebf}{%
@@ -1052,9 +1056,9 @@ SDK、独立索引器、第三方启动器和市场。治理重点从``官方提
 \hypertarget{ux7ed3ux8bba}{%
 \section{结论}\label{ux7ed3ux8bba}}
 
-买断制软件的关键不是让一个下载文件无法复制，而是让合法取得的数字使用权在商店之外仍然可证明、可使用、可携带并按明确规则流转。
+买断制游戏的关键不是让一个下载文件无法复制，而是让合法取得的数字使用权在商店之外仍然可证明、可使用、可携带并按明确规则流转。
 
-OLP 把这一目标分成四层。第一层用钱包、License
+OGOP 把这一目标分成四层。第一层用钱包、License
 NFT、设备激活和限时本地凭证建立最小闭环；第二层承载玩家身份、存档、成就和特殊内容；第三层吸收销售、支付、税务、退款和流转的现实复杂性；第四层通过开放规范和兼容实现避免形成新的围墙花园。
 
 这套系统接受几个不舒服但必要的事实：NFT

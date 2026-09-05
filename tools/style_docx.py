@@ -10,7 +10,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DOCX_PATH = PROJECT_ROOT / "whitepaper" / "open-license-protocol-whitepaper.docx"
+DOCX_PATH = PROJECT_ROOT / "whitepaper" / "open-game-ownership-protocol-whitepaper.docx"
 INK = RGBColor(0x17, 0x21, 0x26)
 TEAL = RGBColor(0x08, 0x7F, 0x8C)
 MUTED = RGBColor(0x62, 0x70, 0x78)
@@ -47,10 +47,10 @@ def add_page_number(paragraph) -> None:
 
 
 document = Document(DOCX_PATH)
-document.core_properties.title = "Open License Protocol"
-document.core_properties.subject = "面向买断制软件的可携带数字使用权协议"
-document.core_properties.author = "Open License Protocol"
-document.core_properties.keywords = "数字使用权, 软件许可证, License NFT, 买断制游戏, 开放协议"
+document.core_properties.title = "Open Game Ownership Protocol"
+document.core_properties.subject = "OGOP by OGO：面向买断制电子游戏的可携带数字使用权协议"
+document.core_properties.author = "Open Gaming Oasis (OGO)"
+document.core_properties.keywords = "数字使用权, 游戏许可证, License NFT, 买断制游戏, 开放协议"
 
 for section in document.sections:
     section.page_width = Cm(21)
@@ -63,7 +63,7 @@ for section in document.sections:
     section.footer_distance = Cm(1.0)
     section.header.is_linked_to_previous = False
     header = section.header.paragraphs[0]
-    header.text = "OPEN LICENSE PROTOCOL  ·  WHITEPAPER v0.1"
+    header.text = "OGOP BY OGO  ·  WHITEPAPER v0.1"
     header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     for run in header.runs:
         run.font.name = "Arial"

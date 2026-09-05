@@ -9,7 +9,7 @@ $latexCompiler = "C:\Users\GHOST_AKU\.codex\plugins\cache\openai-bundled\latex\0
 
 Push-Location $whitepaperDir
 try {
-    & $pandoc "open-license-protocol-whitepaper.md" `
+    & $pandoc "open-game-ownership-protocol-whitepaper.md" `
         --from "markdown+smart" `
         --to latex `
         --standalone `
@@ -19,12 +19,12 @@ try {
         --resource-path "." `
         --toc `
         --number-sections `
-        --output "open-license-protocol-whitepaper.tex"
+        --output "open-game-ownership-protocol-whitepaper.tex"
     if ($LASTEXITCODE -ne 0) {
         throw "Pandoc exited with code $LASTEXITCODE"
     }
 
-    & $python $latexCompiler "open-license-protocol-whitepaper.tex" `
+    & $python $latexCompiler "open-game-ownership-protocol-whitepaper.tex" `
         --compiler tectonic `
         --output-directory "."
     if ($LASTEXITCODE -ne 0) {

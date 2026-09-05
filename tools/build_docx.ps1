@@ -8,7 +8,7 @@ $python = "C:\Users\GHOST_AKU\.cache\codex-runtimes\codex-primary-runtime\depend
 
 Push-Location $whitepaperDir
 try {
-    & $pandoc "open-license-protocol-whitepaper.md" `
+    & $pandoc "open-game-ownership-protocol-whitepaper.md" `
         --from "markdown+smart" `
         --to docx `
         --standalone `
@@ -17,7 +17,7 @@ try {
         --resource-path "." `
         --toc `
         --number-sections `
-        --output "open-license-protocol-whitepaper.docx"
+        --output "open-game-ownership-protocol-whitepaper.docx"
     if ($LASTEXITCODE -ne 0) {
         throw "Pandoc exited with code $LASTEXITCODE"
     }

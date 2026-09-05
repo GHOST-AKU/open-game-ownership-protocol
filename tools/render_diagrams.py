@@ -128,7 +128,7 @@ def render_tradeoff():
     draw.polygon([a, b, c], outline=ACCENT, width=10)
     center = (WIDTH // 2, 940)
     draw.ellipse((center[0] - 210, center[1] - 110, center[0] + 210, center[1] + 110), fill=PALE, outline=ACCENT, width=5)
-    for idx, line in enumerate(["OLP 默认折中", "限时离线 + 有界收敛"]):
+    for idx, line in enumerate(["OGOP 默认折中", "限时离线 + 有界收敛"]):
         use_font = F_LAYER if idx == 0 else F_SMALL
         bbox = draw.textbbox((0, 0), line, font=use_font)
         draw.text((center[0] - (bbox[2] - bbox[0]) / 2, center[1] - 70 + idx * 65), line, font=use_font, fill=ACCENT if idx == 0 else MUTED)

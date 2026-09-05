@@ -1,15 +1,17 @@
-# Open License Protocol
+# OGOP — Open Game Ownership Protocol
 
-Open License Protocol（OLP）是一个面向买断制游戏与其他软件的开放数字使用权协议提案。
+**by OGO — Open Gaming Oasis**
 
-它不试图建立新的软件商店，也不规定软件必须如何支付或纳税。它定义的是：购买完成后，如何以钱包和 License NFT 表达数字使用权；软件如何验证并签发限时本地凭证；身份、存档、成就、销售和开放生态如何在这一内核之上组合。
+Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数字使用权协议提案。
+
+它不试图建立新的游戏商店，也不规定游戏必须如何支付或纳税。它定义的是：购买完成后，如何以钱包和 License NFT 表达数字使用权；游戏如何验证并派生限时本地凭证；玩家身份、存档、成就、销售和开放生态如何在这一内核之上组合。
 
 ## 文档入口
 
-- [白皮书 PDF](whitepaper/open-license-protocol-whitepaper.pdf)
-- [白皮书 Word 文档](whitepaper/open-license-protocol-whitepaper.docx)
-- [白皮书 Markdown 源稿](whitepaper/open-license-protocol-whitepaper.md)
-- [白皮书 LaTeX 源稿](whitepaper/open-license-protocol-whitepaper.tex)
+- [白皮书 PDF](whitepaper/open-game-ownership-protocol-whitepaper.pdf)
+- [白皮书 Word 文档](whitepaper/open-game-ownership-protocol-whitepaper.docx)
+- [白皮书 Markdown 源稿](whitepaper/open-game-ownership-protocol-whitepaper.md)
+- [白皮书 LaTeX 源稿](whitepaper/open-game-ownership-protocol-whitepaper.tex)
 - [参考文献数据库](whitepaper/references.bib)
 - [资料来源与证据用途](whitepaper/sources.md)
 - [白皮书设计规格](design/2026-09-03-whitepaper-design.md)
@@ -20,3 +22,5 @@ PDF、LaTeX 与 DOCX 均由同一 Markdown 源稿和 BibTeX 文献库生成，�
 ## 状态
 
 当前版本是协议研究与设计白皮书，不是已部署网络、已审计合约、法律意见或投资产品。Ethereum/EVM 仅作为 v0.1 参考实现方向。
+
+“Ownership”仅指协议承认的游戏许可证最终处分权，不代表游戏著作权或其他底层知识产权，也不承诺转让发生时已签发的离线凭证或旧文件会被瞬间删除。
