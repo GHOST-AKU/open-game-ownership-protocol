@@ -14,7 +14,7 @@ WHITEPAPER_V02_REVIEW_DRAFT_COMPLETE
 
 ## next_phase
 
-EXTERNAL_REVIEW_PROPOSED_NOT_SENT
+LIGHTWEIGHT_LICENSE_DECISION_PENDING_AND_COVER_DIRECTION_PENDING
 
 ## status
 
@@ -26,6 +26,8 @@ EXTERNAL_REVIEW_PROPOSED_NOT_SENT
 - 任务 0002 先例比较、0003 法律研究与退款状态模型已交付；指定法源及锁定源码有来源记录，18 条退款场景为人工模型案例。
 - 生产法律就绪仍未达到；合同建议不是正式法律政策。
 - 白皮书 v0.2 PDF／Word 构建及结构检查通过；沿用用户此前要求未做逐页视觉检查。Core 与 P0 模型保持不变。
+- 0004 名称初筛及 0005 轻量许可研究已交付；完整商标 clearance 未完成，许可未裁决，仓库仍无生效 LICENSE。
+- 用户指出 PDF 封面需要重做；方向“待会说”，等待后续指示，本次未改 PDF。
 
 ## active_tasks
 
@@ -33,8 +35,8 @@ EXTERNAL_REVIEW_PROPOSED_NOT_SENT
 - `OGOP-TASK-0002` — DONE_RESEARCH — prior-art comparison
 - `OGOP-TASK-0003` — DONE_RESEARCH_AND_MODEL — 法律/退款补证（非生产法律批准）
 - `OGOP-TASK-0008` — DONE_REVIEW_DRAFT — 白皮书 v0.2 整合（未视觉验收／未新一轮外部评审）
-- `OGOP-TASK-0004` — READY_BUT_NOT_PRIMARY — naming clearance
-- `OGOP-TASK-0005` — READY_BUT_NOT_PRIMARY — licensing/governance decision
+- `OGOP-TASK-0004` — INITIAL_SCREEN_COMPLETE — 正式 naming clearance 未完成
+- `OGOP-TASK-0005` — RESEARCH_COMPLETE_DECISION_PENDING — 轻量许可方案待裁决
 
 ## blockers
 
@@ -64,7 +66,8 @@ EXTERNAL_REVIEW_PROPOSED_NOT_SENT
 - base_head_before_p0: `28075b518b2fd9408a0577c6a8de7f47c6e75334`
 - p0_commit: `b38cd32`
 - p1_research_commit: `4d2c28f`
-- commit_state: 本文件随白皮书 v0.2 整合提交；精确 HEAD 与工作区状态以 live Git 为准。
+- whitepaper_v02_commit: `556dba3`
+- commit_state: 本文件随 0004／0005 轻量研究提交；精确 HEAD 与工作区状态以 live Git 为准。
 - remote_publication: P0、P1 及本次白皮书整合未推送；远端状态以 live Git 为准。
 
 ## artifact_state
@@ -80,4 +83,4 @@ EXTERNAL_REVIEW_PROPOSED_NOT_SENT
 
 ## restart_gate
 
-新线程先读取 `HANDOFF_NEXT_THREAD.md` 顶部更新和四个真相源文件，再读白皮书 v0.2、整合记录与 Core/P1 依据；不重新讨论已冻结命名，不重做已完成 P0／0002／0003／0008。下一步建议新的外部审阅；未获授权不得对外发送，也不能自动开始合约、网站或许可裁决。
+新线程先读取交接最新更新、状态与 `research/p1-0405-2026-09-06/recommendation.md`。当前等待轻量许可方案裁决及封面方向；不扩大研究，不重开命名，不把初筛当正式商标通过，不把建议当已生效 LICENSE。外部审阅尚未发送。

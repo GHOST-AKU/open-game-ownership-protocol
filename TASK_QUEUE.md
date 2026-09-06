@@ -45,14 +45,17 @@
 
 ### OGOP-TASK-0004：完成 naming clearance
 
-- 状态：READY_BUT_NOT_PRIMARY
+- 状态：INITIAL_SCREEN_COMPLETE（2026-09-06；正式 clearance 未完成）
 - 范围：商标、域名、GitHub、npm、PyPI、crates、Steam/App Store 和与 OGP 的混淆。
 - 限制：OGOP by OGO 已正式裁决；发现实质法律风险时报告，不能自动改名。
+- 交付：`research/p1-0405-2026-09-06/recommendation.md` 与 `name-checks.json`；部分域名超时、App Store 区域验证有限，未完成正式商标注册库排查。
 
 ### OGOP-TASK-0005：裁决开源规范与商标治理栈
 
-- 状态：READY_BUT_NOT_PRIMARY
+- 状态：RESEARCH_COMPLETE_DECISION_PENDING（2026-09-06）
 - 比较：OWFa/OWF CLA、Community Specification 1.0、CC0、Apache-2.0、CC BY 4.0 和品牌商标政策。
+- 建议：当前开放研究稿采用代码 Apache-2.0、原创文档 CC BY 4.0、品牌独立说明；正式标准采用前明确专利承诺。未加入生效 LICENSE，未公开仓库。
+- 用户约束：轻量研究、控制时间与计算资源；不建立新的治理服务。详见上述研究建议。
 
 ## P2 — 概念储备，不进入当前实施
 
@@ -60,6 +63,7 @@
 
 - 状态：BACKLOG
 - 输入：`brand/OGO1.0.png` 与 `brand/README.md`。
+- 封面专项：用户认为当前 PDF 封面需要重做，但要求方向“待会说”；WAITING_USER_DIRECTION，本次未改 PDF。
 - 输出候选：OGOP 单色子标、品牌层级、字体/颜色/留白规范、商标使用规则。
 
 ### OGOP-TASK-0007：OGO Key / OGO Cartridge 概念验证

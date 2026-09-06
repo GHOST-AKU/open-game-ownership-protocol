@@ -1,0 +1,103 @@
+{
+  "checked_at_utc": "2026-09-06T14:20:53.626382+00:00",
+  "scope": "Limited exact-name checks, not legal clearance or a guarantee of registrability",
+  "checks": [
+    {
+      "service": "npm",
+      "query": "ogop",
+      "url": "https://registry.npmjs.org/ogop",
+      "http_status": 404,
+      "result": "NOT_FOUND"
+    },
+    {
+      "service": "PyPI",
+      "query": "ogop",
+      "url": "https://pypi.org/pypi/ogop/json",
+      "http_status": 404,
+      "result": "NOT_FOUND"
+    },
+    {
+      "service": "crates",
+      "query": "ogop",
+      "url": "https://crates.io/api/v1/crates/ogop",
+      "http_status": 404,
+      "result": "NOT_FOUND"
+    },
+    {
+      "service": "npm",
+      "query": "open-game-ownership-protocol",
+      "url": "https://registry.npmjs.org/open-game-ownership-protocol",
+      "http_status": 404,
+      "result": "NOT_FOUND"
+    },
+    {
+      "service": "PyPI",
+      "query": "open-game-ownership-protocol",
+      "url": "https://pypi.org/pypi/open-game-ownership-protocol/json",
+      "http_status": 404,
+      "result": "NOT_FOUND"
+    },
+    {
+      "service": "crates",
+      "query": "open-game-ownership-protocol",
+      "url": "https://crates.io/api/v1/crates/open-game-ownership-protocol",
+      "http_status": 404,
+      "result": "NOT_FOUND"
+    },
+    {
+      "service": "RDAP",
+      "query": "ogop.org",
+      "url": "https://rdap.org/domain/ogop.org",
+      "result": "UNVERIFIED",
+      "error": "timeout"
+    },
+    {
+      "service": "RDAP",
+      "query": "ogop.com",
+      "url": "https://rdap.org/domain/ogop.com",
+      "result": "UNVERIFIED",
+      "error": "timeout"
+    },
+    {
+      "service": "RDAP",
+      "query": "opengameownershipprotocol.org",
+      "url": "https://rdap.org/domain/opengameownershipprotocol.org",
+      "result": "UNVERIFIED",
+      "error": "timeout"
+    },
+    {
+      "service": "RDAP",
+      "query": "opengamingoasis.org",
+      "url": "https://rdap.org/domain/opengamingoasis.org",
+      "http_status": 404,
+      "result": "NOT_FOUND"
+    },
+    {
+      "service": "Steam",
+      "query": "OGOP",
+      "url": "https://store.steampowered.com/api/storesearch/?term=OGOP&l=english&cc=US",
+      "http_status": 200,
+      "final_url": "https://store.steampowered.com/api/storesearch/?term=OGOP&l=english&cc=US",
+      "result": {
+        "total": 1,
+        "items": [
+          {
+            "id": 3781990,
+            "name": "Ogopogo"
+          }
+        ]
+      }
+    },
+    {
+      "service": "Apple",
+      "query": "1592554338",
+      "url": "https://itunes.apple.com/lookup?id=1592554338&country=us",
+      "http_status": 200,
+      "final_url": "https://itunes.apple.com/lookup?id=1592554338&country=us",
+      "result": {
+        "resultCount": 0,
+        "items": []
+      }
+    }
+  ]
+}

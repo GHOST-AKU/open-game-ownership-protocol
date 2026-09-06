@@ -18,6 +18,7 @@ Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数
 - [双模型一致性报告](specification/conformance/REPORT.md)
 - [P1 现有技术、法律与退款研究交付](research/p1-2026-09-06/README.md)
 - [白皮书 v0.2 整合与验证记录](whitepaper/v0.2-review.md)
+- [04／05 名称初筛与轻量许可建议](research/p1-0405-2026-09-06/recommendation.md)
 - [OGO 品牌资产交接](brand/README.md)
 - [白皮书 PDF](whitepaper/open-game-ownership-protocol-whitepaper.pdf)
 - [白皮书 Word 文档](whitepaper/open-game-ownership-protocol-whitepaper.docx)

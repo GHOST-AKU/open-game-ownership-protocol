@@ -38,6 +38,8 @@ OGOP by OGO
 
 OGOP Core Specification v0.2 与 P1 0002／0003 已整合为白皮书 v0.2 审阅稿，Markdown／TeX／PDF／DOCX 已同步。当前为 WHITEPAPER_V02_REVIEW_DRAFT_COMPLETE；构建与结构检查完成，逐页视觉验收按此前用户要求未进行。任务 0004／0005 尚未完成；下一步建议新的外部审阅。当前结果不等于生产链实现、跨团队互操作、独立安全审计或生产法律就绪。
 
+最新工作：0004 名称初筛、0005 轻量许可比较已完成研究交付，正式 clearance 与许可裁决仍未完成。用户要求控制时间／计算资源；PDF 封面重做方向待用户稍后提供。见 `research/p1-0405-2026-09-06/recommendation.md`。
+
 ## frozen
 
 - `OGOP by OGO` 正式名称和组织关系；
