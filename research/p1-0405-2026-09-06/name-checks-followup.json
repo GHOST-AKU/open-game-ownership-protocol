@@ -1,0 +1,83 @@
+{
+  "bootstrap": "https://data.iana.org/rdap/dns.json",
+  "note": "Registry records only; 404 is not a guarantee of registrability. No registrations purchased.",
+  "results": [
+    {
+      "domain": "ogop.org",
+      "url": "https://rdap.publicinterestregistry.org/rdap/domain/ogop.org",
+      "checked_at": "2026-09-06T14:30:38.954240+00:00",
+      "http_status": 200,
+      "status": [
+        "client delete prohibited",
+        "client renew prohibited",
+        "client transfer prohibited",
+        "client update prohibited"
+      ],
+      "events": [
+        {
+          "eventAction": "transfer",
+          "eventDate": "2013-03-25T07:26:10.346Z"
+        },
+        {
+          "eventAction": "expiration",
+          "eventDate": "2027-04-25T00:16:26.346Z"
+        },
+        {
+          "eventAction": "registration",
+          "eventDate": "2003-04-25T00:16:26.346Z"
+        },
+        {
+          "eventAction": "last changed",
+          "eventDate": "2026-08-12T07:28:27Z"
+        },
+        {
+          "eventAction": "last update of RDAP database",
+          "eventDate": "2026-09-06T14:30:40.426Z"
+        }
+      ],
+      "result": "registry_record_found"
+    },
+    {
+      "domain": "ogop.com",
+      "url": "https://rdap.verisign.com/com/v1/domain/ogop.com",
+      "checked_at": "2026-09-06T14:30:38.954758+00:00",
+      "http_status": 200,
+      "status": [
+        "client transfer prohibited"
+      ],
+      "events": [
+        {
+          "eventAction": "registration",
+          "eventDate": "2000-04-12T23:40:17Z"
+        },
+        {
+          "eventAction": "expiration",
+          "eventDate": "2027-04-12T23:40:17Z"
+        },
+        {
+          "eventAction": "last changed",
+          "eventDate": "2026-04-13T08:57:18Z"
+        },
+        {
+          "eventAction": "last update of RDAP database",
+          "eventDate": "2026-09-06T14:30:18Z"
+        }
+      ],
+      "result": "registry_record_found"
+    },
+    {
+      "domain": "opengameownershipprotocol.org",
+      "url": "https://rdap.publicinterestregistry.org/rdap/domain/opengameownershipprotocol.org",
+      "checked_at": "2026-09-06T14:30:38.989318+00:00",
+      "http_status": 404,
+      "result": "not_found"
+    },
+    {
+      "domain": "opengamingoasis.org",
+      "url": "https://rdap.publicinterestregistry.org/rdap/domain/opengamingoasis.org",
+      "checked_at": "2026-09-06T14:30:39.284294+00:00",
+      "http_status": 404,
+      "result": "not_found"
+    }
+  ]
+}

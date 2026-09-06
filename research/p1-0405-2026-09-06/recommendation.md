@@ -2,7 +2,7 @@
 
 日期：2026-09-06。用户要求控制研究时间与计算资源；封面方向“待会说”，本次暂停封面工作。
 
-**建议现在采用轻量的开放研究稿方案：代码 Apache-2.0，规范／白皮书等原创文档 CC BY 4.0，名称与 Logo 单独说明。** 不成立工作组、不引入 CLA 服务、不创建新的治理平台。这是待裁决建议，本次没有加入生效 LICENSE 或公开仓库。
+**本次已采用轻量的开放研究稿方案：代码 Apache-2.0，规范／白皮书等原创文档 CC BY 4.0，名称与 Logo 单独说明。** 不成立工作组、不引入 CLA 服务、不创建新的治理平台。生效范围见根目录 `LICENSE.md`、`CONTRIBUTING.md` 与 `TRADEMARKS.md`；完整标准原文保存在 `LICENSES/`。
 
 必须说清一个边界：**CC BY 4.0 开放规范文本，但不授予实现规范所需的专利权。** 若准备把 OGOP 作为供独立实现者正式采用的标准，或接收外部核心规范贡献，应在该节点明确专利承诺方案；不能把文档开放称为已经完成标准专利政策。[CC BY 4.0 §2(b)(2)](https://creativecommons.org/licenses/by/4.0/legalcode.en)
 
@@ -54,7 +54,7 @@ Community Specification 1.0 实际包含贡献协议、Scope、Notices、许可�
 | GitHub | `ogop in:name` 返回多个项目，含 `suppero/ogop`、`OliverEvans08/OGOP`；完整项目名查询在当前认证视图返回自有仓库 | 仓库名按账号命名空间管理；不是商标排他性或全站唯一性证明 |
 | Steam | 美国区 OGOP 查询返回近似名 Ogopogo，未返回完全同名项目 | 单地区、单次搜索，不是全球商店审核 |
 | App Store | 线索 app id 1592554338 在 Apple 美国区 lookup 返回零结果 | 无法验证该地区当前上架，不能证明全球不存在同名 App |
-| 域名 | `opengamingoasis.org` RDAP 返回 404；`ogop.org`、`ogop.com`、`opengameownershipprotocol.org` 超时 | 未确认后三者状态；404 也不构成注册保证，不继续反复轮询 |
+| 域名 | 通过 IANA RDAP bootstrap 直查：`ogop.org` 与 `ogop.com` 有注册记录；`opengameownershipprotocol.org` 与 `opengamingoasis.org` 返回 404 | 404 也不构成注册保证；两个短域名已被占用，未购买或申请任何域名。完整结果见 `name-checks-followup.json` |
 | 正式商标 | 查看 WIPO 数据库入口；未完成 WIPO／USPTO／EUIPO／CNIPA 的逐项检索和近似标识审查 | 正式 clearance 留待明确拟使用／注册地区时完成 |
 
 一手来源：[Open Game Protocol 文档](https://docs.opengameprotocol.com/build-on-og/open-game-endpoints/market)、[OGOP 软件产品页](https://i-wave.com/product_item_en/5726-ogop/)、[不丹 OGOP 项目](https://ogop.bt/ogop/)、[WIPO Global Brand Database](https://www.wipo.int/en/web/global-brand-database)。查询端点与 HTTP 结果见 [name-checks.json](name-checks.json)。GitHub 为当前授权视图的只读检索，不将自有私有仓库视为公开收录。
@@ -63,7 +63,7 @@ Community Specification 1.0 实际包含贡献协议、Scope、Notices、许可�
 
 ## 状态与停止点
 
-- 0004：`INITIAL_SCREEN_COMPLETE`；正式商标 clearance 与部分可注册性仍未完成。
-- 0005：`RESEARCH_COMPLETE_DECISION_PENDING`；推荐轻量方案，尚未生效。
+- 0004：`SCOPED_NAMING_REVIEW_COMPLETE`；已完成约定平台、相邻名称、精确包名与 RDAP 域名初筛。正式商标 clearance 仍是实际公开／注册地区确定后的发布门槛，不在本次小范围任务中虚报为已清除。
+- 0005：`DONE_LIGHTWEIGHT_LICENSE_POLICY`；代码 Apache-2.0、原创规范／研究文本 CC BY 4.0、品牌独立说明已落库。暂不采用 CLA、DCO 服务、Community Specification 或额外治理平台；正式标准阶段再单独裁决专利承诺。
 - PDF 封面：`WAITING_USER_DIRECTION`；用户要求稍后讨论，当前 PDF 未改动。
 - 白皮书与 Core 继续保持此前状态。本次没有把许可建议写成已经采用的法律政策。

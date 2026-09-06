@@ -43,18 +43,18 @@
 - 验证：PDF 21 页，Word 结构可读；29 个引用键可解析、18 条人工场景完整；Core 与 P0 报告保持不变。
 - 下一步建议：外部技术／法律审阅；本次未对外发送或发布。
 
-### OGOP-TASK-0004：完成 naming clearance
+### OGOP-TASK-0004：完成 naming clearance（约定范围）
 
-- 状态：INITIAL_SCREEN_COMPLETE（2026-09-06；正式 clearance 未完成）
+- 状态：SCOPED_NAMING_REVIEW_COMPLETE（2026-09-06；正式地区性商标 clearance 仍是发布门槛）
 - 范围：商标、域名、GitHub、npm、PyPI、crates、Steam/App Store 和与 OGP 的混淆。
 - 限制：OGOP by OGO 已正式裁决；发现实质法律风险时报告，不能自动改名。
-- 交付：`research/p1-0405-2026-09-06/recommendation.md` 与 `name-checks.json`；部分域名超时、App Store 区域验证有限，未完成正式商标注册库排查。
+- 交付：`research/p1-0405-2026-09-06/recommendation.md`、`name-checks.json` 与 `name-checks-followup.json`；完成相邻名称、精确包名、商店线索和 IANA RDAP 域名初筛。正式商标注册库排查留到实际国家、商品和服务明确后，不将本次初筛写成 clearance。
 
 ### OGOP-TASK-0005：裁决开源规范与商标治理栈
 
-- 状态：RESEARCH_COMPLETE_DECISION_PENDING（2026-09-06）
+- 状态：DONE_LIGHTWEIGHT_LICENSE_POLICY（2026-09-06）
 - 比较：OWFa/OWF CLA、Community Specification 1.0、CC0、Apache-2.0、CC BY 4.0 和品牌商标政策。
-- 建议：当前开放研究稿采用代码 Apache-2.0、原创文档 CC BY 4.0、品牌独立说明；正式标准采用前明确专利承诺。未加入生效 LICENSE，未公开仓库。
+- 决定：当前开放研究稿采用代码 Apache-2.0、原创文档 CC BY 4.0、品牌独立说明；正式标准采用前明确专利承诺。已落库 `LICENSE.md`、`LICENSES/`、`CONTRIBUTING.md` 与 `TRADEMARKS.md`。
 - 用户约束：轻量研究、控制时间与计算资源；不建立新的治理服务。详见上述研究建议。
 
 ## P2 — 概念储备，不进入当前实施

@@ -14,7 +14,7 @@ WHITEPAPER_V02_REVIEW_DRAFT_COMPLETE
 
 ## next_phase
 
-LIGHTWEIGHT_LICENSE_DECISION_PENDING_AND_COVER_DIRECTION_PENDING
+COVER_DIRECTION_PENDING_AND_EXTERNAL_REVIEW_PENDING
 
 ## status
 
@@ -26,7 +26,8 @@ LIGHTWEIGHT_LICENSE_DECISION_PENDING_AND_COVER_DIRECTION_PENDING
 - 任务 0002 先例比较、0003 法律研究与退款状态模型已交付；指定法源及锁定源码有来源记录，18 条退款场景为人工模型案例。
 - 生产法律就绪仍未达到；合同建议不是正式法律政策。
 - 白皮书 v0.2 PDF／Word 构建及结构检查通过；沿用用户此前要求未做逐页视觉检查。Core 与 P0 模型保持不变。
-- 0004 名称初筛及 0005 轻量许可研究已交付；完整商标 clearance 未完成，许可未裁决，仓库仍无生效 LICENSE。
+- 0004 已完成约定范围的名称／平台／包名／RDAP 域名初筛；正式商标 clearance 仍是实际地区、商品和服务确定后的发布门槛。
+- 0005 已落地 Apache-2.0（代码）、CC BY 4.0（原创规范／研究文本）及品牌独立说明；仓库暂不采用 CLA、DCO 服务、Community Specification 或额外治理平台。
 - 用户指出 PDF 封面需要重做；方向“待会说”，等待后续指示，本次未改 PDF。
 
 ## active_tasks
@@ -35,14 +36,14 @@ LIGHTWEIGHT_LICENSE_DECISION_PENDING_AND_COVER_DIRECTION_PENDING
 - `OGOP-TASK-0002` — DONE_RESEARCH — prior-art comparison
 - `OGOP-TASK-0003` — DONE_RESEARCH_AND_MODEL — 法律/退款补证（非生产法律批准）
 - `OGOP-TASK-0008` — DONE_REVIEW_DRAFT — 白皮书 v0.2 整合（未视觉验收／未新一轮外部评审）
-- `OGOP-TASK-0004` — INITIAL_SCREEN_COMPLETE — 正式 naming clearance 未完成
-- `OGOP-TASK-0005` — RESEARCH_COMPLETE_DECISION_PENDING — 轻量许可方案待裁决
+- `OGOP-TASK-0004` — SCOPED_NAMING_REVIEW_COMPLETE — 正式地区性商标 clearance 仍为发布门槛
+- `OGOP-TASK-0005` — DONE_LIGHTWEIGHT_LICENSE_POLICY — Apache-2.0／CC BY 4.0／品牌说明已落库
 
 ## blockers
 
 - 生产部署仍需具体 ChainProfile、签名字节格式、合约及真实 proof/最终性实现和审查；当前模型只消费已验证事实。
 - 恶意主机离线强制过期、物理设备唯一性和无限期数据/链可用性不作保证；这些不是可以默默标记为解决的待办。
-- naming clearance、开源治理尚未完成；白皮书 v0.2 尚待新一轮外部审阅。
+- 正式地区性 trademark clearance、生产部署、白皮书新一轮外部审阅仍未完成；轻量开源治理已落库。
 - 上线司法辖区、主体合同、内容授权链、PSP/MoR 风险分担和当地律师审查尚缺；研究交付不能替代这些事实与批准。
 
 ## frozen_decisions
@@ -68,7 +69,7 @@ LIGHTWEIGHT_LICENSE_DECISION_PENDING_AND_COVER_DIRECTION_PENDING
 - p1_research_commit: `4d2c28f`
 - whitepaper_v02_commit: `556dba3`
 - commit_state: 本文件随 0004／0005 轻量研究提交；精确 HEAD 与工作区状态以 live Git 为准。
-- remote_publication: P0、P1 及本次白皮书整合未推送；远端状态以 live Git 为准。
+- remote_publication: 本次更新将直接推送到现有私有远端；精确远端状态以 live Git 为准。
 
 ## artifact_state
 
@@ -83,4 +84,4 @@ LIGHTWEIGHT_LICENSE_DECISION_PENDING_AND_COVER_DIRECTION_PENDING
 
 ## restart_gate
 
-新线程先读取交接最新更新、状态与 `research/p1-0405-2026-09-06/recommendation.md`。当前等待轻量许可方案裁决及封面方向；不扩大研究，不重开命名，不把初筛当正式商标通过，不把建议当已生效 LICENSE。外部审阅尚未发送。
+新线程先读取交接最新更新、状态与 `research/p1-0405-2026-09-06/recommendation.md`。当前等待封面方向和外部审阅；不扩大研究，不重开命名，不把初筛当正式商标通过。轻量许可已生效，正式标准专利承诺另行裁决。
