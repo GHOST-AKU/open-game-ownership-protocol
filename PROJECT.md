@@ -36,7 +36,7 @@ OGOP by OGO
 
 ## current_phase
 
-OGOP Core Specification v0.2 信任与状态模型草案及双模型一致性验证已完成。当前为 P0_MODEL_SPEC_COMPLETE；P1 已解阻，尚未开始。本次结果不等于生产链实现、跨团队互操作或独立安全审计完成。
+OGOP Core Specification v0.2 信任与状态模型草案及双模型一致性验证已完成。P1 任务 0002 的现有技术研究、0003 的法律补证与退款状态模型也已交付；任务 0004／0005 尚未完成。下一步建议整合白皮书 v0.2 审阅稿。当前结果不等于生产链实现、跨团队互操作、独立安全审计或生产法律就绪。
 
 ## frozen
 
@@ -58,6 +58,7 @@ OGOP Core Specification v0.2 信任与状态模型草案及双模型一致性验
 6. `whitepaper/open-game-ownership-protocol-whitepaper.md`
 7. `specification/core-v0.2.md`（信任/状态模型的当前技术文本；替代白皮书 v0.1 对应旧描述）
 8. `specification/p0-review.md` 与 `specification/conformance/REPORT.md`（完成范围与验证证据）
+9. `research/p1-2026-09-06/README.md`、`prior-art.md`、`legal-scope.md`、`refund-state-machine.md`、`sources.md`（P1 0002／0003 当前研究及模型；合同建议尚非正式法律政策）
 
 ## repository
 

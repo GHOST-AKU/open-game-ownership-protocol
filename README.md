@@ -16,6 +16,7 @@ Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数
 - [Core v0.2 信任与状态模型草案](specification/core-v0.2.md)
 - [P0 完成范围与自审](specification/p0-review.md)
 - [双模型一致性报告](specification/conformance/REPORT.md)
+- [P1 现有技术、法律与退款研究交付](research/p1-2026-09-06/README.md)
 - [OGO 品牌资产交接](brand/README.md)
 - [白皮书 PDF](whitepaper/open-game-ownership-protocol-whitepaper.pdf)
 - [白皮书 Word 文档](whitepaper/open-game-ownership-protocol-whitepaper.docx)
@@ -36,3 +37,5 @@ PDF、LaTeX 与 DOCX 均由同一 Markdown 源稿和 BibTeX 文献库生成，�
 Core v0.2 的 P0 信任/状态模型已另行完成，含 107 个语义案例和 Python/JavaScript 双模型验证。涉及设备授权、本地凭证、转让收敛和退出/迁移时，以 Core v0.2 草案为当前技术文本。白皮书 Markdown/PDF/DOCX/TeX 仍为 v0.1，尚未回写或重新生成；模型通过不表示生产协议已完成互操作或安全审计。
 
 “Ownership”仅指协议承认的游戏许可证最终处分权，不代表游戏著作权或其他底层知识产权，也不承诺转让发生时已签发的离线凭证或旧文件会被瞬间删除。
+
+P1 任务 0002／0003 已完成指定研究和退款状态模型，含先例比较、法律辖区边界与 18 条人工场景；不是生产法律批准。当前建议将 Core v0.2 和研究结论整合成白皮书 v0.2 审阅稿。名称排查与开源治理裁决仍未完成。

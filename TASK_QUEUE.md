@@ -22,13 +22,18 @@
 
 ### OGOP-TASK-0002：建立 prior-art comparison matrix
 
-- 状态：READY（P0 模型规范交付完成；尚未执行）
+- 状态：DONE_RESEARCH（2026-09-06）
 - 比较：Valist、Madine et al. 2023、ERC-4907、ERC-5643、传统授权系统，以及 OGOP 的组合差异。
+- 交付：`research/p1-2026-09-06/prior-art.md` 与 `sources.md`；含两组比较矩阵、贡献边界及可回写 Related Work。
+- 验收边界：一手材料与锁定源码快照比较完成；不是穷尽新颖性检索、产品实测或专利结论。
 
 ### OGOP-TASK-0003：补全电子游戏法律和退款状态机
 
-- 状态：READY（P0 模型规范交付完成；尚未执行）
+- 状态：DONE_RESEARCH_AND_MODEL（2026-09-06；非生产法律批准）
 - 范围：美国判例辖区限制、Nintendo、Tom Kabinet、2024 Valve/UFC、发行方主动授权转售、撤回权与后续救济、拒付和下游买家。
+- 交付：`research/p1-2026-09-06/legal-scope.md`、`refund-state-machine.md` 与 `sources.md`；含 18 条人工模型案例。
+- 验收边界：指定法源研究及商业状态模型完成；上线国家、合同、内容授权链、PSP/MoR 配置与律师审核尚缺。
+- 后续整合建议：将 Core v0.2 与本研究包回写白皮书 v0.2；本次未修改 v0.1 渲染产物。
 
 ### OGOP-TASK-0004：完成 naming clearance
 
@@ -56,6 +61,7 @@
 
 ## 已完成
 
+- prior-art 比较与可防守贡献表述；指定法律补证、退款状态模型及 18 条人工场景（非法律就绪）；
 - Core v0.2 信任与状态模型草案、107 个语义案例和双模型一致性验证（非生产认证）；
 - 独立 Git 项目迁移；
 - 私有 GitHub 仓库建立与改名；
