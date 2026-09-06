@@ -2,7 +2,7 @@
 
 ## snapshot_time
 
-2026-09-06（P0 模型规范及 P1 0002／0003 研究交付）
+2026-09-06（白皮书 v0.2 审阅稿四格式整合完成）
 
 ## project
 
@@ -10,27 +10,29 @@ OGOP by OGO
 
 ## current_phase
 
-P0_MODEL_SPEC_COMPLETE_AND_P1_02_03_COMPLETE
+WHITEPAPER_V02_REVIEW_DRAFT_COMPLETE
 
 ## next_phase
 
-WHITEPAPER_V0_2_INTEGRATION_PROPOSED
+EXTERNAL_REVIEW_PROPOSED_NOT_SENT
 
 ## status
 
 - 项目继续，不归档。
 - `OGOP by OGO` 命名、范围和 Ownership 定义已冻结。
-- 白皮书 v0.1 已生成，但外部评审要求大修。
+- 白皮书 v0.1 曾获外部评审大修意见；当前四格式已整合为 v0.2 审阅稿，新一轮外部评审尚未进行。
 - Core v0.2 信任与状态模型已完成独立草案和 107 个双模型语义案例；范围见 `specification/p0-review.md`。
 - 模型层通过不等于生产合约、真实链证明、跨团队互操作或独立安全审计通过。
 - 任务 0002 先例比较、0003 法律研究与退款状态模型已交付；指定法源及锁定源码有来源记录，18 条退款场景为人工模型案例。
-- 生产法律就绪仍未达到；合同建议不是正式法律政策。白皮书各格式仍为 v0.1。
+- 生产法律就绪仍未达到；合同建议不是正式法律政策。
+- 白皮书 v0.2 PDF／Word 构建及结构检查通过；沿用用户此前要求未做逐页视觉检查。Core 与 P0 模型保持不变。
 
 ## active_tasks
 
 - `OGOP-TASK-0001` — DONE_MODEL_SPEC — Core v0.2 trust/state model
 - `OGOP-TASK-0002` — DONE_RESEARCH — prior-art comparison
 - `OGOP-TASK-0003` — DONE_RESEARCH_AND_MODEL — 法律/退款补证（非生产法律批准）
+- `OGOP-TASK-0008` — DONE_REVIEW_DRAFT — 白皮书 v0.2 整合（未视觉验收／未新一轮外部评审）
 - `OGOP-TASK-0004` — READY_BUT_NOT_PRIMARY — naming clearance
 - `OGOP-TASK-0005` — READY_BUT_NOT_PRIMARY — licensing/governance decision
 
@@ -38,7 +40,7 @@ WHITEPAPER_V0_2_INTEGRATION_PROPOSED
 
 - 生产部署仍需具体 ChainProfile、签名字节格式、合约及真实 proof/最终性实现和审查；当前模型只消费已验证事实。
 - 恶意主机离线强制过期、物理设备唯一性和无限期数据/链可用性不作保证；这些不是可以默默标记为解决的待办。
-- naming clearance、开源治理尚未完成；白皮书 v0.1 仍待后续回写。
+- naming clearance、开源治理尚未完成；白皮书 v0.2 尚待新一轮外部审阅。
 - 上线司法辖区、主体合同、内容授权链、PSP/MoR 风险分担和当地律师审查尚缺；研究交付不能替代这些事实与批准。
 
 ## frozen_decisions
@@ -61,14 +63,16 @@ WHITEPAPER_V0_2_INTEGRATION_PROPOSED
 - work_branch: `codex/ogop-core-v0.2`
 - base_head_before_p0: `28075b518b2fd9408a0577c6a8de7f47c6e75334`
 - p0_commit: `b38cd32`
-- commit_state: 本文件随 P1 0002／0003 交付提交；精确 HEAD 与工作区状态以 live Git 为准。
-- remote_publication: 本次 P0 与 P1 交付未推送；远端状态以 live Git 为准。
+- p1_research_commit: `4d2c28f`
+- commit_state: 本文件随白皮书 v0.2 整合提交；精确 HEAD 与工作区状态以 live Git 为准。
+- remote_publication: P0、P1 及本次白皮书整合未推送；远端状态以 live Git 为准。
 
 ## artifact_state
 
-- Markdown/PDF/DOCX/TeX 白皮书：已生成；
+- Markdown/PDF/DOCX/TeX 白皮书：已同步为 v0.2 审阅稿；PDF 21 页，Word 包含 9 张表格；
 - Core v0.2：`specification/core-v0.2.md`；验证：`specification/conformance/REPORT.md`。
 - P1 0002／0003：`research/p1-2026-09-06/README.md`；包含先例、法律、退款模型与来源记录。
+- 白皮书整合范围与实际验证：`whitepaper/v0.2-review.md`。
 - PDF/DOCX 最终逐页视觉验收：未完成，且此前被用户明确叫停；
 - OGO 母版目录：`E:\一些知识产权\OGO`；
 - 项目内主图：`brand/OGO1.0.png`；
@@ -76,4 +80,4 @@ WHITEPAPER_V0_2_INTEGRATION_PROPOSED
 
 ## restart_gate
 
-新线程先读取 `HANDOFF_NEXT_THREAD.md` 顶部更新和四个真相源文件，再读 Core v0.2、P0 完成记录与 P1 研究包；不重新讨论已冻结命名，不重做已完成的 P0／0002／0003。下一步建议白皮书 v0.2 整合审阅稿；不能把建议误记为已完成或自动开始合约、网站及法律许可裁决。
+新线程先读取 `HANDOFF_NEXT_THREAD.md` 顶部更新和四个真相源文件，再读白皮书 v0.2、整合记录与 Core/P1 依据；不重新讨论已冻结命名，不重做已完成 P0／0002／0003／0008。下一步建议新的外部审阅；未获授权不得对外发送，也不能自动开始合约、网站或许可裁决。

@@ -50,7 +50,8 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{OGOPMuted} OGOP by OGO}
-\fancyhead[R]{\footnotesize\sffamily\color{OGOPMuted} Whitepaper v0.1}
+\fancyhead[R]{\footnotesize\sffamily\color{OGOPMuted} Whitepaper v0.2
+Review Draft}
 \fancyfoot[C]{\footnotesize\sffamily\color{OGOPMuted}\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 
@@ -93,12 +94,12 @@ Protocol\par}
 \vspace{5mm}
 {\color{OGOPTeal}\rule{\textwidth}{2pt}\par}
 \vspace{9mm}
-{\sffamily\fontsize{19}{26}\selectfont OGOP by
-OGO：面向买断制电子游戏的可携带数字使用权协议\par}
+{\sffamily\fontsize{19}{26}\selectfont OGOP by OGO
+面向买断制电子游戏的可携带数字使用权协议\par}
 \vfill
-{\sffamily\large 白皮书 v0.1\par}
+{\sffamily\large 白皮书 v0.2 审阅稿\par}
 \vspace{3mm}
-{\sffamily\normalsize 2026-09-05\par}
+{\sffamily\normalsize 2026-09-06\par}
 \vspace{10mm}
 {\sffamily\small
 钱包控制 · License NFT · 限时本地能力 · 开放生态\par}
@@ -108,12 +109,14 @@ OGO：面向买断制电子游戏的可携带数字使用权协议\par}
 
 \section*{执行摘要}
 \addcontentsline{toc}{section}{执行摘要}
-本文提出由 Open Gaming Oasis（OGO）制定的 Open Game Ownership
-Protocol（OGOP）：一种以钱包、License NFT
-与限时本地能力凭证为内核的买断制电子游戏数字使用权协议。OGOP
-将游戏使用权从单一商店账号中分离出来，使购买、持有、激活、离线使用和转移能够由不同平台共同识别。协议向上分为玩家身份与权益、销售支付税务与流转、开放生态三个组合层；这些上层能力均不得成为最小使用权内核的强制依赖。本文给出产品、许可证、钱包证明、设备激活与凭证刷新状态机，明确讨论离线连续性、转让后即时失效和无设备控制三者不可兼得的边界，并分析
-DRM、分发经济与不同司法辖区下的数字游戏转售限制。OGOP 不把 NFT
-等同于著作权，也不承诺游戏不可破解；它标准化的是发行方授予、玩家控制、游戏可以验证的数字使用权。
+Open Game Ownership Protocol（OGOP），由 Open Gaming
+Oasis（OGO）提出，是面向买断制电子游戏的可携带数字使用权协议草案。其内核以
+License 表达当前处分权，由 Owner
+登记设备授权，设备根据已验证链证据在本地派生限时凭证，不依赖永久在线的发行方凭证签发者。本文整合
+Core v0.2
+的信任与状态模型、现有技术比较，以及法律和退款研究。当前验证包括 107
+个双模型语义案例；真实链证明、生产合约、跨团队互操作和独立安全审查尚未完成。NFT
+软件许可、限时用户和离线借用均已有先例，本文的贡献定位为这些机制在游戏场景中的组合规则与保证边界。协议不转移著作权，不保证恶意主机强制到期或旧副本删除，也不替代消费者救济与具体辖区的法律审查。
 \clearpage
 
 \tableofcontents
@@ -123,445 +126,470 @@ DRM、分发经济与不同司法辖区下的数字游戏转售限制。OGOP 不
 \section*{摘要}\label{ux6458ux8981}}
 \addcontentsline{toc}{section}{摘要}
 
-数字游戏的复制成本已接近零，但``购买''仍经常被实现为某个平台数据库中的可撤销记录。付款、账号、许可证、游戏下载、更新、存档、成就、社区和税务被捆绑在同一个服务中。当平台退出、发行商关闭认证服务器、账户被封或商业关系终止时，玩家已经支付的游戏可能随之失效。
+购买游戏可以包含付款、平台账号、内容下载、使用许可、更新、存档和在线服务，但这些对象没有必须由同一主体永久控制的技术理由。OGOP
+希望让已授予的使用许可在兼容商店、钱包和客户端之间可以被识别，同时保留平台在发现、交付和服务方面的价值。
 
-Open Game Ownership
-Protocol（OGOP）提出一种分层替代方案。最内层只处理数字使用权：购买完成后为钱包铸造
-License
-NFT；软件通过钱包签名和链上状态完成首次激活；设备生成本地密钥并取得限时能力凭证；凭证有效期内可以离线运行；到期前重新验证
-NFT 持有人并刷新。玩家身份、存档、成就、DLC
-和在线服务组成第二层。支付、税务、退款和转售组成第三层。公开规范、SDK、兼容客户端与第三方服务形成第四层开放生态。
+OGOP 的最小闭环是：发行方按承诺的权利文本铸造 License；当前 Owner
+登记绑定设备密钥与期限的 DeviceGrant；设备验证登记及链状态后确定性派生
+LocalCapability；日常运行证明设备密钥持有，刷新使用新的有效证据。转让改变
+ownership\_epoch 与
+authorization\_epoch，使旧授权不能在新状态下继续取得资格。发行方停止销售不改变既有许可证的内核权限。
 
-本文的中心主张不是``把游戏做成 NFT''，而是：
+这套规则保证的是被合规验证器承认的授权关系。对遵守时间和缓存规则的客户端，旧凭证可在明确条件下收敛；对能修改程序、回拨时钟和恢复完整快照的主机，不存在本文所证明的强制到期上界。许可证唯一也不意味着物理副本或离线并发唯一。
 
-\begin{quote}
-\textbf{我们不标准化游戏如何出售。我们标准化钱包持有人如何取得、证明、激活和转移游戏的数字使用权。}
-\end{quote}
+\textbf{English abstract.} Open Game Ownership Protocol (OGOP), by Open
+Gaming Oasis (OGO), proposes portable use rights for buy-to-own video
+games. A current owner registers device grants, and devices
+deterministically derive bounded local capabilities from verified chain
+evidence. The issuer is not a permanent runtime signing authority. This
+review draft integrates the Core v0.2 trust and state model, prior-art
+analysis, and a commerce model separating refunds from license
+disposition. Its evidence comprises 107 semantic cases evaluated by two
+implementations written by the same author, not production
+interoperability or an independent security audit. NFT licensing,
+temporary user roles, and offline borrowing are prior art. OGOP claims
+an explicit composition and conditional semantics, not unbreakable DRM,
+guaranteed deletion, universal digital exhaustion, or legal readiness
+for deployment.
 
-\textbf{English abstract.} Open Game Ownership Protocol (OGOP),
-developed by Open Gaming Oasis (OGO), is a layered digital-use-rights
-protocol for buy-to-own video games. Its kernel combines wallet control,
-a License NFT, device authorization, and a time-bounded local
-capability. Player identity and benefits, commerce and compliance, and
-an open implementation ecosystem remain composable outer layers. OGOP
-does not transfer copyright, guarantee deletion of old files, or promise
-uncrackable DRM. It defines a portable, verifiable relationship among a
-game, an issuer, a rights manifest, a current owner, and software that
-consumes proof of that relationship.
+\hypertarget{ux6587ux6863ux5730ux4f4dux4e0eux9605ux8bfbux8303ux56f4}{%
+\section{文档地位与阅读范围}\label{ux6587ux6863ux5730ux4f4dux4e0eux9605ux8bfbux8303ux56f4}}
 
-\hypertarget{ux5f15ux8a00ux8d2dux4e70ux8bb0ux5f55ux4e0dux662fux53efux643aux5e26ux4f7fux7528ux6743}{%
-\section{引言：购买记录不是可携带使用权}\label{ux5f15ux8a00ux8d2dux4e70ux8bb0ux5f55ux4e0dux662fux53efux643aux5e26ux4f7fux7528ux6743}}
+本文为 v0.2 审阅稿，承接 v0.1
+外部评审要求的大修。它将已完成研究整合为连续论述，不能称为成熟标准、已部署网络、经独立审计的合约或法律意见。
 
-平台式数字发行解决了真实问题：发现产品、建立信任、收款、处理税务与退款、交付文件、自动更新、提供社区并维护消费者支持。问题在于，这些功能经常与软件运行资格共用同一账号和同一中心账本。用户无法把一份已经付款的使用权带到另一个兼容客户端，也无法在不获得原平台许可的情况下证明它属于自己。
+技术判定的完整字段、错误优先级与边界，以配套 \textbf{OGOP Core
+Specification v0.2-draft.1}
+为准。本文的字段摘录和公式用于解释该模型，不另行定义 wire
+protocol。配套的
+prior-art、法律和退款研究保留原始定位与详细案例。附录列出本次回应范围。
 
-这导致三个结构性后果。
-
-第一，商店、许可证与软件被错误地视为同一个产品。实际上，商店负责交易，许可证负责表达权利，软件负责执行功能。三者可以由不同主体提供。
-
-第二，数字商品的生命周期受到服务提供者寿命限制。美国现行 DMCA
-规避豁免专门处理部分外部认证服务器停止后的视频游戏，已经从侧面证明``服务终止导致合法取得的游戏失去可玩性''不是假设问题
-(\protect\hyperlink{ref-usco2024dmca}{United States Copyright Office
-2024})。2026 年欧盟委员会对``Stop Destroying
-Videogames''公民倡议的正式回应也承认了这一产业和消费者问题，同时没有在当时直接提出强制保持可玩的立法义务
-(\protect\hyperlink{ref-eu2026games}{European Commission 2026})。
-
-第三，分发平台的价格难以按功能拆分。文件下载本身可能很便宜，但税务、支付、欺诈、退款、社区、推荐和信任并不便宜。开发者因而很难判断平台分成究竟购买了多少增量需求，又有多少只是为原本由社交媒体带来的用户提供最后一公里交易。
-
-OGOP
-不试图消灭平台。它把平台从``使用权的唯一真相源''变为多个兼容发行、验证与服务节点之一。一个平台可以继续提供完整体验；独立开发者也可以只采用核心许可证；第三方则可以在核心之上提供身份、云存档、市场或税务服务。
-
-\hypertarget{ux95eeux9898ux6a21ux578bux672fux8bedux4e0eux76eeux6807}{%
-\section{问题模型、术语与目标}\label{ux95eeux9898ux6a21ux578bux672fux8bedux4e0eux76eeux6807}}
-
-\hypertarget{ux56dbux4e2aux4e0dux540cux7684ux5bf9ux8c61}{%
-\subsection{四个不同的对象}\label{ux56dbux4e2aux4e0dux540cux7684ux5bf9ux8c61}}
-
-本文严格区分以下对象：
-
-\textbf{软件作品}是受著作权及其他知识产权保护的代码、图像、音乐、文本与整体表达。
-
-\textbf{软件副本}是安装包、已安装文件、补丁、DLC
-或其他具体数据实例。副本可以被复制，且复制行为本身可能受到版权法限制。
-
-\textbf{数字使用权}是发行方依据公开许可证条款授予的运行、备份、更新、转移或访问相关服务的权限集合。
-
-\textbf{License NFT}是特定链上合约按照 OGOP
-语义记录的控制对象。它引用使用权条款，但不凭空创造条款中不存在的法律权利。
-
-\textbf{协议所有权（Ownership）}是对一份唯一标识、可转让游戏许可证的协议承认最终权限，包括转让该许可证、授权被允许的用户或设备，以及取得新有效凭证的权限。它不授予游戏著作权或其他底层知识产权，也不表示转让发生时，此前签发的离线凭证会立即停止执行或旧文件会被删除。
-
-因此，\texttt{持有\ License\ NFT} 不等于
-\texttt{拥有游戏著作权}，也不必然等于每个司法辖区都承认的物权所有权。唯一的是协议承认的当前最终处分权，而不是世界上唯一仍可执行的游戏副本。被委托的家庭成员或设备可以拥有有限使用能力，但不因此取得最终处分权。
-
-\hypertarget{ux76eeux6807}{%
-\subsection{目标}\label{ux76eeux6807}}
-
-OGOP v0.1 有六个目标：
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  让发行方把一份游戏使用权铸造给玩家指定的钱包；
-\item
-  让游戏不依赖某个商店账号即可验证当前持有人；
-\item
-  让一次在线验证产生可在限定时间内离线使用的本地凭证；
-\item
-  让同一许可证能够跨兼容商店、钱包、启动器和应用被识别；
-\item
-  让转让、赠与和继承成为明确的许可证状态变化；
-\item
-  让支付、税务、身份和增值服务保持可替换。
-\end{enumerate}
-
-\hypertarget{ux975eux76eeux6807}{%
-\subsection{非目标}\label{ux975eux76eeux6807}}
-
-OGOP v0.1 不解决以下问题：
-
-\begin{itemize}
-\tightlist
-\item
-  绝对阻止软件被复制或破解；
-\item
-  证明旧持有人已经删除所有离线文件；
-\item
-  统一全球软件物权、版权或消费者法；
-\item
-  规定唯一支付方式、稳定币、税务合约或商户主体；
-\item
-  建立官方商店、官方玩家身份或官方二手市场；
-\item
-  把生物特征上传、上链或直接转换为私钥；
-\item
-  发行可投资代币、承诺收益或启动流动性。
-\end{itemize}
-
-\hypertarget{ux56dbux5c42ux534fux8baeux67b6ux6784}{%
-\section{四层协议架构}\label{ux56dbux5c42ux534fux8baeux67b6ux6784}}
-
-\begin{figure}
-\hypertarget{fig:layers}{%
-\centering
-\includegraphics[width=0.92\textwidth,height=\textheight]{assets/four-layer-architecture.png}
-\caption{OGOP
-四层协议架构。外层可以更换，第一层保持最小、稳定和可验证。}\label{fig:layers}
-}
-\end{figure}
-
-\hypertarget{ux7b2cux4e00ux5c42ux6570ux5b57ux4f7fux7528ux6743ux5185ux6838}{%
-\subsection{第一层：数字使用权内核}\label{ux7b2cux4e00ux5c42ux6570ux5b57ux4f7fux7528ux6743ux5185ux6838}}
-
-第一层由产品标识、权利清单、License
-NFT、钱包证明、设备密钥和限时本地凭证组成。它回答``哪一个账户获得了哪一款软件的什么使用权，以及软件如何在不持续联网的情况下验证并消费该使用权''。
-
-支付可以触发铸造，但支付轨道不属于内核。玩家身份可以引用许可证，但身份服务不属于内核。任何实现若要求访问
-OGOP 维护方的专有服务器才能验证，就不符合最小内核的开放性目标。
-
-\hypertarget{ux7b2cux4e8cux5c42ux73a9ux5bb6ux8eabux4efdux4e0eux6743ux76ca}{%
-\subsection{第二层：玩家身份与权益}\label{ux7b2cux4e8cux5c42ux73a9ux5bb6ux8eabux4efdux4e0eux6743ux76ca}}
-
-第二层把有效许可证映射为玩家体验，包括假名身份、存档、成就、排行榜、DLC、特殊内容、云同步和多人服务。它可以使用第一层证明，却不得反过来决定
-NFT 是否存在。
-
-这一分离允许用户把公开身份与资产钱包隔离。例如，钱包只签署一个作用域明确的玩家密钥，游戏和社区看到的是
-\texttt{player\_id}，而不是所有链上购买历史。钱包可以控制多个资料；资料也可以在用户授权下更换控制钱包。
-
-\hypertarget{ux7b2cux4e09ux5c42ux9500ux552eux652fux4ed8ux7a0eux52a1ux4e0eux6d41ux8f6c}{%
-\subsection{第三层：销售、支付、税务与流转}\label{ux7b2cux4e09ux5c42ux9500ux552eux652fux4ed8ux7a0eux52a1ux4e0eux6d41ux8f6c}}
-
-第三层处理商业世界的复杂性：法币或稳定币收款、退款、拒付、税务、发票、制裁筛查、反欺诈、首次发行、赠与、转售与继承。它的输出是第一层理解的确定状态变化，例如
-\texttt{mint}、\texttt{transfer}、\texttt{redeem} 或 \texttt{burn}。
-
-同一许可证可以由信用卡、银行转账或稳定币购买。税务规则可以由平台、Merchant
-of Record
-或专门适配器执行。核心合约无需知道卡组织、发票格式或消费者所在国家。
-
-\hypertarget{ux7b2cux56dbux5c42ux5f00ux653eux751fux6001}{%
-\subsection{第四层：开放生态}\label{ux7b2cux56dbux5c42ux5f00ux653eux751fux6001}}
-
-第四层包括公开规范、SDK、测试向量、参考合约、参考验证器、兼容钱包、启动器、商店和第三方市场。开放生态不是一个更大的中心平台，而是保证多个实现对同一许可证语义达成一致的治理与兼容机制。
-
-协议维护者不得控制唯一
-RPC、唯一索引器、唯一元数据服务器或唯一合规服务。官方实现可以存在，但不得成为验证数字使用权的必要中介。
-
-\hypertarget{ux6570ux5b57ux4f7fux7528ux6743ux5185ux6838}{%
-\section{数字使用权内核}\label{ux6570ux5b57ux4f7fux7528ux6743ux5185ux6838}}
-
-\hypertarget{ux89c4ux8303ux5bf9ux8c61}{%
-\subsection{规范对象}\label{ux89c4ux8303ux5bf9ux8c61}}
-
-OGOP 内核定义五个稳定对象。
-
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}@{}}
+\begin{longtable}[]{@{}lll@{}}
 \toprule
-对象 & 作用 & 必要属性 \\
+材料 & 当前状态 & 证据不能替代的事项 \\
 \midrule
 \endhead
-Product & 标识软件与发行方 & \texttt{product\_id}, \texttt{issuer},
-\texttt{manifest\_hash} \\
-Edition & 区分标准版、豪华版或版本线 & \texttt{edition\_id},
-\texttt{product\_id}, \texttt{rights\_hash} \\
-License & 表示一份数字使用权 & \texttt{license\_id},
-\texttt{edition\_id}, \texttt{controller}, \texttt{policy},
-\texttt{status} \\
-Activation & 证明某钱包授权某设备 & \texttt{license\_id},
-\texttt{device\_key}, \texttt{nonce}, \texttt{issued\_at} \\
-Capability & 允许设备在限定范围和时间内运行 & \texttt{scope},
-\texttt{not\_before}, \texttt{expires\_at}, \texttt{evidence\_ref},
-\texttt{signature} \\
+Core v0.2 & 信任／状态模型草案 & 真实签名、链最终性及生产合约 \\
+双模型报告 & 107 个语义案例通过 & 跨团队互操作及独立安全审计 \\
+现有技术研究 & 指定先例、源码快照比较 & 穷尽新颖性或专利检索 \\
+法律与退款模型 & 指定法源、18 条人工场景 & 当地法律意见与支付系统实现 \\
 \bottomrule
 \end{longtable}
 
-\texttt{product\_id}
-必须在发行方命名空间内稳定，不能只依赖易冲突的产品名称。\texttt{rights\_hash}
-固定购买时适用的权利文本。发行方可以发布新条款，但不得悄悄用同一哈希替换旧条款。
+\hypertarget{ux95eeux9898ux6a21ux578bux4e0eux8303ux56f4}{%
+\section{问题模型与范围}\label{ux95eeux9898ux6a21ux578bux4e0eux8303ux56f4}}
 
-\hypertarget{evm-ux53c2ux8003ux914dux7f6e}{%
-\subsection{EVM 参考配置}\label{evm-ux53c2ux8003ux914dux7f6e}}
+\hypertarget{ux4f7fux7528ux6743ux4e0eux5e73ux53f0ux670dux52a1}{%
+\subsection{使用权与平台服务}\label{ux4f7fux7528ux6743ux4e0eux5e73ux53f0ux670dux52a1}}
 
-EVM 参考配置优先以 ERC-721 表示一证一权。ERC-721 已定义唯一 token 的
-\texttt{ownerOf}、授权和转移接口
-(\protect\hyperlink{ref-erc721}{Entriken 等 2018})。ERC-1155
-可以在一个合约中表示多种 token
-并批量查询或转移，适合大规模同版许可证，但同一类型份额不天然提供每份许可证的独立来源链
-(\protect\hyperlink{ref-erc1155}{Radomski 等 2018})。因此 OGOP v0.1 把
-ERC-721 作为规范参考，把 ERC-1155 兼容映射留作后续配置。
+商店提供发现、交易、下载和持续服务；许可证表达使用权限；游戏执行功能。OGOP
+将三者分开，使更换商店或启动器不必重建已经授予的许可记录。平台仍可提供完整体验，独立开发者也可只采用最小内核。
 
-一个合格的参考合约至少应满足以下不变量：
+服务退出问题必须逐项分析。移除发行方在线授权依赖可以维持某些游戏的激活路径，但不能重建消失的多人服务器，也不能从文件哈希恢复已经丢失的游戏内容。可携带使用权是一个具体的协议目标，而不是永久可玩的无条件保证。
+
+\hypertarget{ux6743ux5229ux4e0eux6267ux884cux7684ux4e0dux540cux5bf9ux8c61}{%
+\subsection{权利与执行的不同对象}\label{ux6743ux5229ux4e0eux6267ux884cux7684ux4e0dux540cux5bf9ux8c61}}
+
+\textbf{软件作品}包含代码、图像、音乐和其他受保护表达。\textbf{软件副本}是具体安装包、补丁或已安装数据。\textbf{数字使用许可}是权利人依据条款授予的权限集合。\textbf{License}
+是协议对某份许可的唯一标识及当前控制状态。
+
+\textbf{Ownership}
+是当前持有人对该许可证的协议承认最终处分权，包括转让、授权被允许的设备或用户、取得新凭证。\textbf{Delegation}
+是有限授权，\textbf{Capability}
+是证据绑定的设备运行资格，\textbf{Executability}
+是程序实际上能否运行。这些都不自动转移 Copyright，也不保证旧文件被删除。
+
+因此，链上当前 Owner
+唯一，不代表世界上只有一个仍可运行的副本。链记录也不自动解决盗窃、欺诈、合同成立或特定辖区的物权认定。
+
+\hypertarget{ux76eeux6807ux4e0eux975eux76eeux6807}{%
+\subsection{目标与非目标}\label{ux76eeux6807ux4e0eux975eux76eeux6807}}
+
+OGOP 聚焦可转让的买断游戏许可、Owner
+控制的设备授权、有限离线使用、发行方退出后的继续授权路径，以及支付与运行权限分离。允许多设备；第一版家庭委托由
+Owner 直接授权成员设备；更复杂的家庭与玩家治理属于扩展。
+
+本阶段不建设官方商店、不发行投资代币、不自研硬件、不统一全球版权和消费者法。Ethereum/EVM
+仅为参考配置方向，OGOP 是电子游戏 Protocol，不是通用数字资产协议的
+Profile。
+
+\hypertarget{related-work-ux4e0eux8d21ux732eux8fb9ux754c}{%
+\section{Related Work
+与贡献边界}\label{related-work-ux4e0eux8d21ux732eux8fb9ux754c}}
+
+\hypertarget{ux5df2ux6709ux673aux5236}{%
+\subsection{已有机制}\label{ux5df2ux6709ux673aux5236}}
+
+Valist 已使用 ERC-1155 软件许可证和钱包门控，不能把``用 NFT
+表示软件资格''作为 OGOP 的原创机制。Madine 等的 2023
+年论文及原型研究了软件许可 NFT、市场与依赖软件的版税分配
+(\protect\hyperlink{ref-valistlicenses}{Valist 不详a},
+\protect\hyperlink{ref-valistunity}{不详b};
+\protect\hyperlink{ref-valistcode}{Valist contributors 不详};
+\protect\hyperlink{ref-madine2023}{Madine 等 2023};
+\protect\hyperlink{ref-madinecode}{AnonGitter20221117 不详})。
+
+ERC-4907 分离 Owner 与有到期时间的 user；ERC-5643
+提出订阅续期、取消和到期接口。前者在核对时为 Final，后者为
+Stagnant。FlexNet Publisher 的 BORROW
+文档描述了联网借出、占用许可池席位并在借用期内离线使用的机制
+(\protect\hyperlink{ref-erc4907}{Ethereum Improvement Proposals 2022a},
+\protect\hyperlink{ref-erc5643}{2022b};
+\protect\hyperlink{ref-flexnetborrow}{Revenera 2025})。
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+先例 & 明确覆盖的机制 & 所审材料未规定的 OGOP 语义 \\
+\midrule
+\endhead
+Valist & 许可 token、钱包门控、购买及版税信息 & 设备 slot、双
+epoch、证据锚定本地期限 \\
+Madine 等 & 软件许可、市场、依赖收入分配 & 游戏设备授权及离线收敛模型 \\
+ERC-4907 & Owner／限时 user & 本地缓存、设备密钥与强制离线到期 \\
+ERC-5643 & 订阅生命周期接口 & 买断游戏的设备授权与运行验证 \\
+FlexNet BORROW & 浮动席位借用、离线使用 & Owner 链上登记与无发行方运行
+signer 的组合 \\
+\bottomrule
+\end{longtable}
+
+``未规定''仅指本文列出的文档与代码，没有证明相关产品绝无其他能力。窄接口不承担完整系统的所有职责。Valist
+的开放基础设施和分布式交付不能被误称为一概依赖中心服务器，但也不能据此推出永久保存或与
+OGOP 等价的新设备退出流程
+(\protect\hyperlink{ref-valistarchitecture}{Valist 不详c})。
+
+软件 token 的可转移性不证明底层许可法律上可转售。ERC-2981
+版税信息也不证明所有二级市场强制支付版税。比较的 Valist 源码锁定提交
+\texttt{610178a9}，Madine 原型锁定
+\texttt{008f6d24}；完整提交号见参考文献。本文没有复现其部署、性能或安全实验
+(\protect\hyperlink{ref-valistcode}{Valist contributors 不详};
+\protect\hyperlink{ref-madinecode}{AnonGitter20221117 不详})。
+
+\hypertarget{ux672cux6587ux7684ux8d21ux732eux4e0eux4ee3ux4ef7}{%
+\subsection{本文的贡献与代价}\label{ux672cux6587ux7684ux8d21ux732eux4e0eux4ee3ux4ef7}}
+
+本文提出面向电子游戏的一套明确组合：不可静默变更的权利承诺、Owner
+登记的设备授权、双
+epoch、证据时间锚定的本地派生、发行方退出后的授权路径，以及支付争议与许可证处分权限隔离。贡献证据是规范和可重复的语义案例，不是基础机制首创或全球新颖性证明。
+
+该组合带来设备登记交易成本、公开状态关联风险和链／资料可用性依赖。它不限制密钥克隆、全球离线并发或连续转让后的旧副本总量。具体性能、易用性和商业优势尚需通过实际部署与独立实验检验。
+
+\hypertarget{ux67b6ux6784ux4e0eux4fe1ux4efbux6839}{%
+\section{架构与信任根}\label{ux67b6ux6784ux4e0eux4fe1ux4efbux6839}}
+
+\hypertarget{ux5185ux6838ux548cux9002ux914dux5668}{%
+\subsection{内核和适配器}\label{ux5185ux6838ux548cux9002ux914dux5668}}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+部分 & 职责 & 与内核的关系 \\
+\midrule
+\endhead
+所有权与设备授权内核 & License、权利承诺、Owner、登记、派生 &
+定义最小授权规则 \\
+玩家权益 & 身份、存档、成就、DLC、在线服务 & 消费授权；不能改写 License
+存在性 \\
+商业适配器 & 支付、税务、退款、市场、交付 & 只能提交获授权的状态转换 \\
+治理与实现平面 & 规范、SDK、兼容性与版本 &
+横跨各部分；不是运行服务依赖层 \\
+\bottomrule
+\end{longtable}
+
+原有``四层''作为概念分组保留，但开放生态更准确地属于横向治理与实现平面。核心不调用商店、支付、税务、玩家身份或
+OGO
+服务。商业适配器可约束经过自己的交易，无法保证拦截默认开放的直接转让。
+
+\hypertarget{ux663eux5f0fux4f9dux8d56}{%
+\subsection{显式依赖}\label{ux663eux5f0fux4f9dux8d56}}
+
+独立验证依赖固定版本规范、ChainProfile、发行时锁定的
+RightsManifest，以及该 profile
+接受的链历史、合约代码身份、登记状态、Owner
+授权和设备密钥持有证明。发行方只负责产品及新 mint 权限，不能签出超越
+Owner 授权的运行资格。
+
+设备私钥证明密钥控制，不证明一台物理设备、不证明不可导出，也不证明客户端未被修改。RPC、镜像和
+Verifier 可以提供或验证相同证据，但没有 capability 签发权。
+
+\hypertarget{ux6743ux5229ux6e05ux5355ux4e0eux72b6ux6001ux5bf9ux8c61}{%
+\section{权利清单与状态对象}\label{ux6743ux5229ux6e05ux5355ux4e0eux72b6ux6001ux5bf9ux8c61}}
+
+\hypertarget{ux4e0dux53efux53d8ux627fux8bfaux548cux4fddux5b58}{%
+\subsection{不可变承诺和保存}\label{ux4e0dux53efux53d8ux627fux8bfaux548cux4fddux5b58}}
+
+RightsManifest
+锁定产品、版本、发行方、条款原始字节的承诺，以及设备、委托、授权和离线期限等策略。当前
+Core 的转让策略为 \texttt{OPEN\_TRANSFER}；v0.1 所列
+gated／non-transferable 候选不能据此声称已通过当前 Core 的兼容性验证。
+
+规范对象采用 UTF-8 JSON 和 RFC 8785 JCS，并进一步禁止 JSON
+number、重复键、未知字段和隐式默认值；计数及时间使用有界十进制字符串。字符串不做
+Unicode 归一化，集合字段按规定排序。域分离哈希为
+(\protect\hyperlink{ref-rfc8785}{Rundgren, Jordan, 和 Erdtman 2020})：
+
+\begin{verbatim}
+H(kind, object) = SHA-256(
+  UTF8("OGOP/0.2/" + kind + "\n") || JCS(object)
+)
+\end{verbatim}
+
+结果使用 64 位小写十六进制表示；换行为单字节 0x0a。\texttt{rights\_hash}
+对完整 RightsManifest 计算，条款文件则记录原始字节 SHA-256
+与长度。新增镜像不能静默改变已锁定的清单。
+
+安装器必须保存并允许导出规范清单、条款原文、profile、许可引用及验证规则资料。发行时应提供不同运营者的镜像。哈希只验证完整性，不提供数据本身；缺失资料应报
+\texttt{MISSING\_MANIFEST}，不能推定许可已不存在或自行编造条款。
+
+\hypertarget{license-ux4e0e-devicegrant}{%
+\subsection{License 与 DeviceGrant}\label{license-ux4e0e-devicegrant}}
+
+每份 License 记录当前 Owner、两个 epoch、终态、授权 slots、管理 nonce
+与迁移目标。初次 mint 的两个 epoch 为 1。状态为
+\texttt{ACTIVE}、\texttt{BURNED} 或 \texttt{MIGRATED}；销毁后的
+token\_id 不得复用。
+
+DeviceGrant 的关键内容如下，完整编码以 Core 为准：
+
+\begin{verbatim}
+DeviceGrant {
+  version: "0.2", license_ref, rights_hash,
+  owner, ownership_epoch, authorization_epoch,
+  slot, generation,
+  device_key: {scheme, public_key},
+  subject: {role: "OWNER" | "DELEGATE", player_key_or_null},
+  scope, not_before, expires_at
+}
+\end{verbatim}
+
+Owner 对完整 grant 和 profile 签名域授权。任意 relayer
+可提交，但必须由链执行在登记点验证当前 Owner、两个
+epoch、slot、generation、scope 和期限。ERC-721 的 approved/operator
+转让权限不等于登记设备权限 (\protect\hyperlink{ref-erc721}{Entriken 等
+2018}; \protect\hyperlink{ref-eip712}{Bloemen, Logvinov, 和 Evans
+2017})。
+
+登记状态公开保存，验证器不依赖隐藏的 consumed-nonce 服务器。相同 grant
+重提幂等，不增加配额或延长期限，也不重新启用撤销记录。替换到期 slot
+时旧登记必须退为 RELEASED，防止旧设备释放操作影响新一代授权。
+
+\hypertarget{ux914dux989dux4e0eux5bb6ux5eadux59d4ux6258}{%
+\subsection{配额与家庭委托}\label{ux914dux989dux4e0eux5bb6ux5eadux59d4ux6258}}
+
+\texttt{max\_devices} 限制当前 ownership epoch 的登记 slot。OWNER 和
+DELEGATE 共用配额，并受 \texttt{max\_delegated\_devices}
+限制。成员设备没有转让、mint、再委托或新增设备权限；subject
+标签不是现实家庭关系认证。
+
+释放授权时保留 generation，slot 冷却至旧的 reusable\_after 与
+\texttt{min(grant.expires\_at,\ release\_time\ +\ W)} 中较晚者，其中 W
+是最大离线期限。到期 grant 可直接替换。冷却限制同一 epoch 内快速复用
+slot，但不能阻止通过连续转让或 self-transfer 积累多个 epoch 的旧凭证。
+
+grant 到期后需要 Owner 重新签署并登记；有效 grant
+期间设备可用新证据静默刷新 capability。长期不活跃不会烧毁
+License。配额不等于物理设备计数，也不执行全球离线并发限制。
+
+\hypertarget{ux6fc0ux6d3bux4e0eux672cux5730ux6d3eux751f}{%
+\section{激活与本地派生}\label{ux6fc0ux6d3bux4e0eux672cux5730ux6d3eux751f}}
+
+\hypertarget{ux767bux8bb0ux4e0eux5237ux65b0ux6d41ux7a0b}{%
+\subsection{登记与刷新流程}\label{ux767bux8bb0ux4e0eux5237ux65b0ux6d41ux7a0b}}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  每个有效 \texttt{license\_id} 在链上只有一个当前控制账户；
+  客户端加载并验证产品的 RightsManifest、ChainProfile 和许可引用。
 \item
-  铸造事件能够追溯到确定的发行方和 \texttt{edition\_id}；
+  设备生成密钥，钱包显示产品、作用域、期限与登记 slot。
 \item
-  权利清单哈希在许可证存续期内不可被静默修改；
+  当前 Owner 签署 DeviceGrant；链上登记核对 Owner、双 epoch
+  与所有前置条件。
 \item
-  状态变化发出足以被独立索引器重建的事件；
+  设备取得 profile 可验证的最终链证据，验证 ACTIVE License 与 ACTIVE
+  grant 的一致性。
 \item
-  若许可证被宣传为不可撤销，合约不存在发行方任意
-  \texttt{revoke}、黑名单或暂停后门；
+  设备根据规范公式确定性派生 LocalCapability，不请求发行方在线签发。
 \item
-  若合约可升级，升级权限和用户风险必须显著披露，不能仍宣称无发行方控制。
+  日常启动验证缓存证明和设备运行挑战；刷新使用新证据，grant
+  到期才重新请求 Owner 授权。
 \end{enumerate}
 
-\hypertarget{ux8f6cux79fbux7b56ux7565}{%
-\subsection{转移策略}\label{ux8f6cux79fbux7b56ux7565}}
+智能账户的 ERC-1271
+签名在登记交易状态判定，后续刷新验证登记事实，不通过未来任意
+\texttt{eth\_call}
+重建历史授权。账户恢复不会自动撤销已登记设备，同地址恢复应显式
+RevokeAll。账户抽象可支持恢复、多签和代付，但相应实现仍有自身信任边界
+(\protect\hyperlink{ref-erc1271}{Giordano 等 2018};
+\protect\hyperlink{ref-erc4337}{Buterin 等 2021})。
 
-OGOP 不把所有许可证伪装成同一种商品。\texttt{policy} 至少公开声明：
+生物识别只在本地解锁随机密码学密钥，不能直接成为私钥或上链生物模板。作用域化认证凭证也不自动成为全局钱包身份
+(\protect\hyperlink{ref-webauthn3}{Cappalli 等 2026})。
 
-\begin{itemize}
-\tightlist
-\item
-  \texttt{OPEN\_TRANSFER}：持有人可以向兼容账户转移；
-\item
-  \texttt{POLICY\_GATED\_TRANSFER}：转移需要满足已哈希并公开的条件；
-\item
-  \texttt{NON\_TRANSFERABLE}：不可转移，只能使用或按条款销毁。
-\end{itemize}
+\hypertarget{ux94feux8bc1ux636eux7684ux4fddux8bc1ux7ea7ux522b}{%
+\subsection{链证据的保证级别}\label{ux94feux8bc1ux636eux7684ux4fddux8bc1ux7ea7ux522b}}
 
-协议的创新重点是
-\texttt{OPEN\_TRANSFER}。其他策略可以兼容，但客户端必须用消费者可理解的语言展示限制。一个只能由发行方许可转移、可以随时被撤销的
-token 不能仅凭``NFT''名称宣称用户拥有可自由处分的数字权利。
+\texttt{INDEPENDENT} 验证需覆盖最终 header／共识规则、state
+root、合约代码身份和被读取状态的证明，或通过独立节点完整重执行。单独
+block hash、ownerOf 回复或 EIP-1186 的证明包不足以证明链最终性；多个 RPC
+同意也不升级保证级别 (\protect\hyperlink{ref-eip1186}{Ethereum
+Improvement Proposals 2018})。
 
-\hypertarget{ux8d2dux4e70ux94f8ux9020ux6fc0ux6d3bux4e0eux9650ux65f6ux51edux8bc1}{%
-\section{购买、铸造、激活与限时凭证}\label{ux8d2dux4e70ux94f8ux9020ux6fc0ux6d3bux4e0eux9650ux65f6ux51edux8bc1}}
+Core 保留明确标记的 \texttt{TRUSTED\_RPC} 诊断输入，但它不能通过
+INDEPENDENT 验收，客户端不得静默降级。ChainProfile 必须固定启动
+checkpoint、过期及恢复规则、签名编码、存储布局、时间误差与资源上限。当前没有完成这些内容的生产链
+profile。
 
-\hypertarget{ux4eceux4ea4ux6613ux5230ux94f8ux9020}{%
-\subsection{从交易到铸造}\label{ux4eceux4ea4ux6613ux5230ux94f8ux9020}}
+\hypertarget{ux671fux9650ux8ba1ux7b97}{%
+\subsection{期限计算}\label{ux671fux9650ux8ba1ux7b97}}
 
-购买发生在第三层，铸造结果进入第一层。商业适配器在确认付款、税务和必要风控后生成一次性
-\texttt{MintAuthorization}：
+令 tE 为证据 block\_time，F 为 refresh\_age\_seconds，W 为
+max\_offline\_seconds。新派生需满足
+\texttt{tE\ \textless{}=\ now\ \textless{}\ tE\ +\ F}；F
+只限制新派生，不要求缓存凭证每次运行都重新联网。
 
-\begin{verbatim}
-MintAuthorization {
-  protocol_version,
-  issuer,
-  product_id,
-  edition_id,
-  recipient_account,
-  rights_hash,
-  transfer_policy,
-  order_commitment,
-  nonce,
-  expires_at
-}
-\end{verbatim}
-
-\texttt{order\_commitment}
-可以是订单记录的加盐承诺，不能直接把姓名、邮箱、账单地址或完整订单上链。合约必须拒绝重复
-nonce，使支付重试不会铸造多份许可证。退款与拒付不能靠发行方秘密夺回不可撤销许可证；运营者必须在销售前选择托管、延迟最终铸造、用户授权赎回或明确的争议政策。
-
-\hypertarget{ux6fc0ux6d3bux534fux8bae}{%
-\subsection{激活协议}\label{ux6fc0ux6d3bux534fux8bae}}
-
-\begin{figure}
-\hypertarget{fig:activation}{%
-\centering
-\includegraphics[width=0.92\textwidth,height=\textheight]{assets/activation-flow.png}
-\caption{购买后的首次激活与限时本地凭证流程。钱包只在授权设备时参与，日常运行使用设备密钥。}\label{fig:activation}
-}
-\end{figure}
-
-设备首次激活时执行以下流程：
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  软件验证自身 \texttt{product\_id}、目标链和许可证合约配置；
-\item
-  设备在 TPM、Secure Enclave 或操作系统保护密钥库中生成
-  \texttt{device\_key}；
-\item
-  软件创建高熵 nonce，并展示将要授权的产品、设备和期限；
-\item
-  钱包签署结构化 \texttt{ActivationRequest}；
-\item
-  验证器确认签名者控制目标账户，并读取最新、达到确认深度的 License
-  状态；
-\item
-  验证通过后，软件或发行方授权密钥签发 \texttt{LocalCapability}；
-\item
-  日常启动仅验证本地能力和设备签名；接近到期时后台刷新链上证据。
-\end{enumerate}
-
-钱包签名应采用具备域分隔的结构化消息。EIP-712 提供了 EVM
-生态的参考编码，并明确要求应用处理重放问题
-(\protect\hyperlink{ref-eip712}{Bloemen, Logvinov, 和 Evans
-2017})。建议消息如下：
+完整资格通过后，字段必须重新计算：
 
 \begin{verbatim}
-ActivationRequest {
-  protocol: "OGOP",
-  version: "0.1",
-  chain_id,
-  verifying_contract,
-  product_id,
-  license_id,
-  owner_account,
-  device_public_key,
-  nonce,
-  requested_scope,
-  requested_expiry,
-  client_build_hash
-}
+not_before = max(grant.not_before,
+                 registration_time, evidence.block_time)
+expires_at = min(grant.expires_at,
+                 evidence.block_time + W)
+refresh_after = min(expires_at,
+                    evidence.block_time + F)
 \end{verbatim}
 
-域中必须包含链标识和验证合约，防止相同签名被另一个游戏、测试网或恶意合约复用。nonce
-必须一次性使用；验证器还应限制请求时间窗。
+派生及运行采用左闭右开区间，恰好到期即拒绝。相同 grant 与 evidence
+永远得到相同 capability body；换
+verifier、重装或重复旧证据不延长期限。不能以派生时的 now
+替换证据时间来重新起算离线期。
 
-\hypertarget{ux666eux901aux94b1ux5305ux4e0eux667aux80fdux8d26ux6237}{%
-\subsection{普通钱包与智能账户}\label{ux666eux901aux94b1ux5305ux4e0eux667aux80fdux8d26ux6237}}
+LocalCapability 保存许可和权利引用、grant\_id、两个
+epoch、设备密钥、scope、evidence\_block\_id
+与三个时间字段。它没有发行方签名或共享客户端签发私钥，不是新的信任根。设备签名仅证明持有密钥，不能自行扩大
+scope 或期限。
 
-普通外部账户可以直接验证签名。智能合约钱包没有单一私钥，验证器应支持
-ERC-1271 的 \texttt{isValidSignature} 语义
-(\protect\hyperlink{ref-erc1271}{Giordano 等
-2018})。账户抽象进一步允许多签、会话密钥、自定义恢复和代付费
-(\protect\hyperlink{ref-erc4337}{Buterin 等
-2021})。因此，协议不把``丢失一个助记词就永久失去全部游戏''设为唯一模式。
+\hypertarget{ux6bcfux6b21ux8fd0ux884cux4e0eux9519ux8befux5904ux7406}{%
+\subsection{每次运行与错误处理}\label{ux6bcfux6b21ux8fd0ux884cux4e0eux9519ux8befux5904ux7406}}
 
-自托管与恢复是用户选择，而不是发行方后门：
+运行时重算并核对 capability body，验证缓存的 manifest、grant 与
+ChainEvidence；检查当前时间范围。如果已知更新状态包含转让、撤销、销毁或迁移，不能故意退回旧证据。
 
-\begin{itemize}
-\tightlist
-\item
-  硬核模式可以使用不可恢复账户；
-\item
-  普通用户可以选择带 guardian、passkey 或多设备恢复的智能账户；
-\item
-  发行方不能因提供恢复 UX 就保留任意转移用户许可证的能力；
-\item
-  钱包必须清楚显示恢复参与者能够做什么。
-\end{itemize}
+客户端生成 32 字节随机单次挑战，设备签署绑定 capability\_id、audience 与
+challenge 的
+RunProof。挑战在本会话消费；它不是全局席位计数器。克隆密钥仍可签新挑战，Verified
+Save 也不因此证明内容诚实。
 
-\hypertarget{ux751fux7269ux8bc6ux522bux7684ux6b63ux786eux4f4dux7f6e}{%
-\subsection{生物识别的正确位置}\label{ux751fux7269ux8bc6ux522bux7684ux6b63ux786eux4f4dux7f6e}}
+证据不足、链冲突和缺失清单必须分别报告，不能统一显示为``玩家没有许可证''。模型中用于注入已验证事实的
+proof 布尔值，不是允许网络调用者自报授权成功的 API。
 
-指纹和人脸不具备密码学私钥所需的稳定性、保密性与可撤销性。OGOP
-禁止从生物模板直接派生 Owner Key。正确链路是：
+\hypertarget{ux8f6cux8ba9ux4e0eux64a4ux9500ux7684ux4fddux8bc1ux8fb9ux754c}{%
+\section{转让与撤销的保证边界}\label{ux8f6cux8ba9ux4e0eux64a4ux9500ux7684ux4fddux8bc1ux8fb9ux754c}}
 
-\begin{verbatim}
-指纹 / 人脸 / PIN
-        ↓ 本地用户验证
-认证器或安全硬件允许使用私钥
-        ↓
-设备或钱包产生密码学签名
-        ↓
-软件只看到签名结果
-\end{verbatim}
+\hypertarget{ux5185ux6838ux8f6cux6362}{%
+\subsection{内核转换}\label{ux5185ux6838ux8f6cux6362}}
 
-WebAuthn
-的安全模型说明，认证器负责生成并保存作用域化公钥凭证，私钥预期不暴露给依赖方，用户验证只控制认证器是否执行操作
-(\protect\hyperlink{ref-webauthn3}{Cappalli 等 2026})。OGOP
-可以借鉴这一模式，但不能把某个 relying party 的 WebAuthn
-凭证误称为天然全局钱包身份。
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.50}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.50}}@{}}
+\toprule
+操作 & 权限及主要结果 \\
+\midrule
+\endhead
+Transfer & 当前 Owner 或明确的原生转让授权；Owner 改变、两个 epoch 各加
+1、清空旧 slots／转让授权、管理 nonce 加 1 \\
+ReleaseGrant & 当前 Owner 或对应设备；释放本 grant，保留 generation
+与冷却；幂等 \\
+RevokeAll & 当前 Owner 管理操作；authorization\_epoch 加 1，活动 slots
+按释放规则处理 \\
+Burn/Redeem & 当前 Owner 明确授权；BURNED 终态、两个 epoch
+增加；商店无单方调用权限 \\
+ExitIssuer & 发行方停止产品 mint；既有 License、grant 和刷新规则不变 \\
+MigrateOut & 当前 Owner 授权预先支持的迁移；源状态终结并锁定唯一目标 \\
+\bottomrule
+\end{longtable}
 
-\hypertarget{ux672cux5730ux80fdux529bux51edux8bc1}{%
-\subsection{本地能力凭证}\label{ux672cux5730ux80fdux529bux51edux8bc1}}
+所有路径，包括原生 transfer、operator、批量操作和
+self-transfer，都必须执行一致的 epoch 更新。A→B→A 不恢复 A
+的旧授权。管理签名绑定 action、完整参数、license\_ref、两个 epoch、当前
+next\_action\_nonce 与 deadline；ReleaseGrant 和 RegisterGrant
+使用各自的幂等规则，不能混为一个全局 nonce。
 
-\texttt{LocalCapability} 是 NFT
-使用权的有限期、有限作用域派生物，不是新的所有权记录：
+新 Owner 在转让进入 profile
+接受的最终状态后可以登记设备，不等待旧凭证到期。钱包和市场应预检接收方能否签署
+grant 或恢复控制；\texttt{OPEN\_TRANSFER}
+不强制该握手，向无法激活的账户转入仍可能困住许可证。
 
-\begin{verbatim}
-LocalCapability {
-  capability_version,
-  product_id,
-  license_ref: { chain_id, contract, token_id },
-  controller_at_issue,
-  device_public_key,
-  scope: [run, verified_save],
-  evidence_ref: { block_number, block_hash },
-  not_before,
-  expires_at,
-  refresh_after,
-  capability_nonce,
-  issuer_signature
-}
-\end{verbatim}
+\hypertarget{ux6709ux6761ux4ef6ux6536ux655b}{%
+\subsection{有条件收敛}\label{ux6709ux6761ux4ef6ux6536ux655b}}
 
-30
-天是参考刷新周期，不是协议常量。短周期提高转让后的收敛速度，却增加离线用户、RPC
-故障和链拥塞造成的摩擦；长周期改善离线连续性，却允许旧持有人在转让后更久地继续使用旧凭证。发行方必须在购买前公开周期，客户端应在剩余约四分之一有效期时静默尝试刷新，并允许用户更换
-RPC。
+设转让状态时间为 tT，旧 grant 最后有效证据时间为 tE。若 profile
+时间单调，则 tE 不晚于 tT，旧 capability 的协议时间到期值不超过：
 
-\hypertarget{ux8f6cux79fbux540eux7684ux6700ux7ec8ux4e00ux81f4ux6027}{%
-\subsection{转移后的最终一致性}\label{ux8f6cux79fbux540eux7684ux6700ux7ec8ux4e00ux81f4ux6027}}
+\[
+\min(\mathrm{grant.expires\_at},\ t_T+W).
+\]
 
-链上转移确认后，新持有人立即成为合法控制者并可激活。旧设备的本地凭证无法穿越空气被撤销。它在到期、再次联网发现
-owner 变化、或卖家主动注销时失效。
+只有当链时间误差有界为 \(\delta\)、诚实本地时钟误差有界为
+\(\epsilon\)，并且客户端持续遵守规则、不回滚状态时，才能进一步得到相应真实时间上的
+\(W+\delta+\epsilon\)
+收敛界。若从交易提交时刻计算，还要加上最终性等待。本文不把提交、最终确认与真实停止运行写成同一事件。
 
-\begin{figure}
-\hypertarget{fig:tradeoff}{%
-\centering
-\includegraphics[width=0.82\textwidth,height=\textheight]{assets/offline-transfer-tradeoff.png}
-\caption{OGOP
-明确承认的不可兼得条件。普通离线设备上，三项目标不能同时得到绝对保证。}\label{fig:tradeoff}
-}
-\end{figure}
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+性质 & 遵守规则的客户端 & 可修改程序和完整快照的主机 \\
+\midrule
+\endhead
+接受的当前 Owner & 依赖选定最终历史及正确合约 &
+本地修改也不能自行改写该历史 \\
+凭证在真实时间到期 & 依赖时间误差与不回滚条件 & 无本文保证的有限上界 \\
+已知转让后拒绝旧授权 & 按新状态拒绝 & 可绕过自己的本地检查 \\
+物理设备唯一／全球离线并发 & 不保证 & 不保证 \\
+删除旧文件／证明源副本不可用 & 不保证 & 不保证 \\
+\bottomrule
+\end{longtable}
 
-在不依赖持续可信服务器或不可绕过可信硬件的普通个人计算机上，以下三项不能同时绝对保证：
+RevokeAll、恢复、Burn 和迁移同样不能隔空撤销恶意主机。旧持有人在多个转让
+epoch 中积累的旧副本总量也没有 max\_devices
+上界。硬件保护、单调计时和反篡改可提高成本，但不能在未验证假设的情况下升级协议保证。
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  无限期离线运行；
-\item
-  转让后旧持有人立即失效；
-\item
-  不控制、不监视用户设备。
-\end{enumerate}
+\hypertarget{ux53d1ux884cux65b9ux9000ux51faux4e0eux94feux8fc1ux79fb}{%
+\section{发行方退出与链迁移}\label{ux53d1ux884cux65b9ux9000ux51faux4e0eux94feux8fc1ux79fb}}
 
-OGOP 的滚动凭证选择``有限期离线 +
-有界收敛''。这不是待修复漏洞，而是公开的系统边界。若产品要求转让后立即失效，它必须缩短甚至取消离线期；若产品要求永久离线，则必须接受旧副本无法被技术证明删除。
+\hypertarget{ux5bc6ux94a5ux6743ux9650ux4e0eux9000ux51fa}{%
+\subsection{密钥权限与退出}\label{ux5bc6ux94a5ux6743ux9650ux4e0eux9000ux51fa}}
+
+Mint signer 只授权新发行。MintAuthorization 绑定
+version、profile\_hash、registry\_id、产品与版本、rights\_hash、recipient、唯一
+license\_id、key\_id、key\_epoch、nonce 和 deadline。执行时验证当时
+signer 有效并原子消费发行方
+nonce；轮换或撤销会阻止尚未执行的旧授权，但不追溯撤销已经最终 mint 的
+License。
+
+泄露的 mint key
+可能在撤销前造成错误发行；规范不通过隐藏没收后门假装消除该风险。发行上限、权限代码与事故损失需独立审查。Device
+key 只能在 grant 范围运行或释放自身授权；Verifier 没有待轮换的
+capability 签发私钥。
+
+发行方退出后，现有 License
+的授权、刷新、转让与继承路径继续按公开规则执行。新设备仍需要可用链、Owner
+密钥、保存的清单／profile
+与游戏文件。退出承诺不等于无网络依赖，也不保证发行方以外的服务和全部内容永久存在。
+
+\hypertarget{ux8fc1ux79fbux4e0eux505cux6446}{%
+\subsection{迁移与停摆}\label{ux8fc1ux79fbux4e0eux505cux6446}}
+
+正常迁移只接受源链先终结、目标再领取：Owner
+选择发行时已承诺且实现验证的目标；源链 MigrateOut 记录唯一目标与
+nullifier 并进入 MIGRATED；目标独立验证源链最终性与终态，首次消费
+nullifier 后创建保留权利承诺和来源关系的目标许可证。重复 proof
+不能重领，目标、recipient 或 rights\_hash 不符必须拒绝。
+
+这不是任意桥的同名 token 复制。未实现的迁移路径必须返回
+\texttt{UNSUPPORTED\_MIGRATION}。目标失败可能导致源许可证已经终结却无法领取，签名前必须预检并披露这一风险。
+
+链短期停摆时不能伪造新证据，缓存 capability 只用到原期限，License
+不被烧毁。若源链永久无法执行，就无法同时无信任地保证源端唯一终结和目标端恢复。社会治理分叉属于新的信任安排，不能冒充当前协议已经提供的自动迁移。冲突最终链同样应明确报错，不按
+RPC 多数票或 OGO 宣布来静默选边。
 
 \hypertarget{ux73a9ux5bb6ux8eabux4efdux5b58ux6863ux6210ux5c31ux4e0eux7279ux6b8aux5185ux5bb9}{%
 \section{玩家身份、存档、成就与特殊内容}\label{ux73a9ux5bb6ux8eabux4efdux5b58ux6863ux6210ux5c31ux4e0eux7279ux6b8aux5185ux5bb9}}
@@ -606,8 +634,7 @@ PlayerBinding {
   许可证转移时，存档是否随之转移由用户明确选择和隐私规则决定，不能默认把个人数据交给买家。
 \end{itemize}
 
-破解者可能修改本地客户端或伪造离线体验，但无法仅靠复制文件获得链上
-License、官方服务资格或受服务端验证的来源链。安全收益来自多层关联和持续维护成本，而不是一个神奇开关。
+设备签名可以认证提交者对密钥的控制，却不能证明游戏状态没有作弊。链上许可资格与服务器反作弊应分别验证；被复制的设备密钥也可能产生有效签名。
 
 \hypertarget{ux6210ux5c31ux4e0eux7279ux6b8aux5185ux5bb9}{%
 \subsection{成就与特殊内容}\label{ux6210ux5c31ux4e0eux7279ux6b8aux5185ux5bb9}}
@@ -624,235 +651,207 @@ License、官方服务资格或受服务端验证的来源链。安全收益来�
 \end{itemize}
 
 第二种模式必须避免把所有小功能都铸造成可交易资产。链上只保存需要跨平台验证和长期存在的权利；频繁、低价值状态留在本地或普通服务中。
+上述 PlayerBinding、Verified Save
+与服务规则是扩展方向，不是已完成互操作的 Core wire
+profile。作用域化玩家密钥有助于减少不必要的资产枚举，但公开的设备登记和交易仍可能关联钱包，不能声称实现了匿名性。
 
-\hypertarget{ux9500ux552eux652fux4ed8ux7a0eux52a1ux9000ux6b3eux4e0eux6d41ux8f6c}{%
-\section{销售、支付、税务、退款与流转}\label{ux9500ux552eux652fux4ed8ux7a0eux52a1ux9000ux6b3eux4e0eux6d41ux8f6c}}
+\hypertarget{ux5546ux4e1aux9002ux914dux4e0eux9000ux6b3e}{%
+\section{商业适配与退款}\label{ux5546ux4e1aux9002ux914dux4e0eux9000ux6b3e}}
 
-\hypertarget{ux9002ux914dux5668ux800cux975eux5185ux6838ux4f9dux8d56}{%
-\subsection{适配器而非内核依赖}\label{ux9002ux914dux5668ux800cux975eux5185ux6838ux4f9dux8d56}}
+\hypertarget{ux4ea4ux4ed8ux4e0eux6700ux7ec8ux94f8ux9020}{%
+\subsection{交付与最终铸造}\label{ux4ea4ux4ed8ux4e0eux6700ux7ec8ux94f8ux9020}}
 
-OGOP 的商业路径是：
+商业适配器负责收款、合同、交付、税务与必要审查，再提交获授权的
+mint。支付和税务不是运行信任根；使用稳定币也不使适用的税务义务消失。OECD
+指南提供跨境数字供应的框架，实际规则仍需按地区核对
+(\protect\hyperlink{ref-oecd2017vat}{OECD 2017})。
 
-\begin{verbatim}
-银行卡 / 银行转账 / 稳定币 / 平台余额
-                    ↓
-          Payment Adapter
-                    ↓
-        Tax & Compliance Adapter
-                    ↓
-           MintAuthorization
-                    ↓
-             License NFT
-\end{verbatim}
+商店可以在明确披露的条件下先交付临时 entitlement，再最终
+mint，或安排自愿托管。临时资格不是已最终交付的 OGOP
+License。等待一个固定退款窗口不能消灭后续不符合约定救济或拒付；\texttt{SETTLED}
+也不表示付款永远不可逆。
 
-支付方式会变化，税法因司法辖区而异。把它们写死进 License
-合约，会迫使所有验证器跟随支付供应商和税法升级。相反，第三层对交易负责，第一层只验证经过授权的状态转换。
-
-OECD 的国际 VAT/GST
-指南把在线软件、数字内容与在线游戏列为可远程提供的服务或无形产品示例，并以消费者通常居所作为许多跨境
-B2C 供应的征税地参考 (\protect\hyperlink{ref-oecd2017vat}{OECD
-2017})。这意味着``使用稳定币''不会自动消除地点判定、税率、发票和申报义务。
-
-\hypertarget{ux9000ux6b3eux4e0eux62d2ux4ed8}{%
-\subsection{退款与拒付}\label{ux9000ux6b3eux4e0eux62d2ux4ed8}}
-
-传统支付允许拒付，许多消费者法还提供撤回、修复或退款救济。欧盟数字内容指令对交付、符合性、救济和修改建立了共同框架
-(\protect\hyperlink{ref-eu2019digitalcontent}{European Parliament and
-Council of the European Union 2019})。不可撤销 NFT
-与可逆现实支付之间存在真实冲突。
-
-可选处理方式包括：
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  在法定退款窗口后再完成不可撤销铸造，窗口内使用可撤销临时 entitlement；
-\item
-  退款时由持有人签署赎回并把 License 转回或销毁；
-\item
-  使用明确披露的托管合约，在争议窗口内限制转移；
-\item
-  由 Merchant of Record 承担消费者交易，再向核心协议提交最终状态。
-\end{enumerate}
-
-OGOP
-不规定唯一方案，但要求实现方公开``付款何时最终''``许可证何时可自由转移''``拒付发生时谁承担损失''。秘密管理员扣押不应成为默认答案。
-
-\hypertarget{ux4e8cux624bux6d41ux8f6c}{%
-\subsection{二手流转}\label{ux4e8cux624bux6d41ux8f6c}}
-
-二手交易转移的是
-License，而不是对用户硬盘执行远程删除。一个兼容市场可以把付款与 NFT
-转移原子化，也可以只撮合双方签名。协议层要求：
-
-\begin{itemize}
-\tightlist
-\item
-  买方在确认前能读取 \texttt{rights\_hash} 与
-  \texttt{transfer\_policy}；
-\item
-  卖方清楚知道转移后不再拥有合法使用权；
-\item
-  新持有人能独立验证来源与当前控制权；
-\item
-  版税、市场费和税务处理必须明确披露；
-\item
-  市场退出不影响已经完成的 License 状态。
-\end{itemize}
-
-继承可以通过普通转移、智能账户恢复或预设继承策略实现。协议不需要发行方判断继承人的真实身份，但具体遗产与税务效力必须由适用法律处理。
-
-\hypertarget{ux5f00ux653eux751fux6001ux4e0eux4e92ux64cdux4f5cux6027}{%
-\section{开放生态与互操作性}\label{ux5f00ux653eux751fux6001ux4e0eux4e92ux64cdux4f5cux6027}}
-
-\hypertarget{ux517cux5bb9ux89d2ux8272}{%
-\subsection{兼容角色}\label{ux517cux5bb9ux89d2ux8272}}
-
-开放生态至少包含五类独立实现：
-
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  \textbf{Issuer}：注册产品、发布权利清单并授权铸造；
-\item
-  \textbf{Wallet}：控制 License，签署激活与转移意图；
-\item
-  \textbf{Verifier}：读取链状态并验证普通账户或智能账户签名；
-\item
-  \textbf{Client}：消费本地能力，运行软件或提供启动器功能；
-\item
-  \textbf{Adapter}：处理支付、税务、身份、存档、市场或索引。
-\end{enumerate}
-
-每个角色都可以由多个竞争实现提供。一个软件客户端可以内置验证器，也可以调用本地开源服务；但用户必须能够检查和替换
-RPC 或索引路径。
-
-\hypertarget{ux4e00ux81f4ux6027ux6d4bux8bd5}{%
-\subsection{一致性测试}\label{ux4e00ux81f4ux6027ux6d4bux8bd5}}
-
-OGOP 的开放性应由机器可执行测试保护，而不是只靠商标。v0.1
-测试向量至少覆盖：
-
-\begin{itemize}
-\tightlist
-\item
-  普通钱包与智能账户签名；
-\item
-  错误链、错误产品和错误合约的域隔离；
-\item
-  nonce 重放；
-\item
-  过期与尚未生效的能力凭证；
-\item
-  NFT 转移前后的激活；
-\item
-  元数据 URI 可访问但哈希不匹配；
-\item
-  多 RPC 返回不同高度或不同状态；
-\item
-  设备时钟回滚；
-\item
-  发行方退出后的只读验证。
-\end{itemize}
-
-``OGOP Compatible''应表示通过公开版本化测试，而不是向某公司支付授权费。
-
-\hypertarget{ux6cbbux7406ux4e0eux7248ux672c}{%
-\subsection{治理与版本}\label{ux6cbbux7406ux4e0eux7248ux672c}}
-
-规范采用公开
-RFC、版本化数据结构和可复现测试。新增支付方式、身份系统或链配置不应迫使核心版本升级。核心只有在安全不变量、签名语义或权利对象发生不兼容变化时升级。
-
-参考实现可以由基金会、公司或社区维护，但协议域名、代码仓库或 RPC
-服务失效时，已经发行的 License
-仍应能由保存下来的规范、合约地址、权利哈希和链数据解释。
-
-\hypertarget{ux5a01ux80c1ux6a21ux578bux4e0e-drm-ux8fb9ux754c}{%
-\section{威胁模型与 DRM
-边界}\label{ux5a01ux80c1ux6a21ux578bux4e0e-drm-ux8fb9ux754c}}
-
-\hypertarget{ux653bux51fbux8005ux80fdux529b}{%
-\subsection{攻击者能力}\label{ux653bux51fbux8005ux80fdux529b}}
-
-假设攻击者可以：
-
-\begin{itemize}
-\tightlist
-\item
-  复制和修改本地程序；
-\item
-  读取普通文件、回滚磁盘快照和修改系统时钟；
-\item
-  控制自己的钱包与设备；
-\item
-  运营恶意 RPC、市场或启动器；
-\item
-  诱导用户签署消息；
-\item
-  在许可证转移前备份软件和旧能力凭证。
-\end{itemize}
-
-不假设攻击者可以破解基础链共识、成熟签名算法或正确配置的硬件密钥，但实现仍应允许算法和链配置升级。
-
-\hypertarget{ux4e3bux8981ux98ceux9669ux4e0eux7f13ux89e3}{%
-\subsection{主要风险与缓解}\label{ux4e3bux8981ux98ceux9669ux4e0eux7f13ux89e3}}
+\hypertarget{ux5206ux79bbux7684ux72b6ux6001}{%
+\subsection{分离的状态}\label{ux5206ux79bbux7684ux72b6ux6001}}
 
 \begin{longtable}[]{@{}lll@{}}
 \toprule
-风险 & 后果 & v0.1 缓解 \\
+记录 & 状态或事实 & 不应混淆为 \\
 \midrule
 \endhead
-钱包钓鱼 & License 被转走或恶意设备获授权 &
-结构化可读签名、域分隔、最小作用域、硬件确认 \\
-重放激活请求 & 同一授权被复制到其他上下文 &
-nonce、链/合约/产品绑定、短请求时窗 \\
-恶意 RPC & 伪造旧状态或阻断刷新 &
-多端点交叉检查、区块哈希证据、可配置节点 \\
-链重组 & 新转移状态被回滚 & 最低确认深度、记录 evidence
-block、延迟高风险操作 \\
-元数据替换 & 购买后的权利被改变 & 权利文本与内容清单使用不可变哈希 \\
-设备凭证复制 & 多台机器复用同一能力 &
-不可导出设备密钥、设备挑战、短期凭证 \\
-时钟回滚 & 过期凭证继续使用 &
-单调计时、可信时间证据、联网时更新最高已见时间 \\
-管理员后门 & 发行方撤销或冻结用户权利 &
-最小合约、权限披露、延迟治理、不可升级参考配置 \\
-购买历史关联 & 形成跨产品画像 &
-作用域化玩家密钥、地址分离、最小上链数据 \\
-钱包永久丢失 & 无法证明控制权 & 可选智能账户恢复、多设备或
-guardian；明确自托管风险 \\
+付款 & 授权、捕获、结算及实际资金分录 & License 永久无争议 \\
+请求／救济 & 请求资格、类型、成立理由、应退额与期限 & 当前 Owner 身份 \\
+卡争议 & OPEN、WON、LOST、REOPENED & 法院对 token 权属的判定 \\
+退款执行 & DUE、SUBMITTED、UNKNOWN、CONFIRMED、FAILED &
+已提交即实际成功 \\
+License & Owner、双 epoch、ACTIVE／终态 & 原订单是否已退钱 \\
+回收 & 同意、待确认、已回收、拒绝、陈旧或不可用 &
+可以暂停一切法定退款 \\
 \bottomrule
 \end{longtable}
 
-\hypertarget{drm-ux7684ux8bdaux5b9eux76eeux6807}{%
-\subsection{DRM 的诚实目标}\label{drm-ux7684ux8bdaux5b9eux76eeux6807}}
+WON／LOST 以被争议商户应诉结果为视角。退款请求人可能已不是当前
+Owner；不能仅因不持币拒绝一切法定请求，也不能仅因持币就允许取走原订单的退款。必须核对请求人的合同与适用法资格。
 
-PC
-上的本地程序必须获得足以运行的代码与数据，因此有能力的逆向工程者最终可能绕过本地检查。OGOP
-不以``永不被破解''为安全声明。
+\hypertarget{ux8f6cux6362ux89c4ux5219}{%
+\subsection{转换规则}\label{ux8f6cux6362ux89c4ux5219}}
 
-近期针对 Denuvo
-游戏的同行评议研究把破解时间作为自然差异进行估计，报告快速破解与明显收入损失相关，而保护持续约
-12 周后继续长期部署的边际理由减弱
-(\protect\hyperlink{ref-volckmann2025}{William M. Volckmann II
-2025})。这项研究的外推受样本和模型限制，但支持一个更克制的产品目标：保护首发窗口、提高完整破解和版本维护成本，而不是永久控制每一台玩家电脑。
+请求先被分类为撤回、未供给、不符合约定、拒付或纯自愿商业安排。处理者记录证据、决定、通知和复核路径。救济可以是供给、修复、减价或终止退款；不同类型不共享一个购买后
+N 天的判定 (\protect\hyperlink{ref-eu2011consumer}{European Parliament
+and Council of the European Union 2011},
+\protect\hyperlink{ref-eu2019digitalcontent}{2019})。
 
-OGOP 可以形成纵深防御：
+退款义务成立后独立履行资金流程。如果当前 Owner 自愿交回
+License，必须取得绑定当前状态的明确授权；陈旧 epoch 或 nonce
+拒绝。转回地址仍是一次 ACTIVE License 的 Transfer，不等于
+Burn；只有最终确认的销毁才是 BURNED。
 
-\begin{verbatim}
-链上 License
-      ↓
-钱包与设备授权
-      ↓
-限时本地能力
-  ↙      ↓       ↘
-运行   Verified Save   DLC/服务
-\end{verbatim}
+银行系统与链没有本文已经实现的原子退款。若适用法要求退款且条件成立，不能一律把链上回收完成作为付款前置条件。链停摆或持有人拒绝时记录未回收与追偿风险，不能伪造成功或给予商店单方销毁权限。
 
-破解者可能修改运行与本地存档，却不能凭空生成合法链上来源、参与要求许可证的官方服务或出售一份并不存在的
-License。正版的价值来自可验证权利与生态，而不是把所有用户都当作攻击者。
+支付指令应幂等，重复通知只登记一次。不同案件仍须按同一 payment\_id
+对账，以避免商户退款与卡争议造成重复货款返还；实际发生的双重扣款则分别记录和申诉。平台结果未知时先查证既有指令，而不是盲目重复付款。具体卡争议期限以支付渠道和适用法为准，不从单个国家的账单错误程序推导全球统一窗口
+(\protect\hyperlink{ref-cfpbdispute}{Consumer Financial Protection
+Bureau 不详})。
+
+\hypertarget{ux4e0bux6e38ux6301ux6709ux4eba}{%
+\subsection{下游持有人}\label{ux4e0bux6e38ux6301ux6709ux4eba}}
+
+假设 S 向 Alice 销售并最终 mint，Alice 转给 Bob，Bob 再转给 Carol。Alice
+对 S 的原订单发起拒付，只触发该付款轨道的证据、扣款及申诉流程。Carol
+仍是 Core 当前 Owner，银行结果不能代替 Carol 的 Burn 签名。
+
+若 Alice 另有成立的退款请求，S／MoR 按实际法律与合同责任履行；是否能向
+Alice
+追偿、要求停止使用或组织多方回收需另行判断。不能预设转售后必然有退款权或必然丧失全部救济。
+
+Carol
+可自愿参加回购，但需要明确的多方约定：每笔合同、付款人与收款人、退款金额，以及
+Carol 授权转回还是销毁。Carol
+拒绝时，未回收风险仍真实存在。默认开放转让、无商店单方回收与可逆支付的组合不能保证商家每笔交易无损；责任应由真实签约方承担，不默认转嫁给
+OGO 或下游持有人。
+
+\hypertarget{ux8f6cux552eux4e0eux7ee7ux627f}{%
+\subsection{转售与继承}\label{ux8f6cux552eux4e0eux7ee7ux627f}}
+
+买方应可读取权利条款、策略与当前状态，市场应披露费用、税务责任和接收账户的授权能力。直接
+\texttt{OPEN\_TRANSFER}
+可绕过市场，因此交易适配器不能承诺执行所有二次转让的抽成或审查。
+
+在兼容链内，特定链上付款可以与转让组合执行；这不能推广为任意银行卡付款与
+token
+转让都具备原子性。继承可以借助转让或账户恢复表达协议控制变化，但真实继承人、遗产和税务效力仍由适用法处理。
+
+\hypertarget{ux6cd5ux5f8bux8fb9ux754cux4e0eux4e3bux52a8ux8f6cux552eux6388ux6743}{%
+\section{法律边界与主动转售授权}\label{ux6cd5ux5f8bux8fb9ux754cux4e0eux4e3bux52a8ux8f6cux552eux6388ux6743}}
+
+\hypertarget{ux7f8eux56fdux7684ux8f96ux533aux548cux526fux672cux9650ux5236}{%
+\subsection{美国的辖区和副本限制}\label{ux7f8eux56fdux7684ux8f96ux533aux548cux526fux672cux9650ux5236}}
+
+美国法区分复制权与特定合法副本的处分。17 U.S.C. §109(a) 不会自动授权
+§106(1) 所涉新增复制。第九巡回的 Vernor
+判决结合许可标示、显著转让限制及显著使用限制分析用户是否为被许可人；不能只因出现
+license 一词定论，更不能把该巡回的规则写成全国所有软件交易的统一结果
+(\protect\hyperlink{ref-usc17chapter1}{United States Copyright Office
+不详}; \protect\hyperlink{ref-vernor2010}{United States Court of Appeals
+for the Ninth Circuit 2010})。
+
+第二巡回在 ReDigi 案中审查的 1.0
+数字音乐传输产生了新的复制，首次销售与合理使用抗辩未获支持。该案说明一进一出或删除源文件不自动解决复制权，却不是对一切经权利人授权的游戏转移作全面禁止
+(\protect\hyperlink{ref-redigi2018}{United States Court of Appeals for
+the Second Circuit 2018})。
+
+\hypertarget{ux6b27ux76dfux7684ux6e38ux620fux590dux5408ux4f5cux54c1ux95eeux9898}{%
+\subsection{欧盟的游戏复合作品问题}\label{ux6b27ux76dfux7684ux6e38ux620fux590dux5408ux4f5cux54c1ux95eeux9898}}
+
+UsedSoft
+在所涉下载、无限期使用与对应经济价值费用条件下认可软件发行权用尽，并要求原取得者使自己的副本不可用、不得任意拆分批量许可。链上转让无法证明副本已不可用，判决也不应推广为所有数字内容自由转售
+(\protect\hyperlink{ref-usedsoft2012}{Court of Justice of the European
+Union 2012})。
+
+Nintendo 第 23
+段将电子游戏视为包含程序、图像和声音等元素的复杂作品，其背景是技术保护措施。Tom
+Kabinet
+对下载电子书的所涉提供行为适用向公众传播／提供分析，而非发行权用尽。两者的对象及争点均需保留，不能分别简化成电子游戏二手交易的全面结论
+(\protect\hyperlink{ref-nintendo2014}{Court of Justice of the European
+Union 2014}, \protect\hyperlink{ref-tomkabinet2019}{2019})。
+
+法国最高法院第一民事庭在 2024 年 10 月 23 日 Valve/UFC
+案（23-13.738）中，依据下载游戏复杂作品性质认定本案适用
+2001/29，所涉用尽规则不适用，并驳回上诉。这是法国国家法院裁判，不是 CJEU
+的新判决，也不能据此宣称权利人不得主动授权转售
+(\protect\hyperlink{ref-valveufc2024}{Cour de cassation, Premiere
+chambre civile 2024})。
+
+\hypertarget{ux4e3bux52a8ux6388ux6743ux6761ux6b3eux7684ux8981ux6c42}{%
+\subsection{主动授权条款的要求}\label{ux4e3bux52a8ux6388ux6743ux6761ux6b3eux7684ux8981ux6c42}}
+
+OGOP
+的主要商业设计路线是权利人明确授权许可流转及继受者所需的下载、复制、安装和运行，而不是假定所有交易都可依赖法定用尽。发行方应证明自己有权授权游戏及必要的音乐、引擎、图像等组件，并明确产品、期限、地域、继受者获权方式和退出后的存续安排。
+
+拟议条款可由权利人向符合条件的当前持有人直接提供授权，并避免普通上游付款争议自动终止下游许可。这是需要当地律师审查的合同方案，不是已生效的项目政策。转让方停止使用的法律义务与客户端能否强制其停止，应分别说明。
+
+token
+不自动识别法律上的善意取得，也不解决盗窃、越权铸造、破产或法院命令。若具体市场要求与无单方没收的
+Core 冲突，应报告冲突与上线限制，不能偷偷增加后门或声称法律失效。
+
+\hypertarget{ux6d88ux8d39ux8005ux6551ux6d4e}{%
+\subsection{消费者救济}\label{ux6d88ux8d39ux8005ux6551ux6d4e}}
+
+2011/83 的撤回权与付费非实体数字内容例外必须分别判断。第 16(m)
+的例外要求履行开始、事先明确同意、确认知悉权利丧失及规定的确认，不能把
+mint 或首次下载当作全部证据。在线市场还需核对经营者身份及相关告知
+(\protect\hyperlink{ref-eu2011consumer}{European Parliament and Council
+of the European Union 2011})。
+
+2023/2673 插入的第 11a 条涉及在线界面合同的撤回功能，第 2
+条规定相关措施自 2026 年 6 月 19
+日起适用。本研究核对修正法原文，尚未检查各目标成员国的转置；不能把 2022
+年合并文本冒充 2026 年完整现行汇编
+(\protect\hyperlink{ref-eu2023withdrawal}{European Parliament and
+Council of the European Union 2023})。
+
+2019/770
+的未供给、符合性、减价与终止救济不等于一个统一的无理由退款窗口。适用其第
+18 条的退款要求及时处理并有 14 日期限及方式／费用规则；第 22
+条限制不利排除相应保护。终止后的停止使用义务不自动授予商家处分第三人
+License 的权限 (\protect\hyperlink{ref-eu2019digitalcontent}{European
+Parliament and Council of the European Union 2019})。
+
+B2C、B2B 和真正 C2C
+需要分别审查。当前材料覆盖指定美国和欧盟法源、法国案例，未完成全美各州、欧盟各国或其他市场的上线法律审查。首发司法辖区、主体合同、内容权利链、PSP／MoR
+风险分担和当地律师意见尚缺，因此当前不具备生产法律就绪条件。
+
+\hypertarget{drm-ux4e0eux5de5ux7a0bux98ceux9669}{%
+\section{DRM 与工程风险}\label{drm-ux4e0eux5de5ux7a0bux98ceux9669}}
+
+OGOP 的 DRM
+目标是提高低成本绕过与持续版本维护的成本，而不是证明个人计算机上的程序不可破解。关于
+Denuvo 游戏的研究分析了破解时间与收入的关系，其样本和方法不能转化为 OGOP
+已有同等效果或固定收益的证据
+(\protect\hyperlink{ref-volckmann2025}{William M. Volckmann II 2025})。
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+风险 & 草案中的处理 & 剩余限制 \\
+\midrule
+\endhead
+钓鱼与设备滥授 & 明确域、权限、期限和管理操作 & 用户可能签署有害授权 \\
+旧授权重放 & 双 epoch、grant 登记及 nonce／幂等规则 &
+密钥泄露需显式撤销；旧离线副本有残留 \\
+恶意 RPC & 独立证明和最终性验证 & 当前没有生产
+profile；拒绝服务仍可能发生 \\
+清单替换或丢失 & 不可变承诺、本地保存与镜像 & 哈希不能恢复丢失内容 \\
+密钥克隆与快照回滚 & 持有证明、有限期和公开边界 &
+不保证物理唯一或恶意主机强制到期 \\
+钱包恢复 & 可选账户恢复、显式 RevokeAll & 恢复机制自身可引入新信任 \\
+隐私关联 & 作用域化玩家密钥、最少数据上链 &
+公开登记与交易不提供匿名性证明 \\
+商业损失 & 拒付、退款和回收分别记账 & 无单方回收意味着真实风险需承担 \\
+\bottomrule
+\end{longtable}
+
+链上授权真实性、服务端权益验证和本地防篡改应分别评估。一个修改过的程序可能继续运行，却不能仅靠本地改写就创造被选定链承认的新
+License；反过来，拥有 License 也不证明其游戏行为没有作弊。
 
 \hypertarget{ux5206ux53d1ux7ecfux6d4eux6a21ux578b}{%
 \section{分发经济模型}\label{ux5206ux53d1ux7ecfux6d4eux6a21ux578b}}
@@ -899,176 +898,169 @@ m_p = G(1-r) - c_{publisher\_remaining}.
 2\ \mathrm{GB} \times 100{,}000 \times 1.5 = 300\ \mathrm{TB}.
 \]
 
-若仅作示例地假设每 GB 0.1 元，则文件出站约 3 万元。售价 68
+若仅作示例地假设每 GB 0.1 元，则文件出站约 3 万元。假定不含税单价为 68
 元时，不含税销售额为 680 万元，出站约占
-0.44\%。这不是报价；大型更新、全球低延迟、DDoS、存储和运营都会改变结果。更重要的是，供应商模式差异很大：截至访问日，Cloudflare
-R2 官方价格页对直接出站不收数据传输费，但仍按存储、操作和部分检索计费
-(\protect\hyperlink{ref-cloudflarer22026}{Cloudflare 2026})。
+0.44\%。这不是报价；大型更新、全球低延迟、DDoS、存储和运营都会改变结果。
 
 \hypertarget{ux53efux62c6ux5206ux7684ux5e73ux53f0ux4ef7ux503c}{%
 \subsection{可拆分的平台价值}\label{ux53efux62c6ux5206ux7684ux5e73ux53f0ux4ef7ux503c}}
 
-itch.io 的官方文档把开放分成、支付处理、VAT、退款、拒付和 Merchant of
-Record 模式分别列出 (\protect\hyperlink{ref-itchpayments2026}{itch.io
-2026})。Epic
-的官方分发页则同时呈现收入分成与支付、愿望单、成就和促销等服务
-(\protect\hyperlink{ref-epicdistribution2026}{Epic Games
-2026})。这些例子说明平台并非只卖带宽。
+平台提供支付、客服、退款处理、发现、社区、内容交付和信任。单独的下载费用示例不能代表全部平台成本，也不能证明直接销售必然更优。v0.2
+的设备登记会增加链交易与运维成本；发行方退出所需的保存、证明及分发安排同样需要预算。
 
-OGOP 的经济价值不是把所有平台费用降到零，而是让开发者能够选择：
+开发者可以选择平台销售、官网直销或多个零售商，并分别采购 MoR、CDN
+和客服服务。OGOP
+的经济假设是这些服务可以在不重建许可记录的情况下替换；实际节省、新增销量与拒付损失必须通过试点验证。本文不引用供应商实时费率作为协议成立的前提。
 
-\begin{itemize}
-\tightlist
-\item
-  在平台内完成销售，同时把兼容 License 发给用户；
-\item
-  官网直销并购买独立 MoR、CDN 与客服服务；
-\item
-  允许多个零售商销售同一标准的 License；
-\item
-  在不更换用户权利记录的情况下替换支付或分发供应商。
-\end{itemize}
+\hypertarget{ux9a8cux8bc1ux7ed3ux679cux4e0eux5b9eux65bdux8defux7ebf}{%
+\section{验证结果与实施路线}\label{ux9a8cux8bc1ux7ed3ux679cux4e0eux5b9eux65bdux8defux7ebf}}
 
-\hypertarget{ux6cd5ux5f8bux8fb9ux754cux4e0eux6570ux5b57ux9996ux6b21ux9500ux552e}{%
-\section{法律边界与数字首次销售}\label{ux6cd5ux5f8bux8fb9ux754cux4e0eux6570ux5b57ux9996ux6b21ux9500ux552e}}
+\hypertarget{ux5df2ux5b8cux6210ux7684ux6a21ux578bux8bc1ux636e}{%
+\subsection{已完成的模型证据}\label{ux5df2ux5b8cux6210ux7684ux6a21ux578bux8bc1ux636e}}
 
-\hypertarget{ux7f8eux56fdux8bb8ux53efux7279ux5b9aux526fux672cux4e0eux590dux5236ux6743}{%
-\subsection{美国：许可、特定副本与复制权}\label{ux7f8eux56fdux8bb8ux53efux7279ux5b9aux526fux672cux4e0eux590dux5236ux6743}}
+Core v0.2 配套 107 个显式预期案例：35 个 ACCEPT、72 个拒绝。Python 与
+JavaScript
+两套不共享判定代码的模型对完整输出逐项一致，并与人工写定的预期相符。两者由同一作者编写，不是独立团队的生产互操作或独立安全审计。
 
-美国版权局指出，首次销售原则与软件必要步骤例外均取决于当事人是否属于``特定副本的所有人''，而软件行业广泛使用许可协议，使该问题高度依赖交易事实和条款
-(\protect\hyperlink{ref-usco2016}{United States Copyright Office
-2016})。
+案例覆盖期限端点、旧证据重复派生、转让及 A→B→A、授权登记幂等、slot
+冷却、委托配额、发行方退出、缺失清单、链冲突、迁移唯一性，以及快照回滚和克隆设备的边界展示。后两类在既定事实下得到
+ACCEPT，展示不保证的性质，不能被隐藏成已经解决。
 
-在 \emph{Vernor v. Autodesk}
-中，美国第九巡回上诉法院区分出售副本与许可使用；若受让人仅为
-licensee，首次销售抗辩可能不可用
-(\protect\hyperlink{ref-vernor2010}{United States Court of Appeals for
-the Ninth Circuit 2010})。在 \emph{Capitol Records v. ReDigi}
-中，第二巡回上诉法院认为数字文件传送涉及制作新的复制件，不能仅因系统试图保持一进一出就自动获得首次销售保护
-(\protect\hyperlink{ref-redigi2018}{United States Court of Appeals for
-the Second Circuit 2018})。
+模型输入为已验证事实，没有实际执行密码签名、Merkle
+proof、链共识、生产合约、真实 VM
+回滚或硬件证明。本文整合引用已有模型报告，没有把文档构建计为新协议测试。退款模型的
+18 条人工场景另计，不并入 107 个可执行向量。
 
-因此，OGOP
-的链上转移不能自行合法化未经授权的文件复制。发行方必须在权利清单中明确授权转让所必需的复制、下载和使用步骤，并由专业法律审查确认其效力。
-
-\hypertarget{ux6b27ux76dfux8f6fux4ef6ux7528ux5c3dux7684ux7279ux5b9aux8defux5f84}{%
-\subsection{欧盟：软件用尽的特定路径}\label{ux6b27ux76dfux8f6fux4ef6ux7528ux5c3dux7684ux7279ux5b9aux8defux5f84}}
-
-欧盟法院在 \emph{UsedSoft v. Oracle}
-中认定，在所涉下载、永久使用期限和与软件经济价值相对应的一次性费用条件下，软件副本发行权可以用尽，并要求第一取得者在转让时使自己的副本不可用
-(\protect\hyperlink{ref-usedsoft2012}{Court of Justice of the European
-Union 2012})。
-
-该判决为可转让软件许可证提供了重要参考，也直接暴露技术难题：法律可以要求卖方使副本不可用，普通开放协议却不能证明某个离线硬盘已经删除文件。OGOP
-用链上唯一控制者和限时凭证表达合法资格，但不会把``最终技术收敛''冒充``已证明彻底删除''。
-
-\hypertarget{ux534fux8baeux58f0ux660e}{%
-\subsection{协议声明}\label{ux534fux8baeux58f0ux660e}}
-
-每个 OGOP 产品必须展示三层声明：
+\hypertarget{ux90e8ux7f72ux524dux7684ux95e8ux69db}{%
+\subsection{部署前的门槛}\label{ux90e8ux7f72ux524dux7684ux95e8ux69db}}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{技术声明}：合约、权利哈希、转移策略、离线周期和管理员权限；
+  固定具体 ChainProfile、签名字节格式、整数边界、checkpoint
+  与证明资源限制，给出可交换 fixtures。
 \item
-  \textbf{合同声明}：用户获得哪些运行、备份、更新、赠与、转售和继承权限；
+  实现许可与登记合约、独立证据验证器及客户端；覆盖所有转让入口，验证真实失败恢复和
+  adversarial prototype。
 \item
-  \textbf{司法辖区声明}：退款、消费者保护、税务与转让限制由哪些主体承担。
+  由另一团队实施并互操作，接受独立安全审查；不要以同作者双模型替代。
+\item
+  确认首发产品内容权利、司法辖区、消费者流程和实际支付责任，完成当地法律审查。
+\item
+  裁决规范贡献／开源许可与商标治理，再定义公开的兼容性用语和认证条件。
 \end{enumerate}
 
-本文不是法律意见。OGOP
-的开放标准不能替代实际发行地区的消费者、税务、反洗钱、制裁、证券、数据保护与知识产权审查。
+规范维护方可以发布参考实现，但不得持有唯一运行 signer
+或要求所有启动都调用其服务。新链支持须证明自己保持核心语义；新增支付服务不应重写运行信任根。
 
-\hypertarget{ux53c2ux8003ux5b9eux73b0ux4e0eux5206ux9636ux6bb5ux91c7ux7528ux8defux7ebf}{%
-\section{参考实现与分阶段采用路线}\label{ux53c2ux8003ux5b9eux73b0ux4e0eux5206ux9636ux6bb5ux91c7ux7528ux8defux7ebf}}
+\hypertarget{ux540eux7eedux9636ux6bb5}{%
+\subsection{后续阶段}\label{ux540eux7eedux9636ux6bb5}}
 
-\hypertarget{ux9636ux6bb5-0ux89c4ux8303ux4e0eux6d4bux8bd5ux5411ux91cf}{%
-\subsection{阶段
-0：规范与测试向量}\label{ux9636ux6bb5-0ux89c4ux8303ux4e0eux6d4bux8bd5ux5411ux91cf}}
+第一阶段以独立单机游戏试点验证授权、离线、恢复、转让和退出路径，评估登记交易和刷新摩擦。第二阶段实现商业适配器，验证真实的退款、拒付与下游风险处理。玩家身份、存档、成就和服务扩展在内核稳定后逐项实现。
 
-\begin{itemize}
-\tightlist
-\item
-  冻结核心术语、状态机和 EVM 数据映射；
-\item
-  发布 JSON Schema、EIP-712 类型、合约接口与威胁模型；
-\item
-  建立普通钱包、ERC-1271 智能账户和多 RPC 测试向量；
-\item
-  对参考合约进行独立安全审查。
-\end{itemize}
-
-成功标准不是主网上线，而是两个互不依赖的实现能够对同一
-License、激活请求和本地能力得到一致结论。
-
-\hypertarget{ux9636ux6bb5-1ux72ecux7acbux5355ux673aux6e38ux620fux8bd5ux70b9}{%
-\subsection{阶段
-1：独立单机游戏试点}\label{ux9636ux6bb5-1ux72ecux7acbux5355ux673aux6e38ux620fux8bd5ux70b9}}
-
-选择愿意尝试新发行模式的独立开发者，而非要求大型平台先改变商业模式。试点只包含：
-
-\begin{itemize}
-\tightlist
-\item
-  一个产品与一个可转让版本；
-\item
-  购买后铸造；
-\item
-  钱包签名激活；
-\item
-  30 天参考本地能力；
-\item
-  多 RPC 刷新；
-\item
-  主动转让与旧凭证到期；
-\item
-  不强制云存档、社区或全局身份。
-\end{itemize}
-
-试点应测量激活成功率、恢复率、离线失败、支持工单、RPC
-不一致、转让后收敛时间和用户对签名内容的理解，而不只统计链上交易数。
-
-\hypertarget{ux9636ux6bb5-2ux5e73ux53f0ux4e0eux5546ux4e1aux9002ux914dux5668}{%
-\subsection{阶段
-2：平台与商业适配器}\label{ux9636ux6bb5-2ux5e73ux53f0ux4e0eux5546ux4e1aux9002ux914dux5668}}
-
-为官网、独立商店和传统支付建立 \texttt{MintAuthorization}
-适配器，引入退款窗口和 Merchant of Record
-集成。目标是让用户继续使用熟悉的支付方式，同时得到同一格式的 License。
-
-\hypertarget{ux9636ux6bb5-3ux73a9ux5bb6ux6743ux76ca}{%
-\subsection{阶段
-3：玩家权益}\label{ux9636ux6bb5-3ux73a9ux5bb6ux6743ux76ca}}
-
-在内核稳定后，开放 PlayerBinding、Verified
-Save、成就与特殊内容扩展。每项扩展必须可以单独关闭，关闭后仍能验证和使用核心
-License。
-
-\hypertarget{ux9636ux6bb5-4ux5f00ux653eux751fux6001}{%
-\subsection{阶段
-4：开放生态}\label{ux9636ux6bb5-4ux5f00ux653eux751fux6001}}
-
-建立公开兼容性认证、多个
-SDK、独立索引器、第三方启动器和市场。治理重点从``官方提供所有服务''转为``任何实现都不能悄悄改变核心语义''。
+名称与组织关系已经确定为 OGOP by OGO；具体 naming clearance
+尚未完成。仓库尚未裁决正式 LICENSE，不能把候选 Apache、Creative Commons
+或规范贡献协议写成现行政策。
 
 \hypertarget{ux7ed3ux8bba}{%
 \section{结论}\label{ux7ed3ux8bba}}
 
-买断制游戏的关键不是让一个下载文件无法复制，而是让合法取得的数字使用权在商店之外仍然可证明、可使用、可携带并按明确规则流转。
+OGOP 希望让买断游戏的使用许可在商店之外可证明、可授权和可流转。v0.2
+将这个目标收敛为 Owner 登记、证据绑定本地派生、双 epoch
+和商业权限隔离，并明确保留链、时间、内容与法律依赖。
 
-OGOP 把这一目标分成四层。第一层用钱包、License
-NFT、设备激活和限时本地凭证建立最小闭环；第二层承载玩家身份、存档、成就和特殊内容；第三层吸收销售、支付、税务、退款和流转的现实复杂性；第四层通过开放规范和兼容实现避免形成新的围墙花园。
+其贡献在于面向游戏的组合规则及可检查边界。现有模型结果支持继续实现和审查，尚不足以支持生产安全、全球转售合法性、永久可玩或恶意主机强制到期的承诺。
 
-这套系统接受几个不舒服但必要的事实：NFT
-不等于著作权；链上转移不能证明旧文件已删除；离线运行与即时撤销不可兼得；本地软件最终可能被破解；税务和消费者权利不会因使用稳定币而消失。
+\hypertarget{ux9644ux5f55-a-ux8bc4ux5ba1ux95eeux9898ux4e0eux4feeux8ba2ux56deux5e94}{%
+\section{附录 A
+评审问题与修订回应}\label{ux9644ux5f55-a-ux8bc4ux5ba1ux95eeux9898ux4e0eux4feeux8ba2ux56deux5e94}}
 
-正因为承认这些边界，协议才能把工程资源放在真正可实现的承诺上：
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+评审问题 & v0.2 回应 & 尚需验证 \\
+\midrule
+\endhead
+capability authority 不明确 & 移除发行方／共享客户端运行签发；Owner
+登记、设备确定性派生 & 真实签名与链证明 \\
+有界收敛声明过强 & 区分协议时间、真实时间、恶意主机 &
+具体时间与最终性假设 \\
+多设备与预激活不完整 & slots、冷却、双 epoch、无再委托；承认跨 epoch
+旧副本叠加 & 实际钱包和客户端体验 \\
+发行方退出仍可能锁死 & 无永久运行 signer，保存清单与 proof 路径 &
+内容可用性与实际部署 \\
+迁移／链死亡被淡化 & 源终结再领取；不支持或永久停摆时明确失败 &
+跨链验证实现 \\
+prior art 不充分 & Valist、Madine、4907、5643、BORROW 对照 &
+非穷尽的新颖性检索 \\
+游戏法律类推过宽 & 纳入复合作品判例与法国 Valve/UFC，限定美国巡回辖区 &
+上线地律师审查 \\
+退款和下游权利冲突 & 独立资金、案件、License、回收状态 & PSP
+集成、合同与资金保障 \\
+\bottomrule
+\end{longtable}
 
-\begin{quote}
-\textbf{购买完成后，用户得到的不应只是某个平台愿意继续承认的一行记录，而应是一份由自己控制、由软件直接验证、可以跨兼容生态存在的数字使用权。}
-\end{quote}
+\hypertarget{ux9644ux5f55-b-ux9000ux6b3eux4ebaux5de5ux6848ux4f8bux6458ux8981}{%
+\section{附录 B
+退款人工案例摘要}\label{ux9644ux5f55-b-ux9000ux6b3eux4ebaux5de5ux6848ux4f8bux6458ux8981}}
+
+本表为条件化设计预期。完整的输入、状态和限制见配套退款模型；它不自动裁定任何真实案件。
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+案例 & 条件或事件 & 预期边界 \\
+\midrule
+\endhead
+RF-01 & 未供给、未 mint，终止退款成立 & 退款并取消尚未执行的发行流程 \\
+RF-02 & Alice 持币且有效撤回成立 & 退款与自愿回收分离 \\
+RF-03 & 撤回例外要件全部成立 & 可拒该类请求，保留其他救济 \\
+RF-04 & 普通撤回期后重大不符合约定 & 审查后续救济，不一律按过期拒绝 \\
+RF-05 & 减价继续履行 & 部分退款，License 保留 \\
+RF-06 & 商户拒付应诉失败，Alice 持币 & 扣款不产生商店 Burn 权 \\
+RF-07 & Alice→Bob→Carol 后原订单拒付 & 不级联撤销 Carol 的 License \\
+RF-08 & 争议翻转并实际返款商户 & 对账更新，不重复 mint \\
+RF-09 & 原付款人转售后请求资格不明 & 审查合同与事实，不预判必退或不退 \\
+RF-10 & 多方自愿回收，Carol 同意销毁 & 每笔资金独立，最终 Owner 授权 \\
+RF-11 & 下游拒绝，但原订单退款已到期 & 退款债务不因拒绝自动取消 \\
+RF-12 & 签回收后先转给新 Owner & 拒绝陈旧 epoch／nonce 签名 \\
+RF-13 & 退款结果未知并同时卡争议 & 查证并对账，避免重复指令 \\
+RF-14 & 重复通知与随后真实争议扣款 & 事件去重，真实分录分别记录 \\
+RF-15 & 链停摆而退款期限到达 & 不伪造回收，不默认暂停债务 \\
+RF-16 & C2C 下游向原商店请求退款 & 持币不自动继承全部请求权 \\
+RF-17 & 盗窃或越权铸造争议 & 链记录不是善意取得判决 \\
+RF-18 & 停服或 DLC 不符合约定 & 分项审查，不自动烧毁基础许可 \\
+\bottomrule
+\end{longtable}
+
+\hypertarget{ux9644ux5f55-c-ux914dux5957ux6750ux6599ux4e0eux590dux6838ux8defux5f84}{%
+\section{附录 C
+配套材料与复核路径}\label{ux9644ux5f55-c-ux914dux5957ux6750ux6599ux4e0eux590dux6838ux8defux5f84}}
+
+配套文件随仓库提供。本文不复制完整
+wire／状态规范，以下文件用于追溯条件和重现已有模型结果：
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{specification/core-v0.2.md}：Core v0.2-draft.1 完整规范。
+\item
+  \texttt{specification/p0-review.md}：P0 交付范围与工程选择。
+\item
+  \texttt{specification/conformance/REPORT.md}：107
+  案例结果、边界与重现命令。
+\item
+  \texttt{research/p1-2026-09-06/prior-art.md}：完整比较矩阵和贡献定位。
+\item
+  \texttt{research/p1-2026-09-06/legal-scope.md}：法源定位及上线缺项。
+\item
+  \texttt{research/p1-2026-09-06/refund-state-machine.md}：独立状态轴、转换与
+  18 条人工案例。
+\item
+  \texttt{research/p1-2026-09-06/sources.md}：源码提交、法源版本、核验范围和限制。
+\end{itemize}
+
+v0.1
+与本次改动可通过版本库历史对照。本稿仍等待新的外部评审；旧版的评审结论不因本次整合自动变成通过。
 
 \hypertarget{bibliography}{%
 \section*{参考文献}\label{bibliography}}
@@ -1076,6 +1068,11 @@ NFT、设备激活和限时本地凭证建立最小闭环；第二层承载玩�
 
 \hypertarget{refs}{}
 \begin{CSLReferences}{1}{0}
+\leavevmode\vadjust pre{\hypertarget{ref-madinecode}{}}%
+AnonGitter20221117. 不详. {《NFT for Software Licensing research
+prototype》}. 见于 2026年9月6日.
+\url{https://github.com/AnonGitter20221117/nft-for-software-licensing/tree/008f6d24dc14eb220a78638946c08ab9d5788daf}.
+
 \leavevmode\vadjust pre{\hypertarget{ref-eip712}{}}%
 Bloemen, Remco, Leonid Logvinov, 和 Jacob Evans. 2017. {《{EIP-712}:
 Typed Structured Data Hashing and Signing》}. 712. Ethereum Improvement
@@ -1093,35 +1090,65 @@ Nina Satragno. 2026. {《Web Authentication: An API for Accessing Public
 Key Credentials -- Level 3》}. Candidate Recommendation Snapshot. World
 Wide Web Consortium. \url{https://www.w3.org/TR/webauthn-3/}.
 
-\leavevmode\vadjust pre{\hypertarget{ref-cloudflarer22026}{}}%
-Cloudflare. 2026. {《R2 Pricing》}. 2026年8月.
-\url{https://developers.cloudflare.com/r2/pricing/}.
+\leavevmode\vadjust pre{\hypertarget{ref-cfpbdispute}{}}%
+Consumer Financial Protection Bureau. 不详. {《How do I dispute a charge
+on my credit card bill?》}. 见于 2026年9月6日.
+\url{https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-valveufc2024}{}}%
+Cour de cassation, Premiere chambre civile. 2024. {《Valve / UFC-Que
+Choisir》}. 2024年.
+\url{https://www.legifrance.gouv.fr/juri/id/JURITEXT000050443215}.
 
 \leavevmode\vadjust pre{\hypertarget{ref-usedsoft2012}{}}%
 Court of Justice of the European Union. 2012. {《UsedSoft GmbH v. Oracle
 International Corp.》}. 2012年.
 \url{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62011CJ0128}.
 
+\leavevmode\vadjust pre{\hypertarget{ref-nintendo2014}{}}%
+---------. 2014. {《Nintendo Co. Ltd and Others v. PC Box Srl and 9Net
+Srl》}. 2014年.
+\url{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62012CJ0355}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-tomkabinet2019}{}}%
+---------. 2019. {《Nederlands Uitgeversverbond and Groep Algemene
+Uitgevers v. Tom Kabinet Internet BV and Others》}. 2019年.
+\url{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62018CJ0263}.
+
 \leavevmode\vadjust pre{\hypertarget{ref-erc721}{}}%
 Entriken, William, Dieter Shirley, Jacob Evans, 和 Nastassia Sachs.
 2018. {《{ERC-721}: Non-Fungible Token Standard》}. 721. Ethereum
 Improvement Proposals. \url{https://eips.ethereum.org/EIPS/eip-721}.
 
-\leavevmode\vadjust pre{\hypertarget{ref-epicdistribution2026}{}}%
-Epic Games. 2026. {《Epic Games Store Offers App, Software and Game
-Distribution》}. 2026年. \url{https://store.epicgames.com/distribution}.
+\leavevmode\vadjust pre{\hypertarget{ref-eip1186}{}}%
+Ethereum Improvement Proposals. 2018. {《{EIP-1186}: RPC Method to get
+Merkle Proofs》}. Ethereum Improvement Proposals.
+\url{https://eips.ethereum.org/EIPS/eip-1186}.
 
-\leavevmode\vadjust pre{\hypertarget{ref-eu2026games}{}}%
-European Commission. 2026. {《Communication on the European Citizens'
-Initiative {〈Stop Destroying Videogames〉}》}. C/2026/3601. European
-Commission.
-\url{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52026XC03601}.
+\leavevmode\vadjust pre{\hypertarget{ref-erc4907}{}}%
+---------. 2022a. {《{ERC-4907}: Rental NFT, an Extension of EIP-721》}.
+Ethereum Improvement Proposals.
+\url{https://eips.ethereum.org/EIPS/eip-4907}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-erc5643}{}}%
+---------. 2022b. {《{ERC-5643}: Subscription NFTs》}. Ethereum
+Improvement Proposals. \url{https://eips.ethereum.org/EIPS/eip-5643}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-eu2011consumer}{}}%
+European Parliament and Council of the European Union. 2011.
+{《Directive 2011/83/EU on Consumer Rights》}. 2011年.
+\url{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02011L0083-20220528}.
 
 \leavevmode\vadjust pre{\hypertarget{ref-eu2019digitalcontent}{}}%
-European Parliament and Council of the European Union. 2019.
-{《Directive (EU) 2019/770 on Certain Aspects Concerning Contracts for
-the Supply of Digital Content and Digital Services》}. 2019年.
+---------. 2019. {《Directive (EU) 2019/770 on Certain Aspects
+Concerning Contracts for the Supply of Digital Content and Digital
+Services》}. 2019年.
 \url{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0770}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-eu2023withdrawal}{}}%
+---------. 2023. {《Directive (EU) 2023/2673 amending Directive
+2011/83/EU and repealing Directive 2002/65/EC》}. 2023年.
+\url{https://eur-lex.europa.eu/eli/dir/2023/2673/oj}.
 
 \leavevmode\vadjust pre{\hypertarget{ref-erc1271}{}}%
 Giordano, Francisco, Matt Condon, Philippe Castonguay, Amir Bandeali,
@@ -1129,29 +1156,29 @@ Jorge Izquierdo, 和 Bertrand Masius. 2018. {《{ERC-1271}: Standard
 Signature Validation Method for Contracts》}. 1271. Ethereum Improvement
 Proposals. \url{https://eips.ethereum.org/EIPS/eip-1271}.
 
-\leavevmode\vadjust pre{\hypertarget{ref-itchpayments2026}{}}%
-itch.io. 2026. {《Accepting Payments and Getting Paid》}. 2026年.
-\url{https://itch.io/docs/creators/payments}.
+\leavevmode\vadjust pre{\hypertarget{ref-madine2023}{}}%
+Madine, Mohammad, Khaled Salah, Raja Jayaraman, 和 Jamal Zemerly. 2023.
+{《NFTs for Open-Source and Commercial Software Licensing and
+Royalties》}. \emph{IEEE Access} 11: 8734--46.
+\url{https://doi.org/10.1109/ACCESS.2023.3239403}.
 
 \leavevmode\vadjust pre{\hypertarget{ref-oecd2017vat}{}}%
 OECD. 2017. \emph{International VAT/GST Guidelines}. Paris: OECD
 Publishing. \url{https://doi.org/10.1787/9789264271401-en}.
 
-\leavevmode\vadjust pre{\hypertarget{ref-erc1155}{}}%
-Radomski, Witek, Andrew Cooke, Philippe Castonguay, James Therien, Eric
-Binet, 和 Ronan Sandford. 2018. {《{ERC-1155}: Multi Token Standard》}.
-1155. Ethereum Improvement Proposals.
-\url{https://eips.ethereum.org/EIPS/eip-1155}.
+\leavevmode\vadjust pre{\hypertarget{ref-flexnetborrow}{}}%
+Revenera. 2025. {《License Borrowing with BORROW》}. 2025年.
+\url{https://docs.revenera.com/fnp/2025r1/LicAdmin_Guide/Content/helplibrary/License_Borrowing_with_BORROW.htm}.
 
-\leavevmode\vadjust pre{\hypertarget{ref-usco2016}{}}%
-United States Copyright Office. 2016. {《Software-Enabled Consumer
-Products》}. United States Copyright Office.
-\url{https://www.copyright.gov/policy/software/software-full-report.pdf}.
+\leavevmode\vadjust pre{\hypertarget{ref-rfc8785}{}}%
+Rundgren, Anders, Brian Jordan, 和 Samuel Erdtman. 2020. {《JSON
+Canonicalization Scheme (JCS)》}. 8785. RFC Editor.
+\url{https://www.rfc-editor.org/rfc/rfc8785}.
 
-\leavevmode\vadjust pre{\hypertarget{ref-usco2024dmca}{}}%
----------. 2024. {《Exemption to Prohibition on Circumvention of
-Copyright Protection Systems for Access Control Technologies》}. 2024年.
-\url{https://www.copyright.gov/title37/201/37cfr201-40.html}.
+\leavevmode\vadjust pre{\hypertarget{ref-usc17chapter1}{}}%
+United States Copyright Office. 不详. {《Title 17, Chapter 1: Subject
+Matter and Scope of Copyright》}. 见于 2026年9月6日.
+\url{https://www.copyright.gov/title17/92chap1.html}.
 
 \leavevmode\vadjust pre{\hypertarget{ref-vernor2010}{}}%
 United States Court of Appeals for the Ninth Circuit. 2010. {《Vernor v.
@@ -1162,6 +1189,23 @@ Autodesk, Inc.》}. 2010年.
 United States Court of Appeals for the Second Circuit. 2018. {《Capitol
 Records, LLC v. ReDigi Inc.》}. 2018年.
 \url{https://law.justia.com/cases/federal/appellate-courts/ca2/16-2321/16-2321-2018-12-12.html}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-valistlicenses}{}}%
+Valist. 不详a. {《Software License NFTs》}. 见于 2026年9月6日.
+\url{https://docs.valist.io/monetization/intro-to-software-license-nfts}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-valistunity}{}}%
+---------. 不详b. {《Token Gating Unity Projects》}. 见于 2026年9月6日.
+\url{https://docs.valist.io/monetization/token-gating-unity-projects}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-valistarchitecture}{}}%
+---------. 不详c. {《Valist Documentation》}. 见于 2026年9月6日.
+\url{https://docs.valist.io/}.
+
+\leavevmode\vadjust pre{\hypertarget{ref-valistcode}{}}%
+Valist contributors. 不详. {《Valist License.sol source snapshot》}.
+见于 2026年9月6日.
+\url{https://github.com/valist-io/valist-contracts/blob/610178a9e03c980d89dd755d89a779fd588be4ce/contracts/token/License.sol}.
 
 \leavevmode\vadjust pre{\hypertarget{ref-volckmann2025}{}}%
 William M. Volckmann II. 2025. {《Revenue Effects of Denuvo Digital

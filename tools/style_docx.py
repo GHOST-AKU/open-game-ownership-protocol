@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 
 from docx import Document
 from docx.enum.section import WD_SECTION
@@ -11,6 +12,11 @@ from docx.shared import Cm, Pt, RGBColor
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DOCX_PATH = PROJECT_ROOT / "whitepaper" / "open-game-ownership-protocol-whitepaper.docx"
+SOURCE_PATH = DOCX_PATH.with_suffix(".md")
+version_match = re.search(r'^short-version:\s*"([^"]+)"\s*$', SOURCE_PATH.read_text(encoding="utf-8"), re.MULTILINE)
+if version_match is None:
+    raise ValueError("Whitepaper source must declare short-version metadata")
+SHORT_VERSION = version_match.group(1)
 INK = RGBColor(0x17, 0x21, 0x26)
 TEAL = RGBColor(0x08, 0x7F, 0x8C)
 MUTED = RGBColor(0x62, 0x70, 0x78)
@@ -63,7 +69,7 @@ for section in document.sections:
     section.footer_distance = Cm(1.0)
     section.header.is_linked_to_previous = False
     header = section.header.paragraphs[0]
-    header.text = "OGOP BY OGO  ·  WHITEPAPER v0.1"
+    header.text = f"OGOP BY OGO  ·  WHITEPAPER {SHORT_VERSION}"
     header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     for run in header.runs:
         run.font.name = "Arial"
