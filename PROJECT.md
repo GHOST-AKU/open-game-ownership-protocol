@@ -36,9 +36,9 @@ OGOP by OGO
 
 ## current_phase
 
-OGOP Core Specification v0.2 与 P1 0002／0003 已整合为白皮书 v0.2 审阅稿，Markdown／TeX／PDF／DOCX 已同步。当前为 PHASE_CLOSEOUT_AND_ISSUES_CAPTURED；构建与结构检查完成，逐页视觉验收按此前用户要求未进行。任务 0004／0005 的本轮范围已经完成；两个 GitHub Issue 已进入待处理队列。当前结果不等于生产链实现、跨团队互操作、独立安全审计或生产法律就绪。
+OGOP Core Specification v0.2 与 P1 0002／0003 已整合为白皮书 v0.2 审阅稿，Markdown／TeX／PDF／DOCX 已同步。当前为 WHITEPAPER_ADOPTION_AND_COVER_REVIEW；构建和结构检查完成，本轮仅检查新封面与采用路径页面，未做全书逐页视觉验收。任务 0004／0005 的本轮范围已经完成。当前结果不等于生产链实现、跨团队互操作、独立安全审计或生产法律就绪。
 
-最新工作：0004 已完成约定范围的名称、平台、包名和 RDAP 域名初筛；0005 已落地代码 Apache-2.0、原创规范／研究文本 CC BY 4.0 及独立品牌说明。正式商标 clearance 仍须在实际公开／注册地区确定后单独完成；PDF 封面重做方向待用户稍后提供。GitHub Issue #1 与 #2 记录了下一阶段候选工作，见 `HANDOFF_NEXT_THREAD.md` 和 `NEXT_THREAD_PROMPT.md`。
+最新工作（2026-09-08）：Issue #2 的“社区与采用路径”正文已批准写入并同步白皮书四格式；白色封面采用用户提供的 OGOP 图片，署名 GHOST_AKU／ghost.aku.ai@gmail.com，去除封面 BY OGO 与口号。Issue #1 的候选正文已进入 Markdown 差异审阅，尚未批准正式纳入或修改 Core。0004／0005 的名称初筛与轻量许可结论不变。当前修改留在本地，未提交或推送；详情见 `HANDOFF_NEXT_THREAD.md`。
 
 ## frozen
 

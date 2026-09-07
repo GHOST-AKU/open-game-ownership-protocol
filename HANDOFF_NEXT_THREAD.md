@@ -1,5 +1,16 @@
 # OGOP by OGO：下一线程完整交接
 
+## 2026-09-08 最新更新：采用路线与白色封面
+
+本更新优先于下方历史记录。用户在 2026-09-07 批准 Issue #2 的“社区与采用路径”正文写入 Markdown 及其他文件，并确认白色封面使用其提供的 OGOP 图片；本轮于 2026-09-08 完成同步。
+
+- 白皮书第十四节已纳入采用路线和试点观察表；不把战略正文当成已完成的试点、兼容标准或认证制度。Issue #2 未关闭。
+- Issue #1 保持候选正文待 diff 审阅；已更正为游戏级开放时间与订单级普通退款路径互斥，而非 mint 后持有期。Core、conformance 和既有法律研究均未修改。
+- 新图为 `brand/ogop-cover-logo.png`，原样复制自用户附件，见 `brand/README.md`。PDF／Word 白色封面去除 BY OGO 与口号，署名 GHOST_AKU，邮箱 ghost.aku.ai@gmail.com。项目名称和组织关系不变。
+- Markdown、TeX、PDF、DOCX 已同步；新输出包含现有 Markdown 中仍待批准的 Issue #1 候选文本，仅供审阅，不表示 Core 已实现。验证范围见 `whitepaper/v0.2-review.md` 最新段落。
+- 用户随后授权将当前修改上传 GitHub，包含 `brand/ogop-black-logo.png`；本次提交同步至 `main` 和工作分支，精确提交与推送状态以 Git 为准。其他记录中的“未提交／未推送”为上传前状态；未修改 GitHub Issue，也不改变 Issue #1 的审阅状态。
+- 两份已过期的 `.resume/` 会话快照已删除；构建工具和设计研究记录保留。`tmp/` 批量清理被自动审批检查拒绝，仍留在本地且由 `.gitignore` 排除。
+
 ## 2026-09-07 最新更新：阶段收尾、GitHub Issue 已记录
 
 本次已完成 04／05 的轻量交付，并将提交 `d89563a` 直接推送到私有仓库的 `main` 和工作分支。工作区干净。临时检查脚本 `tmp/finish_research.py` 已删除，没有进入提交。

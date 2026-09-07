@@ -59,19 +59,20 @@
 
 ### OGOP-TASK-0009：设计初始转让锁（GitHub Issue #1）
 
-- 状态：OPEN_GITHUB_ISSUE（2026-09-07；未批准实施）
+- 状态：DRAFT_IN_WHITEPAPER_PENDING_REVIEW（2026-09-07；已授权写入候选正文供 diff 审阅，未批准 Core 实施）
 - Issue：[Define an initial transfer lock for refund windows and minimum holding periods](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/1)
-- 范围：评估退款／撤回窗口内的初始转让锁、最短持有期、`transferable_after` 与 RightsManifest／Core 的边界。
+- 范围：游戏／版本级二级转售开放时间与订单级普通首购退款路径互斥；不是 mint 后最短持有期。包括 Owner 授权的有限退款限制、超时终结与其他法定救济边界。
 - 约束：不得恢复发行方单方面烧毁或冻结下游 Owner 的权力；不得把 Issue 文本直接当成 Core v0.3 决策。
 - 入口验收：先形成确定性状态／谓词和必要字段方案，再由用户批准是否回写 Core、向量和白皮书。
 
 ### OGOP-TASK-0010：研究社区优先采用路径（GitHub Issue #2）
 
-- 状态：OPEN_GITHUB_ISSUE（2026-09-07；未批准实施）
+- 状态：ADOPTION_TEXT_APPROVED（2026-09-07；已批准并写入白皮书，Issue 整体未关闭）
 - Issue：[Define a community-first adoption strategy before vendor outreach](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/2)
 - 范围：玩家共识、独立开发者公开试点、兼容性标识、参考生态与大型平台接触顺序。
 - 约束：不把 OGOP 写成反平台项目，不在没有用户／工作软件／试点证据前启动大型平台采用方案。
-- 入口验收：先决定是否把 Issue 内容纳入白皮书／路线图，再单独定义 `OGOP Compatible` 的最低保证。
+- 已交付：白皮书第十四节“社区与采用路径”，包括玩家需求、独立开发者试点、观察维度、参考生态及行业采用顺序。
+- 后续：单独定义 `OGOP Compatible` 的最低保证、测试与具体试点方案；当前不创建治理服务、不开展平台外联。
 
 ## P2 — 概念储备，不进入当前实施
 
@@ -79,7 +80,7 @@
 
 - 状态：BACKLOG
 - 输入：`brand/OGO1.0.png` 与 `brand/README.md`。
-- 封面专项：用户认为当前 PDF 封面需要重做，但要求方向“待会说”；WAITING_USER_DIRECTION，本次未改 PDF。
+- 封面专项：2026-09-07 已批准白底、用户提供的 `brand/ogop-cover-logo.png`、去除 BY OGO 与口号；署名 GHOST_AKU，邮箱 ghost.aku.ai@gmail.com。已同步 PDF／Word；完整品牌规范仍在 backlog。
 - 输出候选：OGOP 单色子标、品牌层级、字体/颜色/留白规范、商标使用规则。
 
 ### OGOP-TASK-0007：OGO Key / OGO Cartridge 概念验证

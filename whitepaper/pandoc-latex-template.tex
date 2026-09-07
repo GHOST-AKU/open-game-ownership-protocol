@@ -40,6 +40,9 @@
 \setstretch{1.18}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0.32em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \usepackage{titlesec}
 \titleformat{\section}{\Large\bfseries\sffamily\color{OGOPInk}}{\thesection}{0.75em}{}
 \titleformat{\subsection}{\large\bfseries\sffamily\color{OGOPTeal}}{\thesubsection}{0.65em}{}
@@ -49,7 +52,7 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{OGOPMuted} OGOP by OGO}
+\fancyhead[L]{\footnotesize\sffamily\color{OGOPMuted} OGOP}
 \fancyhead[R]{\footnotesize\sffamily\color{OGOPMuted} Whitepaper $short-version$}
 \fancyfoot[C]{\footnotesize\sffamily\color{OGOPMuted}\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
@@ -62,7 +65,7 @@
   citecolor=OGOPTeal,
   pdfborder={0 0 0},
   pdftitle={$title$},
-  pdfauthor={Open Gaming Oasis (OGO)}
+  pdfauthor={$for(author)$$author$$sep$, $endfor$}
 }
 \urlstyle{same}
 
@@ -88,21 +91,26 @@ $endif$
 \begin{document}
 
 \begin{titlepage}
-\pagecolor{OGOPInk}
-\color{white}
-\vspace*{24mm}
-{\sffamily\bfseries\fontsize{34}{40}\selectfont $title$\par}
-\vspace{5mm}
-{\color{OGOPTeal}\rule{\textwidth}{2pt}\par}
-\vspace{9mm}
-{\sffamily\fontsize{19}{26}\selectfont $subtitle$\par}
+\pagecolor{white}
+\color{OGOPInk}
+\centering
+\vspace*{6mm}
+\includegraphics[width=\textwidth]{$cover-image$}\par
+\vspace{2mm}
+{\sffamily\bfseries\fontsize{23}{29}\selectfont $title$\par}
+\vspace{6mm}
+{\sffamily\fontsize{13}{19}\selectfont $subtitle$\par}
 \vfill
+{\sffamily\large $for(author)$$author$$sep$\\$endfor$\par}
+\vspace{3mm}
+$if(email)$
+{\sffamily\normalsize\href{mailto:$email$}{\nolinkurl{$email$}}\par}
+\vspace{12mm}
+$endif$
 {\sffamily\large $version$\par}
 \vspace{3mm}
 {\sffamily\normalsize $date$\par}
-\vspace{10mm}
-{\sffamily\small
-钱包控制 · License NFT · 限时本地能力 · 开放生态\par}
+\vspace*{10mm}
 \end{titlepage}
 \nopagecolor
 \color{OGOPInk}

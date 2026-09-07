@@ -1,11 +1,11 @@
 # RESUME
 
-task_name: `OGOP by OGO — 04/05 closeout and GitHub issue intake`
+task_name: `OGOP by OGO — adoption text and white cover`
 
-current_phase: `PHASE_CLOSEOUT_AND_ISSUES_CAPTURED`
+current_phase: `WHITEPAPER_ADOPTION_AND_COVER_REVIEW`
 
-status: `04/05 轻量交付已完成并推送到 GitHub main；白皮书 v0.2 已同步重建；两个 GitHub Issue 已记录为未决输入；项目继续，不归档。`
+status: `Issue #2 采用路线与白色封面已批准并同步白皮书四格式；署名 GHOST_AKU／ghost.aku.ai@gmail.com；Issue #1 候选正文待审阅。当前差异未提交、未推送。`
 
-next_action: `新线程先读取 NEXT_THREAD_PROMPT.md 和交接文件，比较 GitHub Issue #1 与 #2，等待用户选择下一项；不要擅自修改 Core、白皮书或封面。`
+next_action: `先读取最新交接和 Git diff，保留本地修改；按用户反馈审阅 Issue #1 与白皮书，具体兼容性要求和试点另行定义，不擅自修改 Core。`
 
 context_files: `HANDOFF_NEXT_THREAD.md, NEXT_THREAD_PROMPT.md, PROJECT.md, DECISIONS.md, TASK_QUEUE.md, STATE_SNAPSHOT.md, brand/README.md, whitepaper/open-game-ownership-protocol-whitepaper.md`

@@ -1,5 +1,19 @@
 # OGO 品牌资产交接
 
+## 白皮书封面（2026-09-07 确认）
+
+- 白色背景，使用用户提供的 OGOP 图片：`ogop-cover-logo.png`。
+- 来源：`C:\Users\GHOST_AKU\Downloads\ChatGPT Image 2026年9月7日 23_31_29.png`；1448×1086 RGBA，原样复制，未重绘或修改像素。
+- SHA-256：`C02753642F4B214DC3F635189641E456FE052E96E64D0B78BC1769278F1B0CE8`。
+- 封面不显示 `BY OGO`，去除“钱包控制 · License NFT · 限时本地能力 · 开放生态”口号。
+- 作者署名 `GHOST_AKU`，联系邮箱 `ghost.aku.ai@gmail.com`；保留白皮书标题、版本和日期。
+- 本次仅确认白皮书封面用途；原 OGO 母版、公开项目名称和组织关系不变。
+
+## OGOP 黑色 Logo（2026-09-08）
+
+- `ogop-black-logo.png`：用户放入品牌目录的黑色 OGOP Logo，原样纳入 Git 保存。
+- 与彩色封面图片分别保留，不替换现有白皮书封面。
+
 ## 权威来源
 
 用户确认的原始母版目录：

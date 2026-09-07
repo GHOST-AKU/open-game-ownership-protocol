@@ -14,6 +14,7 @@ try {
         --to latex `
         --standalone `
         --citeproc `
+        --lua-filter (Join-Path $PSScriptRoot "whitepaper-tables.lua") `
         --bibliography "references.bib" `
         --template "pandoc-latex-template.tex" `
         --resource-path "." `

@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import re
 
 from docx import Document
@@ -13,10 +14,20 @@ from docx.shared import Cm, Pt, RGBColor
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DOCX_PATH = PROJECT_ROOT / "whitepaper" / "open-game-ownership-protocol-whitepaper.docx"
 SOURCE_PATH = DOCX_PATH.with_suffix(".md")
-version_match = re.search(r'^short-version:\s*"([^"]+)"\s*$', SOURCE_PATH.read_text(encoding="utf-8"), re.MULTILINE)
-if version_match is None:
-    raise ValueError("Whitepaper source must declare short-version metadata")
-SHORT_VERSION = version_match.group(1)
+source_text = SOURCE_PATH.read_text(encoding="utf-8")
+
+
+def source_metadata(key: str) -> str:
+    match = re.search(rf'^{re.escape(key)}:\s*("[^\n]+")\s*$', source_text, re.MULTILINE)
+    if match is None:
+        raise ValueError(f"Whitepaper source must declare quoted {key} metadata")
+    return json.loads(match.group(1))
+
+
+SHORT_VERSION = source_metadata("short-version")
+AUTHOR = source_metadata("author")
+EMAIL = source_metadata("email")
+COVER_IMAGE = (SOURCE_PATH.parent / source_metadata("cover-image")).resolve()
 INK = RGBColor(0x17, 0x21, 0x26)
 TEAL = RGBColor(0x08, 0x7F, 0x8C)
 MUTED = RGBColor(0x62, 0x70, 0x78)
@@ -54,8 +65,8 @@ def add_page_number(paragraph) -> None:
 
 document = Document(DOCX_PATH)
 document.core_properties.title = "Open Game Ownership Protocol"
-document.core_properties.subject = "OGOP by OGO：面向买断制电子游戏的可携带数字使用权协议"
-document.core_properties.author = "Open Gaming Oasis (OGO)"
+document.core_properties.subject = source_metadata("subtitle")
+document.core_properties.author = AUTHOR
 document.core_properties.keywords = "数字使用权, 游戏许可证, License NFT, 买断制游戏, 开放协议"
 
 for section in document.sections:
@@ -69,7 +80,7 @@ for section in document.sections:
     section.footer_distance = Cm(1.0)
     section.header.is_linked_to_previous = False
     header = section.header.paragraphs[0]
-    header.text = f"OGOP BY OGO  ·  WHITEPAPER {SHORT_VERSION}"
+    header.text = f"OGOP  ·  WHITEPAPER {SHORT_VERSION}"
     header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     for run in header.runs:
         run.font.name = "Arial"
@@ -80,6 +91,10 @@ for section in document.sections:
     footer.clear()
     add_page_number(footer)
 
+document.sections[0].different_first_page_header_footer = True
+document.sections[0].first_page_header.paragraphs[0].clear()
+document.sections[0].first_page_footer.paragraphs[0].clear()
+
 normal = document.styles["Normal"]
 set_east_asia_font(normal, "SimSun")
 normal.font.size = Pt(10.5)
@@ -89,8 +104,8 @@ normal.paragraph_format.space_after = Pt(5)
 normal.paragraph_format.first_line_indent = Cm(0.74)
 
 for name, size, color in [
-    ("Title", 30, INK),
-    ("Subtitle", 16, TEAL),
+    ("Title", 23, INK),
+    ("Subtitle", 13, INK),
     ("Heading 1", 18, INK),
     ("Heading 2", 13, TEAL),
     ("Heading 3", 11, TEAL),
@@ -156,6 +171,60 @@ for table in document.tables:
 for section in document.sections:
     if section.start_type == WD_SECTION.NEW_PAGE:
         continue
+
+# Pandoc supplies the title, subtitle, author and date from the Markdown source.
+# Keep the original logo bytes in the DOCX and place them on its white first page.
+title = next(p for p in document.paragraphs if p.style.name == "Title")
+logo = title.insert_paragraph_before()
+logo.paragraph_format.space_before = Pt(17)
+logo.paragraph_format.space_after = Pt(6)
+logo.paragraph_format.keep_with_next = True
+logo.paragraph_format.first_line_indent = Cm(0)
+logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
+logo.add_run().add_picture(str(COVER_IMAGE), width=Cm(16.1))
+
+cover_styles = {"Title", "Subtitle", "Author", "Date"}
+for paragraph in document.paragraphs:
+    if paragraph.style.name in cover_styles:
+        paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        paragraph.paragraph_format.first_line_indent = Cm(0)
+        paragraph.paragraph_format.keep_with_next = True
+        paragraph.paragraph_format.line_spacing = 1.15
+        for run in paragraph.runs:
+            run.font.name = "Arial"
+            fonts = run._element.get_or_add_rPr().rFonts
+            for theme in ["asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme", "csTheme"]:
+                fonts.attrib.pop(qn(f"w:{theme}"), None)
+            fonts.set(qn("w:eastAsia"), "Microsoft YaHei")
+            fonts.set(qn("w:cs"), "Arial")
+            run.font.bold = paragraph.style.name == "Title"
+            run.font.color.rgb = INK
+
+author_paragraph = next(p for p in document.paragraphs if p.style.name == "Author")
+author_paragraph.paragraph_format.space_before = Pt(58)
+author_paragraph.paragraph_format.space_after = Pt(6)
+for run in author_paragraph.runs:
+    run.font.name = "Arial"
+    run.font.size = Pt(12)
+
+date_paragraph = next(p for p in document.paragraphs if p.style.name == "Date")
+email_paragraph = date_paragraph.insert_paragraph_before(EMAIL)
+version_paragraph = date_paragraph.insert_paragraph_before(source_metadata("version"))
+for paragraph in [email_paragraph, version_paragraph]:
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    paragraph.paragraph_format.first_line_indent = Cm(0)
+    paragraph.paragraph_format.keep_with_next = True
+    paragraph.paragraph_format.space_after = Pt(6)
+    for run in paragraph.runs:
+        run.font.name = "Arial"
+        run._element.get_or_add_rPr().rFonts.set(qn("w:eastAsia"), "Microsoft YaHei")
+        run.font.size = Pt(11)
+        run.font.color.rgb = INK
+version_paragraph.paragraph_format.space_before = Pt(25)
+date_paragraph.paragraph_format.keep_with_next = False
+
+abstract = next(p for p in document.paragraphs if p.style.name == "Abstract")
+abstract.paragraph_format.page_break_before = True
 
 document.save(DOCX_PATH)
 print(DOCX_PATH)
