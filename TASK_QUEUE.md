@@ -57,6 +57,22 @@
 - 决定：当前开放研究稿采用代码 Apache-2.0、原创文档 CC BY 4.0、品牌独立说明；正式标准采用前明确专利承诺。已落库 `LICENSE.md`、`LICENSES/`、`CONTRIBUTING.md` 与 `TRADEMARKS.md`。
 - 用户约束：轻量研究、控制时间与计算资源；不建立新的治理服务。详见上述研究建议。
 
+### OGOP-TASK-0009：设计初始转让锁（GitHub Issue #1）
+
+- 状态：OPEN_GITHUB_ISSUE（2026-09-07；未批准实施）
+- Issue：[Define an initial transfer lock for refund windows and minimum holding periods](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/1)
+- 范围：评估退款／撤回窗口内的初始转让锁、最短持有期、`transferable_after` 与 RightsManifest／Core 的边界。
+- 约束：不得恢复发行方单方面烧毁或冻结下游 Owner 的权力；不得把 Issue 文本直接当成 Core v0.3 决策。
+- 入口验收：先形成确定性状态／谓词和必要字段方案，再由用户批准是否回写 Core、向量和白皮书。
+
+### OGOP-TASK-0010：研究社区优先采用路径（GitHub Issue #2）
+
+- 状态：OPEN_GITHUB_ISSUE（2026-09-07；未批准实施）
+- Issue：[Define a community-first adoption strategy before vendor outreach](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/2)
+- 范围：玩家共识、独立开发者公开试点、兼容性标识、参考生态与大型平台接触顺序。
+- 约束：不把 OGOP 写成反平台项目，不在没有用户／工作软件／试点证据前启动大型平台采用方案。
+- 入口验收：先决定是否把 Issue 内容纳入白皮书／路线图，再单独定义 `OGOP Compatible` 的最低保证。
+
 ## P2 — 概念储备，不进入当前实施
 
 ### OGOP-TASK-0006：OGO/OGOP 品牌系统

@@ -1,5 +1,17 @@
 # OGOP by OGO：下一线程完整交接
 
+## 2026-09-07 最新更新：阶段收尾、GitHub Issue 已记录
+
+本次已完成 04／05 的轻量交付，并将提交 `d89563a` 直接推送到私有仓库的 `main` 和工作分支。工作区干净。临时检查脚本 `tmp/finish_research.py` 已删除，没有进入提交。
+
+- 04：完成约定范围的名称、相邻项目、包名、商店线索和 IANA RDAP 域名初筛；正式地区性商标 clearance 仍须在实际国家、商品和服务确定后进行。
+- 05：代码和可复用实现材料采用 Apache-2.0；原创规范、白皮书和研究文本采用 CC BY 4.0；`LICENSE.md`、`LICENSES/`、`CONTRIBUTING.md` 和 `TRADEMARKS.md` 已落库。不采用 CLA 服务、DCO 服务、Community Specification 或额外治理平台。
+- 白皮书源稿、TeX、PDF、DOCX 已同步重建；封面没有修改，方向仍等待用户提供。没有修改 Core 或 conformance 向量。
+- GitHub 有两个 OPEN Issue：[#1 初始转让锁](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/1) 和 [#2 社区优先采用路径](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/2)。GitHub API 对两者都显示作者 `GHOST-AKU`；仓库元数据无法证明其中一个是否通过 ChatGPT 创建。
+- Issue #1 是退款窗口、初始持有期与转让边界的待设计问题；Issue #2 是先玩家／独立开发者、后大型平台的采用策略待研究问题。两者均未批准实施，不得直接改写 Core 或白皮书。
+
+下一线程启动提示词见 [`NEXT_THREAD_PROMPT.md`](NEXT_THREAD_PROMPT.md)。阶段保持继续，不归档。
+
 ## 2026-09-06 最新更新：04／05 轻量交付完成，封面等待方向
 
 用户要求研究名称和开源规范，强调少花时间和计算资源。当前建议见 `research/p1-0405-2026-09-06/recommendation.md`，查询记录见同目录 `name-checks.json`。

@@ -9,6 +9,7 @@ Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数
 ## 文档入口
 
 - [下一线程完整交接](HANDOFF_NEXT_THREAD.md)
+- [下一线程启动提示词](NEXT_THREAD_PROMPT.md)
 - [项目总览](PROJECT.md)
 - [已确认决策](DECISIONS.md)
 - [任务队列](TASK_QUEUE.md)
