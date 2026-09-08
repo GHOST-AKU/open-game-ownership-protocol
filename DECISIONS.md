@@ -69,7 +69,7 @@
 
 - 状态：Accepted direction, not a complete brand system
 - 决定：OGO 保留黑底 RGB 像素字标的鲜明社区视觉；OGOP 规范采用同家族的克制单色视觉。
-- 原始附件：`brand/OGO1.0.png`；权威母版目录：`E:\一些知识产权\OGO`。
+- 原始附件：`brand/OGO1.0.png`；原始可编辑母版不随仓库分发。
 
 ## OGOP-DEC-0013：开源与商标
 
@@ -98,7 +98,7 @@
 - 2026-09-06：用户批准将 Core v0.2 与 P1 0002／0003 整合为白皮书 v0.2 审阅稿。四种格式和参考文献同步完成，构建与结构检查通过；沿用停止逐页视觉检查的要求。详见 `whitepaper/v0.2-review.md`。Core 与 P0 模型未变；未新增正式法律政策、许可裁决或生产就绪声明。
 - 2026-09-06：用户授权“批准完成02、03”。`research/p1-2026-09-06/` 已交付先例比较、指定法律补证和退款模型（18 条人工场景）。现有技术不支持把 NFT 许可／离线借用单独称为原创；退款债务与 Core 处分权限分离。主动授权条款和商业流程是本次提案，不追溯标为 Accepted 合同政策，不代表法律上线批准；命名与范围未变。
 - 2026-09-06：用户授权“我们先完成 P0 吧”。`specification/core-v0.2.md` 已交付信任/状态模型草案；107 个语义案例在两个不共享判定代码的模型中通过。新增设备登记、冷却和迁移细节是本次工程草案，不追溯标为此前 Accepted 决策；具体选择与限制见 `specification/p0-review.md`。
-- 2026-09-07：GitHub 记录两个 OPEN Issue：#1 初始转让锁、#2 社区优先采用路径。两者已写入 `TASK_QUEUE.md`、`STATE_SNAPSHOT.md` 和 `HANDOFF_NEXT_THREAD.md`，仍待用户选择与后续批准；本次没有实现任何 Issue 内容。
+- 2026-09-07：GitHub 记录两个 OPEN Issue：#1 初始转让锁、#2 社区优先采用路径。两者仍以 GitHub Issue 和本文件的证据记录为准；Issue 内容不自动构成已批准的 Core、白皮书或品牌改动。
 - ChatGPT 对话《制作买断制游戏》：原始愿景、DRM、NFT、设备、本地凭证、存档、品牌、OGO Key、命名和许可讨论。
 - ChatGPT 对话《比较分发成本》：自营与平台成本、社交媒体获客、税务、MoR、开放生态和适配器边界。
 - `research/peer-reviews/2026-09-04-external-peer-review-original.md`：独立同行评审原文。

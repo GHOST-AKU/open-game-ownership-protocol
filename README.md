@@ -8,12 +8,7 @@ Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数
 
 ## 文档入口
 
-- [下一线程完整交接](HANDOFF_NEXT_THREAD.md)
-- [下一线程启动提示词](NEXT_THREAD_PROMPT.md)
-- [项目总览](PROJECT.md)
 - [已确认决策](DECISIONS.md)
-- [任务队列](TASK_QUEUE.md)
-- [当前状态快照](STATE_SNAPSHOT.md)
 - [Core v0.2 信任与状态模型草案](specification/core-v0.2.md)
 - [P0 完成范围与自审](specification/p0-review.md)
 - [双模型一致性报告](specification/conformance/REPORT.md)
@@ -23,15 +18,15 @@ Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数
 - [仓库许可说明](LICENSE.md)
 - [贡献说明](CONTRIBUTING.md)
 - [名称与品牌使用说明](TRADEMARKS.md)
-- [OGO 品牌资产交接](brand/README.md)
+- [OGOP 品牌资产](brand/README.md)
+- [黑色 Logo SVG](brand/ogop-black-logo.svg)
+- [彩色 Logo SVG](brand/ogop-cover-logo.svg)
 - [白皮书 PDF](whitepaper/open-game-ownership-protocol-whitepaper.pdf)
 - [白皮书 Word 文档](whitepaper/open-game-ownership-protocol-whitepaper.docx)
 - [白皮书 Markdown 源稿](whitepaper/open-game-ownership-protocol-whitepaper.md)
 - [白皮书 LaTeX 源稿](whitepaper/open-game-ownership-protocol-whitepaper.tex)
 - [参考文献数据库](whitepaper/references.bib)
 - [资料来源与证据用途](whitepaper/sources.md)
-- [白皮书设计规格](design/2026-09-03-whitepaper-design.md)
-- [制作与验证计划](design/2026-09-03-whitepaper-implementation-plan.md)
 - [外部同行评审原文（历史旧名）](research/peer-reviews/2026-09-04-external-peer-review-original.md)
 
 PDF、LaTeX 与 DOCX 均由同一 Markdown 源稿和 BibTeX 文献库生成，以减少格式之间的内容漂移。`tools/build_pdf.ps1` 与 `tools/build_docx.ps1` 可以重建正式版本。
@@ -40,7 +35,7 @@ PDF、LaTeX 与 DOCX 均由同一 Markdown 源稿和 BibTeX 文献库生成，�
 
 当前版本是协议研究与设计白皮书，不是已部署网络、已审计合约、法律意见或投资产品。Ethereum/EVM 仅作为参考配置方向。
 
-Core v0.2 的 P0 信任/状态模型已完成，含 107 个语义案例和 Python/JavaScript 双模型验证。白皮书 Markdown/PDF/DOCX/TeX 已同步整合为 v0.2 审阅稿；完整技术判定仍以 Core v0.2-draft.1 为准。PDF／Word 构建与结构检查通过，按此前用户要求未做逐页视觉验收。模型通过不表示生产协议已完成互操作或安全审计。
+Core v0.2 的 P0 信任/状态模型已完成，含 107 个语义案例和 Python/JavaScript 双模型验证。白皮书 Markdown/PDF/DOCX/TeX 已同步整合为 v0.2 审阅稿；完整技术判定仍以 Core v0.2-draft.1 为准。PDF／Word 构建与结构检查通过；模型通过不表示生产协议已完成互操作或安全审计。
 
 “Ownership”仅指协议承认的游戏许可证最终处分权，不代表游戏著作权或其他底层知识产权，也不承诺转让发生时已签发的离线凭证或旧文件会被瞬间删除。
 
