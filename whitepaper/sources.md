@@ -150,6 +150,21 @@ v0.1 来源访问日期为 2026-09-03；v0.2 增补材料核对日期为 2026-09
 - 支持：截至访问日，Epic 官方页面列出分层后的 88/12 标准收入分成，并同时强调全球支付、愿望单、成就和促销等平台服务。
 - 限制：商业条款可能变化，不作为协议成立的前提。
 
+### 二级结算参考来源（2026-09-09 核对）
+
+- [Solidity 控制流与异常](https://docs.soliditylang.org/en/latest/control-structures.html)：异常回滚及低层调用／try-catch 的边界。用于论证原子参考流程须主动传播任一腿失败，不表示已有 OGOP 合约通过审计。
+- [ERC-20](https://eips.ethereum.org/EIPS/eip-20)：支付 token 的调用者须处理 false 返回值。用于约束参考结算实现，不推定所有 token 具有相同经济语义。
+- [Stripe PaymentIntent 生命周期](https://docs.stripe.com/payments/paymentintents/lifecycle)：区分处理中与成功。用于解释跨系统未决结果，不表示 OGOP 应采用该供应商或具体 API。
+- [Stripe 分离收款与转账](https://docs.stripe.com/connect/separate-charges-and-transfers)：异步支付失败不自动回退已发转账，退款和转账回退分别处理。用于说明资金核验与补偿责任；不是支付渠道准入、托管资质或生产就绪背书。
+- Marketplace Profile 的有限授权、资金保障、终态规则和可选反向 Transfer 是 OGOP 工程提案，非上述来源规定的 OGOP 标准。
+
+### 状态层选择依据（2026-09-11 核对）
+
+- [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162.html)：第 1 节及第 2.1.4、11.3 节说明可追加日志、一致性证明与不一致视图的边界。仅支持透明日志的审计能力描述，不把证书日志视为许可转让状态机。
+- [Hyperledger Fabric MSP](https://hyperledger-fabric.readthedocs.io/en/latest/membership/membership.html)：说明许可网络通过组织信任的证书机构、MSP 与政策识别成员和权限。用于说明联盟治理依赖，不推定所有联盟采用同一实现或具有同样退出风险。
+- [Ethereum PoS](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/)：说明节点重新执行交易验证状态变化及共识最终性。用于状态层选择的参考，不证明 OGOP 已部署，也不提供永久运行、永久保存或无条件中立保证。
+- 白皮书对签名数据库、联盟登记和公共链的适用性比较，是基于 OGOP 跨运营者接续目标的架构分析，不是上述来源给出的选型结论。新增转售净收益公式和示例是本文情景模型，不是外部实证结果；负 3 万元与收支相抵所需 9 万元仅用于演算。
+
 ### Cloudflare R2 Pricing
 
 - 发布方：Cloudflare

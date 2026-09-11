@@ -14,6 +14,7 @@ try {
         --standalone `
         --citeproc `
         --bibliography "references.bib" `
+        --csl "ogop-numeric.csl" `
         --resource-path "." `
         --toc `
         --number-sections `

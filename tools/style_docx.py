@@ -4,8 +4,9 @@ import re
 
 from docx import Document
 from docx.enum.section import WD_SECTION
+from docx.enum.style import WD_STYLE_TYPE
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
@@ -28,9 +29,8 @@ SHORT_VERSION = source_metadata("short-version")
 AUTHOR = source_metadata("author")
 EMAIL = source_metadata("email")
 COVER_IMAGE = (SOURCE_PATH.parent / source_metadata("cover-image")).resolve()
-INK = RGBColor(0x17, 0x21, 0x26)
-TEAL = RGBColor(0x08, 0x7F, 0x8C)
-MUTED = RGBColor(0x62, 0x70, 0x78)
+INK = RGBColor(0x00, 0x00, 0x00)
+MUTED = RGBColor(0x4B, 0x4B, 0x4B)
 
 
 def set_east_asia_font(style, name: str) -> None:
@@ -107,8 +107,8 @@ for name, size, color in [
     ("Title", 23, INK),
     ("Subtitle", 13, INK),
     ("Heading 1", 18, INK),
-    ("Heading 2", 13, TEAL),
-    ("Heading 3", 11, TEAL),
+    ("Heading 2", 13, INK),
+    ("Heading 3", 11, INK),
 ]:
     if name not in document.styles:
         continue
@@ -126,6 +126,51 @@ if "Date" in document.styles:
     set_east_asia_font(date_style, "Arial")
     date_style.font.size = Pt(10)
     date_style.font.color.rgb = MUTED
+
+# Word creates TOC entries when its field updates. Define both tab stops now:
+# the first separates the section number from its title, the second aligns
+# the page number. A single right-aligned stop misplaces the title and wraps
+# the page number onto a second line.
+for level in range(1, 4):
+    toc_name = f"TOC {level}"
+    toc_style = (document.styles[toc_name] if toc_name in document.styles
+                 else document.styles.add_style(toc_name, WD_STYLE_TYPE.PARAGRAPH))
+    toc_style.base_style = normal
+    set_east_asia_font(toc_style, "SimSun")
+    toc_style.font.size = Pt(10.5)
+    toc_style.font.color.rgb = INK
+    fmt = toc_style.paragraph_format
+    fmt.first_line_indent = Cm(0)
+    fmt.left_indent = Cm(0.5 * (level - 1))
+    fmt.right_indent = Cm(0)
+    fmt.space_before = Pt(0)
+    fmt.space_after = Pt(3)
+    fmt.line_spacing = 1.15
+    fmt.keep_with_next = False
+    fmt.tab_stops.clear_all()
+    # Reserve enough room for Word's generated section number and indentation.
+    fmt.tab_stops.add_tab_stop(Cm(1.7 + 0.6 * (level - 1)))
+    fmt.tab_stops.add_tab_stop(Cm(16.1), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+
+toc_heading = document.styles["TOC Heading"]
+toc_heading.font.color.rgb = INK
+toc_heading.paragraph_format.page_break_before = True
+toc_heading.paragraph_format.first_line_indent = Cm(0)
+
+# The empty TOC field paragraph otherwise inherits Normal's first-line indent.
+# Word carries that direct formatting into generated entries on field update,
+# overriding the TOC styles and skipping the short number-to-title tab stop.
+for toc_block in document.element.xpath(".//w:sdt"):
+    if not any(node.get(qn("w:val")) == "Table of Contents"
+               for node in toc_block.iter(qn("w:docPartGallery"))):
+        continue
+    for toc_paragraph in toc_block.iter(qn("w:p")):
+        properties = toc_paragraph.get_or_add_pPr()
+        indent = properties.find(qn("w:ind"))
+        if indent is None:
+            indent = OxmlElement("w:ind")
+            properties.append(indent)
+        indent.set(qn("w:firstLine"), "0")
 
 for paragraph in document.paragraphs:
     style_name = paragraph.style.name if paragraph.style else ""
@@ -154,13 +199,13 @@ for table in document.tables:
         table_header.set(qn("w:val"), "true")
         header_row._tr.get_or_add_trPr().append(table_header)
         for cell in header_row.cells:
-            set_cell_shading(cell, "087F8C")
+            set_cell_shading(cell, "EAEAEA")
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
             for paragraph in cell.paragraphs:
                 paragraph.paragraph_format.first_line_indent = Cm(0)
                 for run in paragraph.runs:
                     run.font.bold = True
-                    run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+                    run.font.color.rgb = INK
     for row in table.rows[1:]:
         for cell in row.cells:
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
@@ -225,6 +270,20 @@ date_paragraph.paragraph_format.keep_with_next = False
 
 abstract = next(p for p in document.paragraphs if p.style.name == "Abstract")
 abstract.paragraph_format.page_break_before = True
+
+# Word themeColor overrides an explicit RGB value. Normalize the actual OOXML
+# styles and runs, including hyperlinks and the generated table of contents.
+# Embedded brand images retain their original pixels.
+text_roots = [document.styles.element, document.element,
+              document.part.numbering_part.element]
+for section in document.sections:
+    text_roots.extend([section.header._element, section.footer._element,
+                       section.first_page_header._element,
+                       section.first_page_footer._element])
+for root in text_roots:
+    for color in root.iter(qn("w:color")):
+        color.attrib.clear()
+        color.set(qn("w:val"), "000000")
 
 document.save(DOCX_PATH)
 print(DOCX_PATH)

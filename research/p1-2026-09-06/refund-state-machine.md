@@ -4,6 +4,10 @@
 
 状态：`OGOP-TASK-0003` 的设计交付。以下为工程与运营模型，不是已冻结合同条款、生产 API 或自动法律裁判器。[法律事实及适用边界](legal-scope.md) 与 [Core v0.2](../../specification/core-v0.2.md) 是输入约束。
 
+后续版本说明（2026-09-09）：本文保留原始研究状态及 18 条人工场景。新的普通首购窗口与 Owner 有限限制见 [Commerce Adapter 草案](../../specification/commerce-adapter-v0.1.md)，二级成交及可选退货见 [Marketplace Profile](../../specification/marketplace-profile-v0.1.md)。下文 ClaimReceived 的“不冻结”指仅收到请求本身；后续扩展的普通首购限制另外需要 Owner 明确授权。Alice→Bob→Carol 等历史案例在后续设计下须先满足转让资格；转售后的请求属于独立合同／法律／支付救济，不重开普通首购通道。
+
+2026-09-10 版本补充：[后续 Core 扩展要求](../../specification/core-next-requirements.md)另列三类普通转移与附条件赠与。下文 R7 的直接转让能力描述 v0.2，不是新版本的绕过入口；R2／R3 不应被用来声称首购待领取礼物的自动退出已实现，后者的事先授权与发行时点待 Commerce 第 6 节明确。历史研究与 RF 案例保持原义，不计入新赠与或收费验证结果。
+
 ## 1. 不变量
 
 | ID | 必须保持的性质 |

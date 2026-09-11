@@ -16,6 +16,7 @@ try {
         --citeproc `
         --lua-filter (Join-Path $PSScriptRoot "whitepaper-tables.lua") `
         --bibliography "references.bib" `
+        --csl "ogop-numeric.csl" `
         --template "pandoc-latex-template.tex" `
         --resource-path "." `
         --toc `

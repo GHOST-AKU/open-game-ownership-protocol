@@ -11,6 +11,15 @@ describe software as implementing or being compatible with a specific published
 OGOP version. Keep the reference descriptive and make clear who publishes your
 software. Do not imply that OGO tested, certified, sponsors, or endorses it.
 
+**OGOP Compatible** is a self-declaration subject to public and market scrutiny,
+not an OGO certification. Identify the specification version, component,
+deployment, and supported capabilities, and provide verifiable evidence for the
+claim. A game, wallet, or marketplace speaks for its own scope; support for one
+payment channel does not establish support for every channel. See the
+[Marketplace Profile](specification/marketplace-profile-v0.1.md) for transaction
+protection requirements. Features still described as future work are not
+implemented merely because their design appears in this repository.
+
 ## Restricted use
 
 Do not use the OGO logo, a confusingly similar logo, or an **OGO Certified** or
@@ -24,4 +33,3 @@ This policy is a project-use statement, not a jurisdiction-specific trademark
 clearance opinion. Existing third-party uses and future registration questions
 are recorded in `research/p1-0405-2026-09-06/` and must be checked for the actual
 countries, goods, and services before a public launch or application.
-

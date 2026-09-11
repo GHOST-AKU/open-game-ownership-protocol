@@ -16,16 +16,14 @@
 
 \usepackage[a4paper,top=24mm,bottom=24mm,left=25mm,right=25mm]{geometry}
 \usepackage{xcolor}
-\definecolor{OGOPInk}{HTML}{172126}
-\definecolor{OGOPTeal}{HTML}{087F8C}
-\definecolor{OGOPMuted}{HTML}{627078}
-\definecolor{OGOPPanel}{HTML}{EDF5F5}
+\definecolor{OGOPInk}{HTML}{000000}
+\definecolor{OGOPMuted}{HTML}{4B4B4B}
 
 \usepackage{graphicx}
 \usepackage{grffile}
 \usepackage{float}
 \usepackage{caption}
-\captionsetup{font=small,labelfont={bf,color=OGOPTeal},textfont={color=OGOPMuted}}
+\captionsetup{font=small,labelfont={bf,color=OGOPInk},textfont={color=OGOPMuted}}
 \setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
 \makeatletter
 \def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
@@ -44,8 +42,10 @@
 \widowpenalty=10000
 \displaywidowpenalty=10000
 \usepackage{titlesec}
+\usepackage{needspace}
+\newcommand{\sectionbreak}{\Needspace{8\baselineskip}}
 \titleformat{\section}{\Large\bfseries\sffamily\color{OGOPInk}}{\thesection}{0.75em}{}
-\titleformat{\subsection}{\large\bfseries\sffamily\color{OGOPTeal}}{\thesubsection}{0.65em}{}
+\titleformat{\subsection}{\large\bfseries\sffamily\color{OGOPInk}}{\thesubsection}{0.65em}{}
 \titlespacing*{\section}{0pt}{2.1em}{0.75em}
 \titlespacing*{\subsection}{0pt}{1.55em}{0.5em}
 
@@ -57,12 +57,13 @@
 \fancyfoot[C]{\footnotesize\sffamily\color{OGOPMuted}\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 
+\usepackage{xurl}
 \usepackage{hyperref}
 \hypersetup{
   colorlinks=true,
-  linkcolor=OGOPTeal,
-  urlcolor=OGOPTeal,
-  citecolor=OGOPTeal,
+  linkcolor=OGOPInk,
+  urlcolor=OGOPInk,
+  citecolor=OGOPInk,
   pdfborder={0 0 0},
   pdftitle={$title$},
   pdfauthor={$for(author)$$author$$sep$, $endfor$}
@@ -123,6 +124,7 @@ $abstract$
 $endif$
 
 $if(toc)$
+\renewcommand{\contentsname}{$toc-title$}
 \tableofcontents
 \clearpage
 $endif$

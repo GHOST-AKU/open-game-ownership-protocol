@@ -2,6 +2,8 @@
 
 此目录验证 `../core-v0.2.md` 的 P0 信任/状态模型。它不是 SDK、合约、启动器或网络服务。
 
+[商业与市场实施及验收计划](commerce-marketplace-plan.md)列出后续首购资格、二级结算、收费、赠与、豁免及产品规则的待实现任务；[Core 扩展要求](../core-next-requirements.md)说明权限差异。它们不属于当前向量，也不构成新增通过结果。
+
 ## 文件
 
 - `model_python.py`：按顺序检查前置条件的 Python 模型。
