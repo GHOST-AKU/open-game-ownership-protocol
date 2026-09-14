@@ -8,12 +8,16 @@ Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数
 
 ## 文档入口
 
+2026-09-14 批准下一阶段以单链、单一测试资产 MVP 验证原子购买／转售及旧离线凭证边界。成交价内分成和首购实际基数已写入 Commerce 0.1-draft.3；f=2% 是实验配置。当前交付为文书及验收计划，合约、公开体验与真实交易尚待实施。命名与兼容声明继续遵守 NAMING.md 1.0。
+
 - [已确认决策](DECISIONS.md)
+- [命名、版本与兼容性声明规范 1.0（正式生效）](NAMING.md)
 - [Core v0.2 信任与状态模型草案](specification/core-v0.2.md)
 - [后续 Core 与产品规则扩展要求](specification/core-next-requirements.md)
 - [Commerce Adapter v0.1 首购、赠礼、费用与资金规则草案](specification/commerce-adapter-v0.1.md)
 - [Marketplace Profile v0.1 二级结算、赠与及可选退货草案](specification/marketplace-profile-v0.1.md)
 - [商业与市场实施及验收计划](specification/conformance/commerce-marketplace-plan.md)
+- [验证型 MVP 范围：原子交割、游戏验证与外部反馈](specification/mvp-scope.md)
 - [P0 完成范围与自审](specification/p0-review.md)
 - [双模型一致性报告](specification/conformance/REPORT.md)
 - [P1 现有技术、法律与退款研究交付](research/p1-2026-09-06/README.md)
@@ -37,6 +41,8 @@ Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数
 PDF、LaTeX 与 DOCX 均由同一 Markdown 源稿、BibTeX 文献库和 `whitepaper/ogop-numeric.csl` 编号引用样式生成，以减少格式之间的内容漂移。`tools/build_pdf.ps1` 与 `tools/build_docx.ps1` 可以重建正式版本。标题、目录和引用采用黑色；无发布日期的来源保留访问日期，不补造年份。
 
 ## 状态
+
+命名、版本与兼容性声明规范 1.0 自 2026-09-14 起生效：OGOP 是协议，OGOP by OGO 是 OGO 的实现与发行版；实现版本与协议版本分别声明，商业公司另开独立链必须使用独立链名。规范生效不表示协议实现或跨链互操作已经完成。
 
 当前版本是协议研究与设计白皮书，不是已部署网络、已审计合约、法律意见或投资产品。Ethereum/EVM 仅作为参考配置方向。
 

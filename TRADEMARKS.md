@@ -20,6 +20,29 @@ payment channel does not establish support for every channel. See the
 protection requirements. Features still described as future work are not
 implemented merely because their design appears in this repository.
 
+## Implementation and independent-chain names
+
+**OGOP by XXX** identifies an implementation or distribution whose maintainer
+claims conformance with a specific OGOP version. **OGOP by OGO** identifies OGO's
+implementation and distribution. The version following that name is the
+implementation/distribution version; declare the protocol version separately.
+This naming form does not by itself imply OGO testing, certification, or endorsement.
+
+A commercial company going its own way and launching a separate chain must give
+that chain an independent name, rather than use **OGOP by XXX** as the chain name.
+It may separately identify the implementation used and declare OGOP compatibility.
+Technical compatibility does not make it the same chain or establish cross-chain
+recognition of licenses. An independent chain is offered as a separate network
+with its own accepted state history and network governance or consensus arrangements,
+including a new ledger or a fork that maintains a separate history. Operating a
+node or another client on the same network does not by itself create such a chain.
+
+An incompatible derived protocol must use an independent protocol name. It may
+truthfully state its origin and compatibility with specific OGOP components.
+All naming and compatibility claims must satisfy the effective
+[Naming, Versioning and Compatibility Declaration Specification](NAMING.md),
+including scope, evidence, limitations, and updates when conformance changes.
+
 ## Restricted use
 
 Do not use the OGO logo, a confusingly similar logo, or an **OGO Certified** or
