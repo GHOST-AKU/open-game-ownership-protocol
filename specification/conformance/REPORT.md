@@ -32,4 +32,4 @@
 | model_javascript.mjs | `bf549faaea1f958a6684b0a08497e9b093556072f7586fbc75074ee239649e03` |
 | build_vectors.py | `b22c7f44767ca4cdf2936ff4cccb124ff15af7896e29da352d172564a2427d4b` |
 | run_conformance.py | `1e794b708288de766b5b2be4412fbbde8d5bbed5cf59ccf05a7b3d9d23ddffcd` |
-| core-v0.2.md | `9cd9f08c63db86bbce249b16e6e9422c63b19f56819999f22e51fd1bd01ece89` |
+| core-v0.2.md | `80d4036c503b6f2cb93547336e9452cc10db69e48788b7a2fb35027971b5f902` |

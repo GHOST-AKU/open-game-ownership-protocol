@@ -2,7 +2,7 @@
 
 日期：2026-09-06。对应用户授权：完成 `OGOP-TASK-0002`、`OGOP-TASK-0003`。
 
-后续更新：本研究已整合到[白皮书 v0.2 审阅稿](../../whitepaper/open-game-ownership-protocol-whitepaper.md)，四格式构建与验证见[整合记录](../../whitepaper/v0.2-review.md)。下方回写清单保留研究交付时的定位。
+历史整合：本研究曾进入白皮书 v0.2，见[当时记录](../../whitepaper/v0.2-review.md)。当前[白皮书](../../whitepaper/open-game-ownership-protocol-whitepaper.md)为 v0.3；2026-09-15 分层后的[研究入口](../README.md)和[文档地图](../../DOCUMENTATION_MAP.md)承接完整分析。下方回写清单保留研究交付时的定位。
 
 **02 的研究比较与 03 的法律分析、退款状态模型已交付；项目尚不具备生产法律就绪条件。** 本包以 [Core v0.2](../../specification/core-v0.2.md) 为技术基线，不修改命名、项目范围或内核权限。
 

@@ -2,56 +2,41 @@
 
 **by OGO — Open Gaming Oasis**
 
-Open Game Ownership Protocol（OGOP）是面向买断制电子游戏的开放数字使用权协议提案。
+OGOP 面向买断制电子游戏，让使用许可证可以由兼容软件共同识别，并支持持续游玩、授权和转让。Ownership 指协议承认的许可证最终处分权，不代表游戏著作权。OGOP 是协议；OGOP by OGO 是 OGO 的实现与发行版。
 
-它不试图建立新的游戏商店，也不规定游戏必须如何支付或纳税。它定义的是：购买完成后，如何以钱包和 License NFT 表达数字使用权；游戏如何验证并派生限时本地凭证；玩家身份、存档、成就、销售和开放生态如何在这一内核之上组合。
+## 从这里开始
 
-## 文档入口
+1. [白皮书 v0.3 审阅稿](whitepaper/open-game-ownership-protocol-whitepaper.md)：问题、承诺、架构、生命周期、边界及社区采用路径。
+2. [文档地图](DOCUMENTATION_MAP.md)：每类文件负责什么、哪个版本具有判定权、如何处理冲突。
+3. [Core 0.2-draft.1](specification/core-v0.2.md)、[Core-next 要求](specification/core-next-requirements.md)、[Commerce 0.1-draft.3](specification/commerce-adapter-v0.1.md)、[Marketplace 0.1-draft.3](specification/marketplace-profile-v0.1.md)：当前模型、后续权限和交易规则分别阅读。
+4. [MVP 范围](specification/mvp-scope.md)、[模型与重现](specification/conformance/README.md)、[模型报告](specification/conformance/REPORT.md)、[商业验收计划](specification/conformance/commerce-marketplace-plan.md)：实施范围、实际结果与待实现场景。
+5. [NAMING 1.0](NAMING.md)：名称、版本、兼容声明和独立链身份；[DECISIONS](DECISIONS.md)保存批准与取代历史。
+6. [研究与来源](research/README.md)：完整法律、经济和既有机制分析，包含证据与不确定性。
 
-2026-09-14 批准下一阶段以单链、单一测试资产 MVP 验证原子购买／转售及旧离线凭证边界。成交价内分成和首购实际基数已写入 Commerce 0.1-draft.3；f=2% 是实验配置。当前交付为文书及验收计划，合约、公开体验与真实交易尚待实施。命名与兼容声明继续遵守 NAMING.md 1.0。
+## 当前状态
 
-- [已确认决策](DECISIONS.md)
-- [命名、版本与兼容性声明规范 1.0（正式生效）](NAMING.md)
-- [Core v0.2 信任与状态模型草案](specification/core-v0.2.md)
-- [后续 Core 与产品规则扩展要求](specification/core-next-requirements.md)
-- [Commerce Adapter v0.1 首购、赠礼、费用与资金规则草案](specification/commerce-adapter-v0.1.md)
-- [Marketplace Profile v0.1 二级结算、赠与及可选退货草案](specification/marketplace-profile-v0.1.md)
-- [商业与市场实施及验收计划](specification/conformance/commerce-marketplace-plan.md)
-- [验证型 MVP 范围：原子交割、游戏验证与外部反馈](specification/mvp-scope.md)
-- [P0 完成范围与自审](specification/p0-review.md)
-- [双模型一致性报告](specification/conformance/REPORT.md)
-- [P1 现有技术、法律与退款研究交付](research/p1-2026-09-06/README.md)
-- [白皮书 v0.3 修订与验证记录](whitepaper/v0.3-review.md)
-- [白皮书 v0.2 历史整合记录](whitepaper/v0.2-review.md)
-- [04／05 名称初筛与轻量许可建议](research/p1-0405-2026-09-06/recommendation.md)
-- [仓库许可说明](LICENSE.md)
-- [贡献说明](CONTRIBUTING.md)
-- [名称与品牌使用说明](TRADEMARKS.md)
-- [OGOP 品牌资产](brand/README.md)
-- [黑色 Logo SVG](brand/ogop-black-logo.svg)
-- [彩色 Logo SVG](brand/ogop-cover-logo.svg)
-- [白皮书 PDF](whitepaper/open-game-ownership-protocol-whitepaper.pdf)
-- [白皮书 Word 文档](whitepaper/open-game-ownership-protocol-whitepaper.docx)
-- [白皮书 Markdown 源稿](whitepaper/open-game-ownership-protocol-whitepaper.md)
-- [白皮书 LaTeX 源稿](whitepaper/open-game-ownership-protocol-whitepaper.tex)
-- [参考文献数据库](whitepaper/references.bib)
-- [资料来源与证据用途](whitepaper/sources.md)
-- [外部同行评审原文（历史旧名）](research/peer-reviews/2026-09-04-external-peer-review-original.md)
+状态更新：2026-09-15。此次完成文档分层与白皮书编辑，技术组件版本分别维护。
 
-PDF、LaTeX 与 DOCX 均由同一 Markdown 源稿、BibTeX 文献库和 `whitepaper/ogop-numeric.csl` 编号引用样式生成，以减少格式之间的内容漂移。`tools/build_pdf.ps1` 与 `tools/build_docx.ps1` 可以重建正式版本。标题、目录和引用采用黑色；无发布日期的来源保留访问日期，不补造年份。
+- Core 0.2-draft.1 是信任／状态模型草案，配套 107 个显式预期案例和 Python／JavaScript 双模型；不等于真实签名、合约、跨团队互操作或安全审计。
+- Core-next 0.1-draft.2 区分已接受产品方向、参考运行方案及待定编码。新退款、三类转移、赠与与商业能力未纳入旧 Core 向量。
+- Commerce／Marketplace 0.1-draft.3 保留已接受规则：License 成交价包含开发者分成，首购实际基数继承，整数计算及费用分类以 Commerce §5 为准。
+- NAMING 1.0 自 2026-09-14 起正式生效；维护者自行声明需有准确版本、范围与证据，不代表 OGO 认证。命名生效不使其余技术草案自动冻结。
+- MVP 仍待实现：单链、单一测试资产、两个真实密钥钱包及可操作游戏。原子交割限于定义的同链事务；外部支付另行验证。所有权换手不等于所有旧离线副本即时停止运行。
 
-## 状态
+| 后续工作 | 责任入口 |
+|---|---|
+| 实现、运行证据及至少一轮外部批评 | [Issue #3](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3) |
+| 通用 f 上限、跨资产 B、复杂捆绑、赠与收费上限及可执行验证 | [Issue #4](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/4) |
+| 文档架构、正文压缩和发布构建 | [Issue #5](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/5)及[验收记录](whitepaper/issue-5-review.md) |
 
-命名、版本与兼容性声明规范 1.0 自 2026-09-14 起生效：OGOP 是协议，OGOP by OGO 是 OGO 的实现与发行版；实现版本与协议版本分别声明，商业公司另开独立链必须使用独立链名。规范生效不表示协议实现或跨链互操作已经完成。
+## 发布与维护
 
-当前版本是协议研究与设计白皮书，不是已部署网络、已审计合约、法律意见或投资产品。Ethereum/EVM 仅作为参考配置方向。
+[白皮书 PDF](whitepaper/open-game-ownership-protocol-whitepaper.pdf) · [Word](whitepaper/open-game-ownership-protocol-whitepaper.docx) · [生成的 TeX](whitepaper/open-game-ownership-protocol-whitepaper.tex) · [来源／构建清单](whitepaper/release-manifest.json)
 
-Core v0.2 的 P0 信任/状态模型已完成，含 107 个语义案例和 Python/JavaScript 双模型验证。白皮书 Markdown/PDF/DOCX/TeX 已同步整合为 v0.3 审阅稿；完整技术判定仍以 Core v0.2-draft.1 为准。白皮书版本记录设计与论述的扩展，不表示 Core 实现或验证等级同步升级。PDF／Word 构建与结构检查通过；模型通过不表示生产协议已完成互操作或安全审计。
+Markdown 是编辑源，PDF／DOCX／TeX 是生成产物。重建命令、依赖、版本追溯与选择性发布规则见 [RELEASING](RELEASING.md)。链接、构建、模型及视觉检查分别报告，不把生成成功当作视觉验收。技术草案未冻结前不批量生成规范 PDF；本轮不发布新的生产协议或实现版本。
 
-“Ownership”仅指协议承认的游戏许可证最终处分权，不代表游戏著作权或其他底层知识产权，也不承诺转让发生时已签发的离线凭证或旧文件会被瞬间删除。
+[章节盘点](whitepaper/documentation-inventory.md) · [v0.3 历史记录](whitepaper/v0.3-review.md) · [v0.2 历史记录](whitepaper/v0.2-review.md) · [P0 自审](specification/p0-review.md)
 
-2026-09-09 的商业文本修订区分 Primary Refund、Secondary Settlement Protection 与可选 Secondary Return Policy。二级结算放在 Marketplace Profile，支付与对账放在 Commerce Adapter；Core v0.2 没有新增支付权限。首购转让资格及新市场流程仍待版本化实现和测试，不计入现有 107 个案例。2026-09-11 核对 GitHub issue #1／#2 后仍保留打开状态：#1 要求的新增 conformance 向量尚未交付；#2 的社区采用战略已进入正文，但公开、版本化的兼容最低要求仍待完整落地，详见 v0.3 修订记录。
+## 许可与品牌
 
-2026-09-10 的设计对齐进一步明确持续游玩与转售、独立安装激活、退出交付、五份运行许可、三类普通转移、开发者分成、限时可撤回赠与及钱包豁免。新权限不适用于旧版 License，具体边界见后续 Core 扩展要求，资金与费用见商业草案。2026-09-11 补充赠与启动与回收参考方案，消息和检查参数、首购礼物主动退回和附着内容去向等仍待固定。兼容可自行声明并接受市场监督；早期支持稳定币及第三方支付的目标，尚不等于渠道接入已完成。首个实施里程碑为一款游戏的销售、转移和结算闭环。
-
-P1 任务 0002／0003 已完成指定研究和退款状态模型，含先例比较、法律辖区边界与 18 条人工场景，并已整合到白皮书 v0.2；不是生产法律批准。0004 已完成约定范围的名称初筛，0005 已落地轻量许可治理；正式地区性 trademark clearance 仍需在实际公开／注册前完成。下一步建议开展新一轮外部审阅。
+原创规范、白皮书和研究文本使用 CC BY 4.0；代码和可复用实现材料使用 Apache-2.0，第三方材料按自身条件处理。详见[许可](LICENSE.md)、[贡献说明](CONTRIBUTING.md)、[商标与品牌规则](TRADEMARKS.md)及[品牌资产](brand/README.md)。这些许可不代表游戏底层内容权利或规范实现的全面专利授权。

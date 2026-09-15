@@ -10,9 +10,11 @@
 
 ## 1. 地位、范围和规范用语
 
+编辑注（2026-09-15）：仅同步导航及历史产物定位，以下技术判据和版本不变。[文档地图](../DOCUMENTATION_MAP.md)说明权威性；名称与声明另以 [NAMING 1.0](../NAMING.md)为准。
+
 本文件落实 `OGOP-TASK-0001`。命名、电子游戏范围和 Ownership 语义继承 `DECISIONS.md`，不重新裁决。本文定义的设备登记机制、期限公式和迁移流程是本次工程草案，不应被误记为用户此前已冻结的细节。
 
-本文在信任/状态模型范围内取代白皮书 v0.1 的 Activation、LocalCapability 和无条件“有界收敛”描述。白皮书及其 PDF/DOCX 保留为 v0.1 历史产物。法律补证、prior art、许可裁决、品牌和生产合约不在 P0 内。
+本文在信任/状态模型范围内取代白皮书 v0.1 的 Activation、LocalCapability 和无条件“有界收敛”描述。v0.1 白皮书可从版本库历史查阅；当前[白皮书](../whitepaper/open-game-ownership-protocol-whitepaper.md)为 v0.3 解释性审阅稿，不替代本文。法律补证、prior art、许可裁决、品牌和生产合约不在 P0 内。
 
 MUST / MUST NOT 表示模型一致性要求，SHOULD 表示有理由时可偏离的建议。时间区间均为左闭右开 `[start,end)`；恰好到期即无效。以下“有效”均指遵守此规范的验证器接受，不意味着无法修改本地游戏绕过验证。
 

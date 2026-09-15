@@ -6,14 +6,14 @@
 
 依据：[Commerce Adapter 草案](../commerce-adapter-v0.1.md)、[Marketplace Profile 草案](../marketplace-profile-v0.1.md)、[后续 Core 扩展要求](../core-next-requirements.md)、[现有 Core](../core-v0.2.md)。
 
-此前读取的 GitHub [Issue #1](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/1) 与 [Issue #2](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/2) 当时均为 OPEN。本轮仅记录文档内的后续工作，不刷新、更新或关闭线上 issue，不以历史状态声称当前状态。
+2026-09-15 核对 #1–#4 均仍有未完成工作；本计划记录其范围，不把文书交付计为实施结果。完整角色和冲突规则见[文档地图](../../DOCUMENTATION_MAP.md)。[#5](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/5)仅负责文档架构、白皮书和构建发布，不承接本计划的协议实现。
 
 | 输入 | 本轮处理 | 剩余实现 |
 |---|---|---|
 | #1 初始转让锁 | 保留退款／转让互斥；产品开放时间改用游戏或版本正式发售基准，替代每份 License 的 mint 后最短持有期提案 | 新版本资格字段、Owner 意图、期限与统一转让判定 |
 | #2 社区优先采用 | 保留玩家共识→独立开发者公测→reference ecosystem→行业采用；加入可测试市场流程与指标 | 版本化兼容声明、公开公测、跨实现与退出证据 |
 | [#3 验证型 MVP](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3) | 2026-09-14 批准单链单资产原子演示与外部反馈门槛，见 [MVP 范围](../mvp-scope.md) | 真实实现、五分钟演示、失败注入及至少一轮外部批评 |
-| [#4 首购基数费用](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/4) | 采用实际首购 B、S 内分成、比例上限和整数计算；商品价格参照退出规范 | 合约及可执行向量；通用 f 上限、跨币种和复杂捆绑后续单独验证 |
+| [#4 首购基数费用](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/4) | 采用实际首购 B、S 内分成、比例上限和整数计算；商品价格参照退出规范 | 合约及可执行向量；通用 f 上限、跨币种／跨资产 B、复杂捆绑分配、赠与费独立上限 |
 | 二级结算后续工作 | Marketplace Profile 以链上原子为参考，早期范围含稳定币与第三方支付 | 可组合合约、实际资金保障、故障补偿和独立审查 |
 | 2026-09-10 设计对齐 | 三类转移、分成、有限赠与回收、首购赠礼、额度及产品要求 | 版本化权限映射、运行签名待决、实际费率与额度 profile |
 
@@ -78,9 +78,7 @@ Core v0.2 的 RightsManifest 禁止未知字段，其 Transfer 未定义首购�
 
 第三方可提交实现与测试，规范负责公共判据。新 profile 的未决清单分别保存在 Core 扩展要求和 Commerce 草案，不把配置空间扩写成白皮书正文。
 
-## 公测试点的观察与退出条件
-
-### 首购基数费用待实现场景
+## 首购基数费用待实现场景
 
 以下均为待编写的可执行向量，金额示例使用同一资产。
 
@@ -103,6 +101,8 @@ Core v0.2 的 RightsManifest 禁止未知字段，其 Transfer 未定义首购�
 | CF-15 | 分成入库失败、无资金欠款、负债超过可用余额、受益权记录失败 | 整笔销售回滚，不以事件或后台余额冒充交割 |
 | CF-16 | 挪用领取资金、改受益人、任意撤销、升级绕过限制 | 拒绝；领取资产始终覆盖未领取负债 |
 | CF-17 | 合法领取、重复领取／重放授权、其他受益人余额、D=0 | 仅成功一次并减少对应余额；不影响其他权利；零分成不创建应付款 |
+
+## 公测试点的观察与退出条件
 
 ### 观察指标
 

@@ -1,10 +1,17 @@
+param(
+    [string]$Pandoc = "pandoc",
+    [string]$Python = "python",
+    [string]$SourceCommit = ""
+)
 $ErrorActionPreference = "Stop"
 $env:PYTHONUTF8 = "1"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $whitepaperDir = Join-Path $projectRoot "whitepaper"
-$pandoc = "C:\ProgramData\Anaconda3\Scripts\pandoc.exe"
-$python = "C:\Users\GHOST_AKU\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe"
+if (-not $SourceCommit) { $SourceCommit = git -C $projectRoot rev-parse HEAD }
+if ($SourceCommit -notmatch '^[0-9a-f]{40}$') { throw "SourceCommit must be a full Git commit" }
+$previousCommit = $env:OGOP_SOURCE_COMMIT
+$env:OGOP_SOURCE_COMMIT = $SourceCommit
 
 Push-Location $whitepaperDir
 try {
@@ -13,6 +20,7 @@ try {
         --to docx `
         --standalone `
         --citeproc `
+        --lua-filter (Join-Path $PSScriptRoot "publication-links.lua") `
         --bibliography "references.bib" `
         --csl "ogop-numeric.csl" `
         --resource-path "." `
@@ -29,5 +37,6 @@ try {
     }
 }
 finally {
+    $env:OGOP_SOURCE_COMMIT = $previousCommit
     Pop-Location
 }

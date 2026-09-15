@@ -4,6 +4,8 @@
 
 状态：二级市场设计草案；结算最低保护、三类转移和赠与方向已确认，精确接口仍待实现，尚无生产合约或支付集成结果。本文件复用 [Commerce Adapter Specification](commerce-adapter-v0.1.md) 的订单、对账、收费与首购历史规则。
 
+文档维护（2026-09-15）：角色与冲突规则见[文档地图](../DOCUMENTATION_MAP.md)；名称及兼容声明见 [NAMING 1.0](../NAMING.md)。本轮仅编辑说明、状态与链接，保留所载技术版本和已接受语义。
+
 ## 1. 目标与兼容范围
 
 Secondary Settlement Protection 保障约定资金与 License 交付正确对应。Secondary Return Policy 处理完成交易以后的自愿退货。Core 继续定义处分权限与 Transfer；市场以交易服务承担结算责任，支付服务在最终交付后退出许可运行的依赖路径。

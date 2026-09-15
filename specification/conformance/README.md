@@ -1,6 +1,6 @@
 # Core v0.2 模型一致性检查
 
-此目录验证 `../core-v0.2.md` 的 P0 信任/状态模型。它不是 SDK、合约、启动器或网络服务。
+此目录验证 [Core v0.2](../core-v0.2.md) 的 P0 信任/状态模型；文件职责与状态见[文档地图](../../DOCUMENTATION_MAP.md)。它不是 SDK、合约、启动器或网络服务。
 
 [商业与市场实施及验收计划](commerce-marketplace-plan.md)列出后续首购资格、二级结算、收费、赠与、豁免及产品规则的待实现任务；[Core 扩展要求](../core-next-requirements.md)说明权限差异。它们不属于当前向量，也不构成新增通过结果。
 
