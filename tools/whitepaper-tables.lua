@@ -1,12 +1,16 @@
--- Keep the review-response appendix within the PDF text width.
+-- Use wrapping columns: Pandoc's default l columns do not wrap Chinese prose.
 function Table(tbl)
-  if #tbl.colspecs == 3
-      and pandoc.utils.stringify(tbl):find("评审问题", 1, true) then
+  if #tbl.colspecs == 3 then
     tbl.colspecs = {
-      {pandoc.AlignLeft, 0.22},
-      {pandoc.AlignLeft, 0.50},
-      {pandoc.AlignLeft, 0.28}
+      {pandoc.AlignLeft, 0.24},
+      {pandoc.AlignLeft, 0.36},
+      {pandoc.AlignLeft, 0.40}
     }
-    return tbl
+  elseif #tbl.colspecs == 2 then
+    tbl.colspecs = {
+      {pandoc.AlignLeft, 0.24},
+      {pandoc.AlignLeft, 0.76}
+    }
   end
+  return tbl
 end
