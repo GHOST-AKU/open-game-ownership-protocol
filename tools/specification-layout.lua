@@ -53,5 +53,8 @@ function Header(h)
   if h.level == 1 then
     return {pandoc.RawBlock('latex', '\\clearpage'), h}
   end
-  return {pandoc.RawBlock('latex', '\\Needspace{7\\baselineskip}'), h}
+  local lines = h.level == 2 and 14 or (h.level == 3 and 10 or 7)
+  local title = pandoc.utils.stringify(h.content)
+  if title:find('版本记录') or title:find('修订记录') then lines = 18 end
+  return {pandoc.RawBlock('latex', '\\Needspace{' .. lines .. '\\baselineskip}'), h}
 end
