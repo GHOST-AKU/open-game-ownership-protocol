@@ -33,6 +33,11 @@ try {
         throw "Pandoc exited with code $LASTEXITCODE"
     }
 
+    # Match the committed LF policy before hashing the generated TeX artifact.
+    $texPath = Join-Path $whitepaperDir "open-game-ownership-protocol-whitepaper.tex"
+    $texText = [System.IO.File]::ReadAllText($texPath).Replace("`r`n", "`n")
+    [System.IO.File]::WriteAllText($texPath, $texText, [System.Text.UTF8Encoding]::new($false))
+
     & $Tectonic --keep-logs --outdir "." "open-game-ownership-protocol-whitepaper.tex"
     if ($LASTEXITCODE -ne 0) {
         throw "LaTeX compilation exited with code $LASTEXITCODE"
