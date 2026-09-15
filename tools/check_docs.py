@@ -79,7 +79,8 @@ def main():
                 if fence and mark[0]==fence[0] and len(mark)>=len(fence): fence=None
                 elif fence is None: fence=mark
         if fence: errors.append(f'{path.relative_to(ROOT)}: unclosed code fence')
-    pending={'whitepaper/release-manifest.json'} if args.allow_pending_artifacts else set()
+    pending={'whitepaper/release-manifest.json','specification/publication/ogop-specification-review.pdf',
+             'specification/publication/review-manifest.json'} if args.allow_pending_artifacts else set()
     external=set()
     for path,(ast,anchors) in docs.items():
         for node in walk(ast):
@@ -109,16 +110,36 @@ def main():
     headings=re.findall(r'^#{1,2} (.+)$',old,re.M)
     for heading in headings:
         if f'| {heading} |' not in inventory:errors.append('Missing inventory row: '+heading)
-    # Preserve the semantic portions of frozen model/specification documents.
+    # Exact guards remain for the unedited model/specification documents.
     boundaries={'specification/core-v0.2.md':'## 2. 权利语义和依赖',
                 'NAMING.md':'## 1. 协议与实现身份',
-                'specification/commerce-adapter-v0.1.md':'## 1. 分层与术语',
-                'specification/marketplace-profile-v0.1.md':'## 1. 目标与兼容范围',
                 'specification/mvp-scope.md':'## 目标与范围'}
     for file,start in boundaries.items():
         current=(ROOT/file).read_text(encoding='utf-8')
         previous=git_source(file,args.baseline)
         if current[current.index(start):] != previous[previous.index(start):]:errors.append('Protected text changed: '+file)
+    # The review edition may add headings and explanatory blocks, but must retain
+    # every original body block, in order. This is a textual preservation guard,
+    # not proof that additions preserve semantics; additions also need review.
+    editorial_baseline='ed6282bb25a548e36fc1126ab394768b646973f7'
+    retained_blocks=0
+    for name in ['core-next-requirements.md','commerce-adapter-v0.1.md','marketplace-profile-v0.1.md']:
+        file='specification/'+name
+        previous=git_source(file,editorial_baseline).replace('\r\n','\n')
+        previous=previous[previous.index('## 1. '):]
+        current=(ROOT/file).read_text(encoding='utf-8')
+        cursor=current.index('## 1. ')
+        for block in previous.strip().split('\n\n'):
+            pos=current.find(block,cursor)
+            if pos<0:
+                errors.append(f'Original block removed/changed/reordered: {file}: {block[:80]}')
+            else:
+                cursor=pos+len(block);retained_blocks+=1
+    plan=(ROOT/'specification/conformance/commerce-marketplace-plan.md').read_text(encoding='utf-8')
+    trace=(ROOT/'specification/conformance/requirements-traceability.md').read_text(encoding='utf-8')
+    planned=set(re.findall(r'\b(?:CP|MP|CF)-\d{2}\b',plan))
+    indexed=set(re.findall(r'\b(?:CP|MP|CF)-\d{2}\b',trace))
+    if indexed!=planned:errors.append('Traceability scenario IDs differ from plan: '+str(sorted(indexed^planned)))
     fixture_files=['vectors.json','model_python.py','model_javascript.mjs','build_vectors.py','run_conformance.py']
     for name in fixture_files:
         file='specification/conformance/'+name
@@ -126,7 +147,8 @@ def main():
         if previous!=(ROOT/file).read_bytes():errors.append('Protected fixture/model changed: '+file)
     result={'markdown_files':len(files),'local_links_and_images':links,'unique_external_urls_not_network_checked':len(external),
             'citation_keys':len(citations),'baseline_body_characters':before,'edited_body_characters':after,
-            'reduction_percent':round(reduction,2),'inventory_headings':len(headings),'errors':errors}
+            'reduction_percent':round(reduction,2),'inventory_headings':len(headings),
+            'retained_specification_blocks':retained_blocks,'indexed_planned_scenarios':len(indexed),'errors':errors}
     print(json.dumps(result,ensure_ascii=False,indent=2))
     raise SystemExit(bool(errors))
 

@@ -5,7 +5,7 @@
 ## 发布什么
 
 - 白皮书 v0.3 审阅稿：从 Markdown 生成 PDF、DOCX 和中间 TeX，保留相同版本、编辑日期和引用来源。
-- Core、Commerce、Marketplace：当前仍为草案；对应版本冻结并有适当评审记录之后，再决定是否发布规范 PDF。
+- Core、Core-next、Commerce、Marketplace：当前以一份标明状态的规范审阅合集支持评审和离线阅读。各组件的正式冻结版 PDF 仍待对应版本冻结及适当评审后决定。
 - README、DECISIONS、MVP、验收计划、研究和编辑记录：默认只维护 Markdown。历史图与旧评审不进入当前白皮书构建。
 - NAMING 1.0 的生效范围独立于其是否生成 PDF。没有“一文件一 PDF”的要求。
 
@@ -49,3 +49,25 @@ git diff --check
 5. **状态／发布**：按 [Issue #5](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/5)逐项记录证据和未完成范围，再同步线上清单；#3／#4 的实施任务保持独立。不得将本轮内部编辑复核称为外部同行评审或生产认证。
 
 正文压缩以 `c5327ab07b969f57ca8661cd7830d1644396cd84` 为基线：去除 YAML 元数据和附录，将 Markdown 链接化为标签、去除引用键和空白后计字符。该口径适合中英混排；公开算法在检查脚本中，PDF 页数不作为硬指标。
+
+## 规范审阅合集
+
+[规范入口](specification/README.md)和[编辑记录](specification/review-edition.md)说明组件版本与范围。合集包含导读、四份规范／要求和条款—验收索引，不包含完整 MVP、研究或历史报告。封面、页眉及各组件状态区分草案与生效规则；生成 PDF 不改变规范效力。
+
+本构建独立于白皮书，使用 Pandoc、Tectonic、Python 及 pypdf。字体为 Times New Roman、Arial、Consolas、SimSun、Microsoft YaHei。脚本不改写 Markdown，不运行协议实现；从 Pandoc AST 合并正文、为书签加组件前缀，并把仓库引用固定到完整来源提交。正文已有章节号保留，不另加一套自动章节号。
+
+```powershell
+# 编辑中预览：只写入忽略的 tmp/specification-review，封面标工作区预览。
+python tools/build_specification_review.py build --preview --pandoc pandoc --tectonic tectonic
+
+# 提交全部输入后，生成可追溯分发版。
+python tools/build_specification_review.py build --pandoc pandoc --tectonic tectonic
+python tools/build_specification_review.py verify
+python tools/check_docs.py
+```
+
+工具参数可以是完整路径。脚本拒绝未提交或与来源提交不符的正式构建输入，输入在构建结束时再次核对；失败不会写入新的分发清单。输出为 `specification/publication/ogop-specification-review.pdf`、中间 TeX 和 `review-manifest.json`。清单记录全部九个直接输入、产物 SHA-256、来源提交、工具与字体、页数及链接结构检查。预览的链接指向其基线提交，尚未提交的新增目标可能不存在，因此预览不能当作可追溯分发版。
+
+先提交源，后提交产物和实际检查结果。重建不保证跨环境逐字节相同；清单标识当前具体产物。完整验收仍包括 PDF 渲染、逐页排版检查和来源／链接核对，不能只依赖文本提取或书签存在。
+
+`check_docs.py` 对未改组件保留原精确保护，对本轮三份编辑组件核对基线条款逐块保留且顺序不变；同时核对 43 个计划场景的索引。原文保留检查不证明新增解释无误，新增内容需对照责任条款审阅。本轮白皮书及其清单保持原发布快照；其中引用的旧草案版本不因规范编辑而伪称重新审阅。

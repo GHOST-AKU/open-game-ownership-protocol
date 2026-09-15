@@ -1,5 +1,6 @@
 # Keep conformance fixture and report digests stable across Windows/Unix checkouts.
 specification/** text eol=lf
+specification/**/*.pdf binary
 # Publication input hashes refer to committed bytes on every checkout.
 *.md text eol=lf
 *.ps1 text eol=lf

@@ -8,18 +8,18 @@ OGOP 面向买断制电子游戏，让使用许可证可以由兼容软件共同
 
 1. [白皮书 v0.3 审阅稿](whitepaper/open-game-ownership-protocol-whitepaper.md)：问题、承诺、架构、生命周期、边界及社区采用路径。
 2. [文档地图](DOCUMENTATION_MAP.md)：每类文件负责什么、哪个版本具有判定权、如何处理冲突。
-3. [Core 0.2-draft.1](specification/core-v0.2.md)、[Core-next 要求](specification/core-next-requirements.md)、[Commerce 0.1-draft.3](specification/commerce-adapter-v0.1.md)、[Marketplace 0.1-draft.3](specification/marketplace-profile-v0.1.md)：当前模型、后续权限和交易规则分别阅读。
+3. [规范入口与版本清单](specification/README.md)：[Core 0.2-draft.1](specification/core-v0.2.md)、[Core-next 要求](specification/core-next-requirements.md)、[Commerce 0.1-draft.4](specification/commerce-adapter-v0.1.md)、[Marketplace 0.1-draft.4](specification/marketplace-profile-v0.1.md)：当前模型、后续权限和交易规则分别阅读。
 4. [MVP 范围](specification/mvp-scope.md)、[模型与重现](specification/conformance/README.md)、[模型报告](specification/conformance/REPORT.md)、[商业验收计划](specification/conformance/commerce-marketplace-plan.md)：实施范围、实际结果与待实现场景。
 5. [NAMING 1.0](NAMING.md)：名称、版本、兼容声明和独立链身份；[DECISIONS](DECISIONS.md)保存批准与取代历史。
 6. [研究与来源](research/README.md)：完整法律、经济和既有机制分析，包含证据与不确定性。
 
 ## 当前状态
 
-状态更新：2026-09-15。此次完成文档分层与白皮书编辑，技术组件版本分别维护。
+状态更新：2026-09-15。文档分层与白皮书编辑已完成，本次继续深化规范正文并提供审阅合集；技术组件版本分别维护。
 
 - Core 0.2-draft.1 是信任／状态模型草案，配套 107 个显式预期案例和 Python／JavaScript 双模型；不等于真实签名、合约、跨团队互操作或安全审计。
-- Core-next 0.1-draft.2 区分已接受产品方向、参考运行方案及待定编码。新退款、三类转移、赠与与商业能力未纳入旧 Core 向量。
-- Commerce／Marketplace 0.1-draft.3 保留已接受规则：License 成交价包含开发者分成，首购实际基数继承，整数计算及费用分类以 Commerce §5 为准。
+- Core-next 0.1-draft.3 区分已接受产品方向、参考运行方案及待定编码。新退款、三类转移、赠与与商业能力未纳入旧 Core 向量。
+- Commerce／Marketplace 0.1-draft.4 保留已接受规则：License 成交价包含开发者分成，首购实际基数继承，整数计算及费用分类以 Commerce §5 为准。
 - NAMING 1.0 自 2026-09-14 起正式生效；维护者自行声明需有准确版本、范围与证据，不代表 OGO 认证。命名生效不使其余技术草案自动冻结。
 - MVP 仍待实现：单链、单一测试资产、两个真实密钥钱包及可操作游戏。原子交割限于定义的同链事务；外部支付另行验证。所有权换手不等于所有旧离线副本即时停止运行。
 
@@ -33,7 +33,7 @@ OGOP 面向买断制电子游戏，让使用许可证可以由兼容软件共同
 
 [白皮书 PDF](whitepaper/open-game-ownership-protocol-whitepaper.pdf) · [Word](whitepaper/open-game-ownership-protocol-whitepaper.docx) · [生成的 TeX](whitepaper/open-game-ownership-protocol-whitepaper.tex) · [来源／构建清单](whitepaper/release-manifest.json)
 
-Markdown 是编辑源，PDF／DOCX／TeX 是生成产物。重建命令、依赖、版本追溯与选择性发布规则见 [RELEASING](RELEASING.md)。链接、构建、模型及视觉检查分别报告，不把生成成功当作视觉验收。技术草案未冻结前不批量生成规范 PDF；本轮不发布新的生产协议或实现版本。
+Markdown 是编辑源，PDF／DOCX／TeX 是生成产物。重建命令、依赖、版本追溯与选择性发布规则见 [RELEASING](RELEASING.md)。链接、构建、模型及视觉检查分别报告，不把生成成功当作视觉验收。提供一份明确标注草案状态的[规范审阅合集 PDF](specification/publication/ogop-specification-review.pdf)及[来源清单](specification/publication/review-manifest.json)，不宣布技术规范冻结或发布生产实现。正文变化与实际检查见[规范编辑记录](specification/review-edition.md)。白皮书仍保留原审阅快照和原来源提交。
 
 [章节盘点](whitepaper/documentation-inventory.md) · [v0.3 历史记录](whitepaper/v0.3-review.md) · [v0.2 历史记录](whitepaper/v0.2-review.md) · [P0 自审](specification/p0-review.md)
 

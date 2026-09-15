@@ -4,7 +4,7 @@
 
 ## 阅读路径
 
-新读者先读[白皮书](whitepaper/open-game-ownership-protocol-whitepaper.md)，再按问题进入下表。实现者从适用版本规范开始，按 [MVP](specification/mvp-scope.md) 与 [Conformance](specification/conformance/README.md) 核对范围和证据；名称与兼容声明另读 [NAMING](NAMING.md)。发布者使用[构建与发布说明](RELEASING.md)。
+新读者先读[白皮书](whitepaper/open-game-ownership-protocol-whitepaper.md)，再按问题进入下表。实现者从[规范入口与组件版本](specification/README.md)开始，按 [MVP](specification/mvp-scope.md) 与 [Conformance](specification/conformance/README.md) 核对范围和证据；名称与兼容声明另读 [NAMING](NAMING.md)。发布者使用[构建与发布说明](RELEASING.md)。
 
 ## 权威性与冲突处理
 
@@ -25,9 +25,11 @@
 |---|---|---|
 | [白皮书](whitepaper/open-game-ownership-protocol-whitepaper.md)，v0.3 审阅稿 | 问题、承诺、理由、信任边界、生命周期和采用路径 | research／解释性；本次只作编辑修订 |
 | [Core](specification/core-v0.2.md)，0.2-draft.1 | 对象、字段、双 epoch、授权、派生、运行、转移、撤销、退出、迁移及错误 | normative 草案；107 个模型案例，不是生产实现 |
-| [Core-next](specification/core-next-requirements.md)，0.1-draft.2 | 尚未进入当前 Core 的产品要求、三类路径、赠与权限与运行参考方案 | proposed；区分已接受方向与未冻结编码／参数 |
-| [Commerce](specification/commerce-adapter-v0.1.md)，0.1-draft.3 | 首购退款、资金对账、S／B／r／f／c／D、整数计算、分成待领取、豁免及首购赠礼 | normative 设计草案；§5 已接受规则与待定 profile 分开 |
-| [Marketplace](specification/marketplace-profile-v0.1.md)，0.1-draft.3 | 挂牌、市场状态、结算保护、外部支付保障及可选退货 | normative 设计草案；未交付真实支付或市场实现 |
+| [Core-next](specification/core-next-requirements.md)，0.1-draft.3 | 尚未进入当前 Core 的产品要求、三类路径、赠与权限与运行参考方案 | proposed；区分已接受方向与未冻结编码／参数 |
+| [Commerce](specification/commerce-adapter-v0.1.md)，0.1-draft.4 | 首购退款、资金对账、S／B／r／f／c／D、整数计算、分成待领取、豁免及首购赠礼 | normative 设计草案；§5 已接受规则与待定 profile 分开 |
+| [Marketplace](specification/marketplace-profile-v0.1.md)，0.1-draft.4 | 挂牌、市场状态、结算保护、外部支付保障及可选退货 | normative 设计草案；未交付真实支付或市场实现 |
+| [规范入口](specification/README.md)、[编辑记录](specification/review-edition.md)、[审阅合集导读](specification/publication/review-introduction.md) | 组件版本、阅读路线、编辑证据及 PDF 阅读定位 | Operational；合集不创造统一协议版本 |
+| [验收索引](specification/conformance/requirements-traceability.md) | 条款到 43 个既有计划场景及未决任务的对应 | implementation 索引；不是执行结果 |
 | [MVP 范围](specification/mvp-scope.md)，2026-09-14 | 首版单链单资产、两个钱包及可操作游戏的实施范围 | implementation 计划；未实现，遵循 DEC-0029 |
 | [商业验收计划](specification/conformance/commerce-marketplace-plan.md) | CP／MP／CF 场景、试点指标、证据及扩展门槛 | implementation 计划；不是已执行向量 |
 | [模型说明](specification/conformance/README.md)与[报告](specification/conformance/REPORT.md) | 模型输入边界、运行方法、完整输出及摘要 | implementation 证据；107 个同作者双模型案例 |
@@ -56,7 +58,7 @@
 
 [白皮书章节归属矩阵](whitepaper/documentation-inventory.md)以 `c5327ab07b969f57ca8661cd7830d1644396cd84` 为基线，覆盖每个原章节、处置、目标、理由与状态。迁移保留原有论证及引用；删除只用于被现有来源取代的重复表达，不删除已接受语义。
 
-本轮按 Issue #5 顺序执行：盘点与地图 → 状态纠正 → 白皮书压缩与研究迁移 → 交叉链接 → 发布构建 → 检查与 issue 验收。结果记录在[本轮验收报告](whitepaper/issue-5-review.md)。
+本轮按 Issue #5 顺序执行：盘点与地图 → 状态纠正 → 白皮书压缩与研究迁移 → 交叉链接 → 发布构建 → 检查与 issue 验收。结果记录在[本轮验收报告](whitepaper/issue-5-review.md)。其后的规范正文深化与审阅合集单独记录在[规范编辑记录](specification/review-edition.md)，不改写白皮书历史产物。
 
 ## 工作归属
 
