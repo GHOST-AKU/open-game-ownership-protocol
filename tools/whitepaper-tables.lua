@@ -14,3 +14,10 @@ function Table(tbl)
   end
   return tbl
 end
+
+-- Keep a major heading with its first subsection and opening paragraph.
+function Header(header)
+  if FORMAT:match('latex') and header.level == 1 then
+    return {pandoc.RawBlock('latex', '\\Needspace{12\\baselineskip}'), header}
+  end
+end
