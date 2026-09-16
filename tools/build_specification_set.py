@@ -128,11 +128,13 @@ def main():
     work=ROOT/'tmp/specification-set'; work.mkdir(parents=True,exist_ok=True)
     ast=assemble(args.pandoc,data)
     if args.preview: ast['meta']['preview']={'t':'MetaBool','c':True}
-    ast_path=work/'combined.json'; ast_path.write_text(json.dumps(ast,ensure_ascii=False),encoding='utf-8',newline='\n')
+    ast_path=work/'combined.json'
+    with ast_path.open('w',encoding='utf-8',newline='\n') as handle: handle.write(json.dumps(ast,ensure_ascii=False))
     tex=work/(STEM+'.tex')
     run([args.pandoc,str(ast_path),'-f','json','-t','latex','-s','--toc','--no-highlight',
          '--template',str(ROOT/'tools/specification-set.tex'),'--lua-filter',str(ROOT/'tools/specification-layout.lua'),'-o',str(tex)])
-    tex.write_text(tex.read_text(encoding='utf-8'),encoding='utf-8',newline='\n')
+    tex_text=tex.read_text(encoding='utf-8')
+    with tex.open('w',encoding='utf-8',newline='\n') as handle: handle.write(tex_text)
     subprocess.run([args.tectonic,'--keep-logs','--outdir',str(work),str(tex)],cwd=ROOT,check=True)
     log=(work/(STEM+'.log')).read_text(encoding='utf-8',errors='replace')
     if any(x in log for x in ('Missing character:','Overfull \\hbox','Overfull \\vbox')):
@@ -154,7 +156,7 @@ def main():
               'fonts':['Times New Roman','Arial','Consolas','SimSun','Microsoft YaHei'],
               'reproducibility':'Content/structure reproducible with recorded inputs/toolchain; metadata/font/runtime differences can change bytes.',
                 'visual_qa':'Not performed by explicit user instruction; structural/text/link checks only; no visual acceptance claimed.'}
-    MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+    with MANIFEST.open('w',encoding='utf-8',newline='\n') as handle: handle.write(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'published':True,**verify()},ensure_ascii=False))
 
 
