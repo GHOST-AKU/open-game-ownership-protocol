@@ -1,3 +1,21 @@
+---
+{
+  "ogop": {
+    "document_id": "OGOP-SPEC-NAMING-0001",
+    "component": "Naming",
+    "version": "1.0",
+    "status": "Final",
+    "date": "2026-09-16",
+    "maintainer": "Open Gaming Oasis (OGO)",
+    "supersedes": [],
+    "dependencies": [],
+    "role": "normative",
+    "classification": "normative/candidate specification",
+    "conformance_target": "Naming and compatibility disclosures"
+  }
+}
+---
+
 # OGOP 命名、版本与兼容性声明规范
 
 版本：1.0。状态：正式生效。生效日期：2026-09-14。
@@ -5,6 +23,8 @@
 本规范是 OGOP 的规范性组成部分，适用于协议名称、实现与发行版名称、版本标识、兼容性声明及独立链身份。本文中的“必须”“不得”为强制要求，“可以”为允许行为。本文版本仅标识本规范，不代表 OGOP 协议、Core 或实现升级。
 
 编辑导航（2026-09-15）：本文仍为 1.0 生效规范，以下条款未改；与其他规范的职责边界见[文档地图](DOCUMENTATION_MAP.md)。
+
+元数据补充（2026-09-16）：文档 ID `OGOP-SPEC-NAMING-0001`；Maintained by Open Gaming Oasis (OGO)。生效日仍为 2026-09-14，1.0 条款未改。
 
 ## 1. 协议与实现身份
 

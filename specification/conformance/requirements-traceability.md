@@ -2,6 +2,8 @@
 
 日期：2026-09-15。状态：implementation／审阅索引。本文连接判定来源、既有验收计划与证据缺口，不定义新的协议要求、测试 ID 或通过结果。组件版本见[规范入口](../README.md)。
 
+新增映射入口：[MVP Transfer Profile](../mvp-transfer-profile-v0.1.md) §2–5 承接 CF-11–CF-17 的首购／足额分配、CP-06 的无旁路方向及二级销售授权；§6 列明实际执行证据要求。该文档映射和[整数回归](../validation/commerce-arithmetic.json)不把任何完整 CP／MP／CF 场景标为通过。
+
 ## 如何使用
 
 先从责任规范读完整条件，再到[商业验收计划](commerce-marketplace-plan.md)查看指定场景的输入与条件化预期。下表中的 CP、MP、CF 都是待实现计划，合计 43 个场景；它们不是 Core 已执行的 107 个模型案例。多条规则共享一个场景时，编号出现不代表覆盖充分。

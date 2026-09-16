@@ -1,4 +1,4 @@
-# OGOP Core v0.2 semantic conformance report
+# OGOP Core v0.2 semantic model validation report
 
 状态：PASS（模型层；不是生产协议安全认证）
 
@@ -31,5 +31,5 @@
 | model_python.py | `01b3a11880655e67e99c6ef7fafc03f5a321eef9465b9e80326ee3253425c3ef` |
 | model_javascript.mjs | `bf549faaea1f958a6684b0a08497e9b093556072f7586fbc75074ee239649e03` |
 | build_vectors.py | `b22c7f44767ca4cdf2936ff4cccb124ff15af7896e29da352d172564a2427d4b` |
-| run_conformance.py | `1e794b708288de766b5b2be4412fbbde8d5bbed5cf59ccf05a7b3d9d23ddffcd` |
-| core-v0.2.md | `80d4036c503b6f2cb93547336e9452cc10db69e48788b7a2fb35027971b5f902` |
+| run_conformance.py | `9807ac3877b75086bcb1a3d855977051dd49c5d6e782543f0b31c7ebf0495c74` |
+| core-v0.2.md | `0ba0037738f7c95029b893adddae38e195071c1bf05a9378a3cb60594c0c7865` |

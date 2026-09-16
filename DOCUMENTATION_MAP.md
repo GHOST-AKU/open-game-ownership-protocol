@@ -25,10 +25,11 @@
 |---|---|---|
 | [白皮书](whitepaper/open-game-ownership-protocol-whitepaper.md)，v0.3 审阅稿 | 问题、承诺、理由、信任边界、生命周期和采用路径 | research／解释性；本次只作编辑修订 |
 | [Core](specification/core-v0.2.md)，0.2-draft.1 | 对象、字段、双 epoch、授权、派生、运行、转移、撤销、退出、迁移及错误 | normative 草案；107 个模型案例，不是生产实现 |
-| [Core-next](specification/core-next-requirements.md)，0.1-draft.3 | 尚未进入当前 Core 的产品要求、三类路径、赠与权限与运行参考方案 | proposed；区分已接受方向与未冻结编码／参数 |
-| [Commerce](specification/commerce-adapter-v0.1.md)，0.1-draft.4 | 首购退款、资金对账、S／B／r／f／c／D、整数计算、分成待领取、豁免及首购赠礼 | normative 设计草案；§5 已接受规则与待定 profile 分开 |
+| [MVP Transfer](specification/mvp-transfer-profile-v0.1.md)，0.1-draft.1 | 新发行销售子集、原子首购记录、无旁路转移及双 epoch 映射 | normative 候选草案；不改旧 Core，不实现 #3 |
+| [Core-next](specification/core-next-requirements.md)，0.1-draft.4 | 尚未进入当前 Core 的产品要求、三类路径、赠与权限与运行参考方案 | proposed；区分已接受方向与未冻结编码／参数 |
+| [Commerce](specification/commerce-adapter-v0.1.md)，0.1-draft.5 | 首购退款、资金对账、S／B／r／f／c／D、整数计算、分成待领取、豁免及首购赠礼 | normative 设计草案；§5 已接受规则与待定 profile 分开 |
 | [Marketplace](specification/marketplace-profile-v0.1.md)，0.1-draft.4 | 挂牌、市场状态、结算保护、外部支付保障及可选退货 | normative 设计草案；未交付真实支付或市场实现 |
-| [规范入口](specification/README.md)、[编辑记录](specification/review-edition.md)、[审阅合集导读](specification/publication/review-introduction.md) | 组件版本、阅读路线、编辑证据及 PDF 阅读定位 | Operational；合集不创造统一协议版本 |
+| [规范入口](specification/README.md)、[编辑记录](specification/review-edition.md)、[审阅合集导读](specification/publication/review-introduction.md) | 组件版本、阅读路线、编辑证据及 PDF 阅读定位 | Operational；当前入口管理工作稿，旧编辑记录及审阅合集明确为 historical |
 | [验收索引](specification/conformance/requirements-traceability.md) | 条款到 43 个既有计划场景及未决任务的对应 | implementation 索引；不是执行结果 |
 | [MVP 范围](specification/mvp-scope.md)，2026-09-14 | 首版单链单资产、两个钱包及可操作游戏的实施范围 | implementation 计划；未实现，遵循 DEC-0029 |
 | [商业验收计划](specification/conformance/commerce-marketplace-plan.md) | CP／MP／CF 场景、试点指标、证据及扩展门槛 | implementation 计划；不是已执行向量 |
@@ -54,6 +55,8 @@
 | 精确测试步骤、输入、预期和试点指标 | MVP／Conformance | 白皮书只报告证据范围和采用顺序 |
 | 法律论证、渠道公式、转售净贡献与数值例子 | research 下的对应分析 | 白皮书保留最低理由；不把研究公式当收费公式 |
 
+补充（Issue #6，2026-09-16）：[元数据与生命周期](specification/document-lifecycle.md)只管理编辑流程；[规范快照](specification/specification-set.json)和[工作稿构建清单](specification/publication/working-draft-manifest.json)为 informative 派生证据，不竞争本文权威层级。完整文件分类见规范入口；最小新决定记录为 DEC-0030。
+
 ## 章节级盘点与执行记录
 
 [白皮书章节归属矩阵](whitepaper/documentation-inventory.md)以 `c5327ab07b969f57ca8661cd7830d1644396cd84` 为基线，覆盖每个原章节、处置、目标、理由与状态。迁移保留原有论证及引用；删除只用于被现有来源取代的重复表达，不删除已接受语义。
@@ -73,3 +76,5 @@
 | [#5](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/5) | 文档归属、白皮书、状态与发布构建 | 按本轮报告核验后完成；不关闭 #1–#4 |
 
 DEC-0028 的 S 内分成、实际首购 B、公式、整数／舍入及 S=0 已有判定来源，不再列为未决定。DEC-0029 的实验配置和范围已接受，实施与市场验证尚待交付。
+
+Issue [#6](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/6)负责规范集合整理、整数纠错、解锁 #3 的最小销售 profile 及工作稿出版；不把文档和算术验证当成 #3／#4 的实现完成。

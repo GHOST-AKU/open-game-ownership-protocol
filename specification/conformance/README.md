@@ -1,4 +1,6 @@
-# Core v0.2 模型一致性检查
+# OGOP Core semantic model validation
+
+Core v0.2 语义模型验证。目录名 `conformance` 和运行器 `run_conformance.py` 为保留的历史路径，不表示完整 Protocol Conformance Suite。
 
 此目录验证 [Core v0.2](../core-v0.2.md) 的 P0 信任/状态模型；文件职责与状态见[文档地图](../../DOCUMENTATION_MAP.md)。它不是 SDK、合约、启动器或网络服务。
 

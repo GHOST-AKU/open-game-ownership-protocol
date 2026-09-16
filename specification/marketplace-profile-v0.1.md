@@ -1,8 +1,39 @@
+---
+{
+  "ogop": {
+    "document_id": "OGOP-PROFILE-MARKETPLACE-0001",
+    "component": "Marketplace",
+    "version": "0.1-draft.4",
+    "status": "Draft",
+    "date": "2026-09-16",
+    "maintainer": "Open Gaming Oasis (OGO)",
+    "supersedes": [],
+    "dependencies": [
+      {
+        "document_id": "OGOP-SPEC-COMMERCE-0001",
+        "version": "0.1-draft.5",
+        "scope": "Fee and settlement rules"
+      },
+      {
+        "document_id": "OGOP-SPEC-CORE-0001",
+        "version": "0.2-draft.1",
+        "scope": "Core authority boundary"
+      }
+    ],
+    "role": "candidate-normative",
+    "classification": "normative/candidate specification",
+    "conformance_target": "Marketplace settlement protection"
+  }
+}
+---
+
 # OGOP Marketplace Profile v0.1
 
 文档 ID：`OGOP-PROFILE-MARKETPLACE-0001`。版本：`0.1-draft.4`。日期：2026-09-15。
 
 状态：二级市场设计草案；结算最低保护、三类转移和赠与方向已确认，精确接口仍待实现，尚无生产合约或支付集成结果。本文件复用 [Commerce Adapter Specification](commerce-adapter-v0.1.md) 的订单、对账、收费与首购历史规则。
+
+2026-09-16 元数据补充不改下列 2026-09-15 的正文版本或条款；依赖快照使用仅纠正算例的 Commerce draft.5。
 
 本版为编辑修订：保留前版条款，增加分节、解释性核验表和未决索引。未增加字段、权限、收费参数或兼容等级。阅读顺序与版本记录见[规范入口](README.md)；权威性见[文档地图](../DOCUMENTATION_MAP.md)，名称声明见 [NAMING 1.0](../NAMING.md)。
 

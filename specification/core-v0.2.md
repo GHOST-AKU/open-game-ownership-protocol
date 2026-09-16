@@ -1,6 +1,26 @@
+---
+{
+  "ogop": {
+    "document_id": "OGOP-SPEC-CORE-0001",
+    "component": "Core",
+    "version": "0.2-draft.1",
+    "status": "Draft",
+    "date": "2026-09-16",
+    "maintainer": "Open Gaming Oasis (OGO)",
+    "supersedes": [],
+    "dependencies": [],
+    "role": "candidate-normative",
+    "classification": "normative/candidate specification",
+    "conformance_target": "Core trust/state model"
+  }
+}
+---
+
 # OGOP Core Specification v0.2
 
-**OGOP by OGO — Open Game Ownership Protocol by Open Gaming Oasis**
+**OGOP — Open Game Ownership Protocol**
+
+Maintained by Open Gaming Oasis (OGO)。日期：2026-09-16。技术正文及组件版本不变；元数据与归属补充见[生命周期](document-lifecycle.md)。
 
 文档 ID：`OGOP-SPEC-CORE-0001`
 

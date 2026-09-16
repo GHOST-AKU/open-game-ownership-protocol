@@ -1,45 +1,48 @@
-# OGOP 规范入口
+# OGOP Technical Specification Set — Working Draft
 
-日期：2026-09-15。本文负责导航、版本和审阅安排；协议判据仍在对应规范。全仓库的事实来源和冲突规则见[文档地图](../DOCUMENTATION_MAP.md)。
+日期：2026-09-16。协议名称为 OGOP；Maintained by Open Gaming Oasis (OGO)。这是技术规范的规范入口，负责分类与导航；全仓库权威性与冲突处理仍由[文档地图](../DOCUMENTATION_MAP.md)定义。
 
-## 当前组件
+## 当前规范组件
 
-| 组件／文档 ID | 当前版本与用途 | 成熟度 |
+“规范性”只在该组件声明范围内形成判据；candidate normative 仍是草案，不意味着完整实现或正式冻结。文档 ID、版本、成熟度、维护者、依赖和符合性对象同时保存在各源文件的 `ogop` 元数据中。
+
+| 组件／文档 ID | 独立版本 | 分类／成熟度与要求范围 |
 |---|---|---|
-| [Core](core-v0.2.md) · OGOP-SPEC-CORE-0001 | 0.2-draft.1；权利对象、授权、状态转换、证据及运行判定 | 信任／状态模型草案；107 个显式预期案例通过双模型，不代表密码学或生产实现验证 |
-| [Core-next](core-next-requirements.md) · OGOP-SPEC-CORE-NEXT-0001 | 0.1-draft.3；产品交付、三类转移、赠与权限及运行参考方案 | 已接受方向与参考工程方案分开；不是可部署的新 Core |
-| [Commerce](commerce-adapter-v0.1.md) · OGOP-SPEC-COMMERCE-0001 | 0.1-draft.4；首购退款、价款、基数、分成、额度与首购赠礼 | 设计草案；已定规则、未定参数和待实现映射分开 |
-| [Marketplace](marketplace-profile-v0.1.md) · OGOP-PROFILE-MARKETPLACE-0001 | 0.1-draft.4；交易状态、交割保护与可选退货 | 设计草案；没有真实合约／支付集成证据 |
-| [Naming](../NAMING.md) · 独立命名规范 | 1.0；名称、实现与协议版本、兼容声明及独立链身份 | 已正式生效；其生效不使技术草案自动冻结 |
+| [Core](core-v0.2.md) · OGOP-SPEC-CORE-0001 | 0.2-draft.1 | candidate normative／Draft；信任、状态与运行模型。OPEN_TRANSFER 保持原义 |
+| [MVP Transfer](mvp-transfer-profile-v0.1.md) · OGOP-PROFILE-MVP-TRANSFER-0001 | 0.1-draft.1 | candidate normative／Draft；新发行、单链同资产销售子集，独立身份，无原生转移旁路；不等于 Core v0.2 完整符合性 |
+| [Commerce](commerce-adapter-v0.1.md) · OGOP-SPEC-COMMERCE-0001 | 0.1-draft.5 | candidate normative／Draft；首购、基数、整数费用、退款及分配。未决参数不产生默认要求 |
+| [Marketplace](marketplace-profile-v0.1.md) · OGOP-PROFILE-MARKETPLACE-0001 | 0.1-draft.4 | candidate normative／Draft；结算保护与市场流程；真实实现待验收 |
+| [Naming](../NAMING.md) · OGOP-SPEC-NAMING-0001 | 1.0 | normative／Final；2026-09-14 生效，仅名称、版本和兼容披露 |
+| [Core-next](core-next-requirements.md) · OGOP-SPEC-CORE-NEXT-0001 | 0.1-draft.4 | proposed-informative／Draft；A 区为已接受未来要求，B 区为参考方案，C 区为未决问题；不产生当前 Core 符合性义务 |
 
-这些版本不能拼成一个未经定义的“OGOP v1.0”。文件名中的 `v0.1` 是组件系列，正文的 `draft.N` 标识具体草案；无版本后缀的 Core-next 也有独立文档 ID 和版本。引用评审对象时记录组件、正文版本和 Git 提交，避免链接到持续变化的分支后误读历史结论。
+组件版本独立维护。出版快照 ID **不是协议版本**；没有由这些文件拼出的“OGOP v1.0”。[元数据与生命周期](document-lifecycle.md)是 informative／operational 维护规则，定义 Draft → Review → Last Call → Final、规范用语及修订记录。
 
-## 按问题阅读
+## 按目标阅读
 
-1. **理解许可与运行**：Core §2–9，再看 §10–11 的退出／迁移。先理解保证依赖和离线边界，再看模型结果。
-2. **理解后续权利与产品承诺**：Core-next §2–4。§4.1 是参考工程方案，§5 集中列出未决内容；不要向旧 RightsManifest 添加未定义字段。
-3. **核对首购与价款**：Commerce §2、§5、§6。普通退款、销售、首购赠礼各有不同的授权和完成事实；§8 提供核验索引。
-4. **核对交易能否结束**：Marketplace §2–3，再按支付模式读 §4 或 §5；成交后的自愿退货读 §6。市场状态与资金渠道同名状态分别判断。
-5. **核对证据与缺口**：[条款—验收索引](conformance/requirements-traceability.md)、[商业验收计划](conformance/commerce-marketplace-plan.md)、[模型说明](conformance/README.md)与[报告](conformance/REPORT.md)。
+1. 实现 #3：先读 [MVP 批准范围](mvp-scope.md)（implementation），再读 MVP Transfer §1–6、Commerce §5 和 Core §5–8。精确部署编码及真实交易仍需 #3 交付。
+2. 理解当前运行保证：Core §2–11；对照语义模型的输入契约和恶意主机反例。
+3. 理解未来产品／赠与：Core-next A 区先读保证，B 区只作方案参考，C 区列未决；不能用参考方案填补已有 wire 格式。
+4. 评审商业与市场：Commerce 和 Marketplace 的候选条款分别负责资金、资格、市场状态；礼物、税务、法币和跨链的未决工作不因本次出版完成。
 
-## 目录里的其他材料
+## 实施、验证与历史材料
 
-| 文件 | 维护用途 |
+以下材料**都不能自行新增协议符合性要求**，须回到所引用的版本化组件。分类适用于所列目录下的对应文件，避免孤立复制文件名造成误读。
+
+| 入口／文件 | 分类与证据状态 |
 |---|---|
-| [mvp-scope.md](mvp-scope.md) | DEC-0029 的实施子集与演示要求；不以缩小演示范围删除规范义务 |
-| [p0-review.md](p0-review.md) | Core v0.2 的历史设计和内部核验记录 |
-| conformance 下的模型、vectors.json 和运行器 | 固定预期的模型验证材料；不是现实签名、链或资金系统 |
-| [review-edition.md](review-edition.md) | 本轮编辑范围、原文保留策略与实际验收结果 |
-| publication 下的审阅合集及清单 | 可离线连续阅读的派生产物；不单独定义协议版本 |
+| [MVP scope](mvp-scope.md) | implementation／批准范围；没有运行 demo，不是协议组件 |
+| [Core semantic model validation](conformance/README.md)、[REPORT](conformance/REPORT.md) | validation／已执行的 107 个显式预期、Python／JavaScript 双模型；不是密码学、合约或跨团队验证 |
+| conformance/model_python.py、model_javascript.mjs、build_vectors.py、vectors.json、run_conformance.py | validation／模型、预期和运行器；历史路径名不代表完整 Protocol Conformance Suite |
+| [商业计划](conformance/commerce-marketplace-plan.md)、[验收索引](conformance/requirements-traceability.md) | validation／43 个计划场景；不是执行结果 |
+| [整数回归](validation/commerce-arithmetic.json)、[检查工具](../tools/check_commerce_arithmetic.py) | validation／仅整数公式和文档算例，不完成 #4 合约覆盖 |
+| [P0 自审](p0-review.md)、[旧编辑记录](review-edition.md) | historical／原日期记录；保留证据与路径 |
+| [旧导读](publication/review-introduction.md)、[旧 PDF](publication/ogop-specification-review.pdf)、[旧清单](publication/review-manifest.json)、publication/ogop-specification-review.tex | historical／2026-09-15 审阅快照，固定其原来源提交，非当前规范集合 |
+| [DECISIONS](../DECISIONS.md) | historical／批准及取代关系；规范正文仍是实施判据 |
+| [逐文件计划](../docs/superpowers/plans/2026-09-16-issue-6-specification-set.md) | implementation／Issue #6 执行记录，不是协议组件 |
+| issue-6-review.md | historical／本次验收证据，不创建协议规则 |
 
-## 版本维护与后续完成条件
+## 当前工作稿出版物
 
-本轮将 Core-next 升为 draft.3、Commerce／Marketplace 升为 draft.4，标识结构和解释性内容变化；Core v0.2、NAMING 1.0、MVP 与模型基线保持原文。各组件末尾记录本版差异，历史版本继续由 Git 获取。
+[Working Draft PDF](publication/ogop-technical-specification-set-working-draft-2026-09-16.pdf) · [生成的 TeX](publication/ogop-technical-specification-set-working-draft-2026-09-16.tex) · [规范集合快照](specification-set.json) · [构建清单](publication/working-draft-manifest.json) · [工作稿导读](publication/working-draft-introduction.md)。以上均为 informative／generated publication（阅读分发视图），不是新的规范源。
 
-后续工作按文档成熟度推进：先解决责任源中的未决设计，再固定适用范围、编码和错误处理，随后补齐相应可执行验收与评审记录。只有完成了什么才声明什么；这是一条文档交付路径，不是本轮新增的协议兼容规则。真正改变权限、计价、期限或适用范围的选择仍需要新的协议决定。
-
-## PDF 的用途
-
-提供一份[规范审阅合集 PDF](publication/ogop-specification-review.pdf)，按导读、Core、Core-next、Commerce、Marketplace、验收索引排列。封面和页眉标明审阅稿，各组件保留自己的版本和状态；目录支持连续审读，引用链接固定到构建来源提交。
-
-Markdown 继续作为编辑源；不维护另一份手写 PDF 正文。暂不生成各组件的“正式冻结版 PDF”，也不把 MVP／研究／历史报告全部印入合集。未来冻结版本可以独立出版，当前合集只方便评审和离线阅读。[构建方法](../RELEASING.md#规范审阅合集)与[来源清单](publication/review-manifest.json)记录可复现输入和产物哈希。
+正文和快照列出六个组件的准确版本；每个组件首页有身份与状态栏。Core-next 以“拟议／参考”版面单独标识。历史报告、MVP 实施计划不作为规范章节。Markdown 保持权威；[构建说明](../RELEASING.md)负责复现和逐页视觉检查。#3 的实现及外部批评、#4 的完整商业验证分别验收。
