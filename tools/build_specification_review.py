@@ -27,8 +27,8 @@ def run(args, **kwargs):
 
 def sha(data): return hashlib.sha256(data).hexdigest()
 def hashes(): return {p: sha((ROOT/p).read_bytes()) for p in INPUTS}
-def source_check(commit, expected):
-    if expected != hashes(): raise ValueError('Build inputs differ from manifest/snapshot')
+def source_check(commit, expected, current=True):
+    if current and expected != hashes(): raise ValueError('Build inputs differ from manifest/snapshot')
     for path, digest in expected.items():
         if sha(run(['git','show',f'{commit}:{path}'])) != digest:
             raise ValueError('Uncommitted or mismatched input: '+path)
@@ -92,7 +92,7 @@ def main():
     args=ap.parse_args()
     if args.mode=='verify':
         data=json.loads(MANIFEST.read_text(encoding='utf-8'))
-        source_check(data['source_commit'],data['inputs'])
+        source_check(data['source_commit'],data['inputs'],current=False)
         for path,digest in data['outputs'].items():
             if sha((ROOT/path).read_bytes())!=digest: raise ValueError('Artifact hash mismatch: '+path)
         result=pdf_check(OUT/(STEM+'.pdf'),data['source_commit'])

@@ -52,6 +52,8 @@ git diff --check
 
 ## 规范审阅合集
 
+历史说明（2026-09-16）：本节是旧审阅快照的构建记录，现存 PDF／TeX／清单保持原来源提交。`build_specification_review.py verify` 校验该提交的历史输入和产物，不将当前源文件当作旧版输入。当前工作稿使用下一节的独立入口。
+
 [规范入口](specification/README.md)和[编辑记录](specification/review-edition.md)说明组件版本与范围。合集包含导读、四份规范／要求和条款—验收索引，不包含完整 MVP、研究或历史报告。封面、页眉及各组件状态区分草案与生效规则；生成 PDF 不改变规范效力。
 
 本构建独立于白皮书，使用 Pandoc、Tectonic、Python 及 pypdf。字体为 Times New Roman、Arial、Consolas、SimSun、Microsoft YaHei。脚本不改写 Markdown，不运行协议实现；从 Pandoc AST 合并正文、为书签加组件前缀，并把仓库引用固定到完整来源提交。正文已有章节号保留，不另加一套自动章节号。
@@ -71,3 +73,32 @@ python tools/check_docs.py
 先提交源，后提交产物和实际检查结果。重建不保证跨环境逐字节相同；清单标识当前具体产物。完整验收仍包括 PDF 渲染、逐页排版检查和来源／链接核对，不能只依赖文本提取或书签存在。
 
 `check_docs.py` 对未改组件保留原精确保护，对本轮三份编辑组件核对基线条款逐块保留且顺序不变；同时核对 43 个计划场景的索引。原文保留检查不证明新增解释无误，新增内容需对照责任条款审阅。本轮白皮书及其清单保持原发布快照；其中引用的旧草案版本不因规范编辑而伪称重新审阅。
+
+## 技术规范集合工作稿
+
+当前入口为 `tools/build_specification_set.py`，不替换白皮书管线。需要 Python 3.10+（本轮使用随 Codex 安装的 Python）、pypdf、Pandoc、Tectonic、Node.js 及上列字体。Windows 使用 PowerShell 7；可通过参数提供可执行文件绝对路径。
+
+```powershell
+python tools/check_commerce_arithmetic.py
+python -m unittest discover -s tools -p 'test_specification_tools.py'
+python specification/conformance/build_vectors.py
+python specification/conformance/run_conformance.py
+python tools/check_docs.py --allow-pending-artifacts
+# 编辑预览，仅写 tmp/specification-set，不写正式快照。
+python tools/build_specification_set.py build --preview --tectonic tectonic
+# 提交全部输入后正式构建。
+python tools/build_specification_set.py build --tectonic tectonic
+python tools/build_specification_set.py verify
+python tools/check_docs.py
+python tools/build_specification_review.py verify
+pwsh -File tools/build_release.ps1 -Python python -Tectonic tectonic
+python tools/release_manifest.py verify
+```
+
+组件从源文档 ogop front matter 读取；准确依赖版本、角色、成熟度及正文 ID 自动核对。快照输出为 `specification/specification-set.json`，出版清单为 `specification/publication/working-draft-manifest.json`，PDF／TeX 文件名为 `ogop-technical-specification-set-working-draft-2026-09-16`。构建检查 Core 报告的实际输入哈希和 107 个案例、43 个计划 ID、14 个算术案例及 9 行源算例。证据的不同范围独立标识。
+
+正式构建拒绝未提交输入，记录所有直接输入（包括被导入的工具和证据文件）及输出哈希。verify 重算源元数据、快照、依赖、输入和产物；旧报告不能为新输入背书。PDF 内正文引用固定来源提交；同次生成的快照／清单为相对附件链接，不能伪造其存在于更早来源提交。单独分发 PDF 时同时提供快照和构建清单；建议保留目录结构，PDF 与构建清单同目录，规范快照位于其父目录。
+
+全文视觉验收：使用 `pdftoppm -r 110 -png <pdf> <tmp前缀>` 渲染每页，查看所有页面，检查完整正文、表格、代码块、组件边界、目录、页眉页码和链接。记录 PDF SHA-256、页数、实际查看范围和发现／修复问题。结构检查不代替目视验收；最终重建改变版面时重查最终页面。白皮书继续通过原 build_release.ps1 生成 PDF／DOCX／TeX，DOCX 包检查与 PDF 视觉检查分别报告。
+
+Issue #6 的检查不再要求错误算例原样保留：精确保护 Core、Naming、MVP 技术正文及两模型／向量；Commerce 仅开放 §5.3.4 算例和版本记录，Core-next 仅允许列明的成熟度及参考语气修订，Marketplace 技术正文完全保护。整数表和 CF-01/03 另由算术检查核对，不能靠删除检查通过。
