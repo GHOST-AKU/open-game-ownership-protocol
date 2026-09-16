@@ -383,7 +383,7 @@ OGOP 希望让买断游戏的使用许可在商店之外可证明、可授权和
 [文档地图](../DOCUMENTATION_MAP.md)规定全部文件的职责、版本、权威性和冲突处理。按以下路径继续阅读：
 
 - 实现判定：[Core v0.2-draft.1](../specification/core-v0.2.md)；后续权限与产品承诺：[Core-next 要求](../specification/core-next-requirements.md)。
-- 交易规则：[Commerce 0.1-draft.3](../specification/commerce-adapter-v0.1.md)与[Marketplace 0.1-draft.3](../specification/marketplace-profile-v0.1.md)。
+- 交易规则：[Commerce 0.1-draft.5](../specification/commerce-adapter-v0.1.md)与[Marketplace 0.1-draft.4](../specification/marketplace-profile-v0.1.md)。
 - 名称与声明：[NAMING 1.0](../NAMING.md)；批准及取代历史：[DECISIONS](../DECISIONS.md)。
 - 实施和证据：[MVP](../specification/mvp-scope.md)、[商业验收计划](../specification/conformance/commerce-marketplace-plan.md)、[107 案例报告](../specification/conformance/REPORT.md)。
 - 分析及法源：[研究入口](../research/README.md)；来源元数据：[文献库](references.bib)与[来源用途](sources.md)。

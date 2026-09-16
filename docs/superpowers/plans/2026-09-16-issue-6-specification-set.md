@@ -69,3 +69,9 @@ git diff --check
 ```
 
 Coverage self-review: tasks 1/2 cover A–H, tasks 2/3 cover I/J, task 4 checks all acceptance criteria. Concrete exact-byte wire choices remain #3 implementation work; the semantic mapping itself must be complete here. No unrelated policy choice is assumed.
+
+## Evidence-driven plan refinement
+
+Final PDF inspection found the unchanged whitepaper appendix still labels its current Commerce/Marketplace links as draft.3. Add `whitepaper/open-game-ownership-protocol-whitepaper.md` to category 4: update only those two navigation versions to Commerce draft.5 and Marketplace draft.4; preserve all substantive prose. Update `tools/release_manifest.py` to point current rebuild QA to the hash-bound Issue #6 report and label the prior report historical. Rebuild all whitepaper formats and visually compare every rendered page; inspect changed pages directly. This is consistency maintenance, not another whitepaper rewrite.
+
+The installed Anaconda is Python 3.9.19, which cannot run the existing Path.write_text(newline=...) publication calls. Execution uses the installed Codex Python 3.12.14 runtime; RELEASING now requires Python 3.10+. No dependency downgrade or weakened check is used.

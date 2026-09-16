@@ -74,7 +74,7 @@ def main():
         'platform': platform.platform(),
         'fonts': ['Times New Roman', 'Arial', 'Consolas', 'SimSun', 'Microsoft YaHei'],
         'reproducibility': 'Same source and toolchain reproduce content; PDF/DOCX metadata and font/runtime versions can change output bytes. Hashes identify this build.',
-        'visual_qa': 'Reported separately in whitepaper/issue-5-review.md; a build is not visual acceptance.'
+        'visual_qa': 'Current rebuild: specification/issue-6-review.md, identified by artifact hash. Historical review: whitepaper/issue-5-review.md. A build is not visual acceptance.'
     }
     MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('PASS: release manifest written')
