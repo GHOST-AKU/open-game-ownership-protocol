@@ -87,6 +87,18 @@ class MetadataTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaises(FileNotFoundError): metadata.components(Path(directory))
 
+    def test_visible_version_cannot_hide_behind_changelog(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            for name in metadata.COMPONENTS:
+                target=root/name; target.parent.mkdir(parents=True,exist_ok=True)
+                source=(metadata.ROOT/name).read_text(encoding='utf-8')
+                if name.endswith('commerce-adapter-v0.1.md'):
+                    source=source.replace('版本：`0.1-draft.5`','版本：`0.1-draft.4`')
+                target.write_text(source,encoding='utf-8')
+            with self.assertRaisesRegex(ValueError,'Visible document identity'):
+                metadata.components(root)
+
     def test_snapshot_and_artifact_tampering(self):
         # No PDF engine needed: verify must reject before trusting structural checks.
         with tempfile.TemporaryDirectory() as directory:

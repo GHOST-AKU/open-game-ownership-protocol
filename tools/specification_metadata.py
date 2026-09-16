@@ -100,7 +100,9 @@ def components(root=ROOT):
     for path in COMPONENTS:
         raw=(root/path).read_bytes()
         item, body = metadata(raw.decode('utf-8'))
-        if item['document_id'] not in body or item['version'] not in body:
+        visible_version=re.search(r'版本：`?([0-9]+\.[0-9]+(?:-draft\.[0-9]+)?)',body)
+        visible_id=re.search(r'(?:文档 ID：?|文档 ID )`(OGOP-[A-Z0-9-]+)`',body)
+        if not visible_version or visible_version[1]!=item['version'] or not visible_id or visible_id[1]!=item['document_id']:
             raise ValueError('Visible document identity differs: '+path)
         result.append({**item,'path':path,'sha256':sha(raw)})
     validate([{k:v for k,v in item.items() if k in REQUIRED} for item in result])
