@@ -1,0 +1,310 @@
+{
+  "snapshot_id": "ogop-specification-set-working-draft-2026-09-16",
+  "publication_date": "2026-09-16",
+  "source_commit": "14edd1b706218ed66acba78fe5f237294e1dda7c",
+  "snapshot_is_protocol_version": false,
+  "authority": "Generated reading/distribution view; individual component sources and DOCUMENTATION_MAP.md remain authoritative.",
+  "components": [
+    {
+      "document_id": "OGOP-SPEC-CORE-0001",
+      "component": "Core",
+      "version": "0.2-draft.1",
+      "status": "Draft",
+      "date": "2026-09-16",
+      "maintainer": "Open Gaming Oasis (OGO)",
+      "supersedes": [],
+      "dependencies": [],
+      "role": "candidate-normative",
+      "classification": "normative/candidate specification",
+      "conformance_target": "Core trust/state model",
+      "path": "specification/core-v0.2.md",
+      "sha256": "0ba0037738f7c95029b893adddae38e195071c1bf05a9378a3cb60594c0c7865"
+    },
+    {
+      "document_id": "OGOP-PROFILE-MVP-TRANSFER-0001",
+      "component": "MVP Transfer",
+      "version": "0.1-draft.1",
+      "status": "Draft",
+      "date": "2026-09-16",
+      "maintainer": "Open Gaming Oasis (OGO)",
+      "supersedes": [],
+      "dependencies": [
+        {
+          "document_id": "OGOP-SPEC-CORE-0001",
+          "version": "0.2-draft.1",
+          "scope": "Runtime/state semantic reuse with explicit transfer replacement"
+        },
+        {
+          "document_id": "OGOP-SPEC-COMMERCE-0001",
+          "version": "0.1-draft.5",
+          "scope": "Purchase basis and funded allocation"
+        },
+        {
+          "document_id": "OGOP-PROFILE-MARKETPLACE-0001",
+          "version": "0.1-draft.4",
+          "scope": "Atomic settlement protection"
+        }
+      ],
+      "role": "candidate-normative",
+      "classification": "normative/candidate specification",
+      "conformance_target": "New issuance; single-chain same-asset sales subset",
+      "path": "specification/mvp-transfer-profile-v0.1.md",
+      "sha256": "088ccf4f68f81eb2b57b380175490d89030d8ecf7233818ce53f6896fe2b96e5"
+    },
+    {
+      "document_id": "OGOP-SPEC-COMMERCE-0001",
+      "component": "Commerce",
+      "version": "0.1-draft.5",
+      "status": "Draft",
+      "date": "2026-09-16",
+      "maintainer": "Open Gaming Oasis (OGO)",
+      "supersedes": [
+        "0.1-draft.4"
+      ],
+      "dependencies": [
+        {
+          "document_id": "OGOP-SPEC-CORE-0001",
+          "version": "0.2-draft.1",
+          "scope": "Core authority boundary; no reinterpretation"
+        }
+      ],
+      "role": "candidate-normative",
+      "classification": "normative/candidate specification",
+      "conformance_target": "Commerce candidate rules",
+      "path": "specification/commerce-adapter-v0.1.md",
+      "sha256": "dddebee81664ede3abdc2622b10d562ac0a1e3dafc229b9f2ef3821521716dd3"
+    },
+    {
+      "document_id": "OGOP-PROFILE-MARKETPLACE-0001",
+      "component": "Marketplace",
+      "version": "0.1-draft.4",
+      "status": "Draft",
+      "date": "2026-09-16",
+      "maintainer": "Open Gaming Oasis (OGO)",
+      "supersedes": [],
+      "dependencies": [
+        {
+          "document_id": "OGOP-SPEC-COMMERCE-0001",
+          "version": "0.1-draft.5",
+          "scope": "Fee and settlement rules"
+        },
+        {
+          "document_id": "OGOP-SPEC-CORE-0001",
+          "version": "0.2-draft.1",
+          "scope": "Core authority boundary"
+        }
+      ],
+      "role": "candidate-normative",
+      "classification": "normative/candidate specification",
+      "conformance_target": "Marketplace settlement protection",
+      "path": "specification/marketplace-profile-v0.1.md",
+      "sha256": "eed839a9a748795e3b7dde2f6be3c4452f565620662550d42be793b3948b2a72"
+    },
+    {
+      "document_id": "OGOP-SPEC-NAMING-0001",
+      "component": "Naming",
+      "version": "1.0",
+      "status": "Final",
+      "date": "2026-09-16",
+      "maintainer": "Open Gaming Oasis (OGO)",
+      "supersedes": [],
+      "dependencies": [],
+      "role": "normative",
+      "classification": "normative/candidate specification",
+      "conformance_target": "Naming and compatibility disclosures",
+      "path": "NAMING.md",
+      "sha256": "8b1c7e0839524bbe4c12c15b51a514bbc10895de67b69fae9f9fdef3a1548a68"
+    },
+    {
+      "document_id": "OGOP-SPEC-CORE-NEXT-0001",
+      "component": "Core-next requirements",
+      "version": "0.1-draft.4",
+      "status": "Draft",
+      "date": "2026-09-16",
+      "maintainer": "Open Gaming Oasis (OGO)",
+      "supersedes": [
+        "0.1-draft.3"
+      ],
+      "dependencies": [
+        {
+          "document_id": "OGOP-SPEC-CORE-0001",
+          "version": "0.2-draft.1",
+          "scope": "Existing baseline"
+        },
+        {
+          "document_id": "OGOP-SPEC-COMMERCE-0001",
+          "version": "0.1-draft.5",
+          "scope": "Accepted commerce boundaries"
+        }
+      ],
+      "role": "proposed-informative",
+      "classification": "proposed next-version requirements",
+      "conformance_target": null,
+      "path": "specification/core-next-requirements.md",
+      "sha256": "63ef9ce8329809ec544bb427d7512057c80277e96ac4adf7f46f50ab8632e2de"
+    }
+  ],
+  "supporting_material": [
+    {
+      "path": "specification/README.md",
+      "classification": "informative/operational reader entry",
+      "sha256": "6977f15bef51d67f6da4836d5a2b31bb1343b4c65d89bf231f9c0744063f0313"
+    },
+    {
+      "path": "DOCUMENTATION_MAP.md",
+      "classification": "informative/operational authority map",
+      "sha256": "56919e92ae828f0653736e90f4e40691b74e15ec95cf64effb0df27fa88e0a26"
+    },
+    {
+      "path": "specification/document-lifecycle.md",
+      "classification": "informative/operational maintenance",
+      "sha256": "3bb929a999787911f953e8aeb68d5a210ab79fc74137283d7c17db1e5b9a8e42"
+    },
+    {
+      "path": "specification/mvp-scope.md",
+      "classification": "implementation/MVP scope",
+      "sha256": "03e92ca410ef5be0b9fb7b5e99e44b9e83f99e07244f9ced55c9805250ce925e"
+    },
+    {
+      "path": "specification/conformance/requirements-traceability.md",
+      "classification": "validation/planned index",
+      "sha256": "26b7839944f27e9216692c737dfa30bed9ea82070c97ecb605141e77cb01b21c"
+    },
+    {
+      "path": "specification/conformance/commerce-marketplace-plan.md",
+      "classification": "validation/planned scenarios",
+      "sha256": "8bf6574dfd1154d0f231864c73e933dfcf862955e6a4837121cede208eeeb4a2"
+    },
+    {
+      "path": "specification/conformance/README.md",
+      "classification": "validation/semantic model documentation",
+      "sha256": "fc9b12027be312f98a3a06710dc63560d60df21ae5d1fae56fdd7e2e7064370b"
+    },
+    {
+      "path": "specification/conformance/REPORT.md",
+      "classification": "validation/executed semantic model evidence",
+      "sha256": "b9e96af73c40db3eb405c82dd71d8e0021b13d085b897482f8d5430fcf99df65"
+    },
+    {
+      "path": "specification/conformance/vectors.json",
+      "classification": "validation/explicit semantic expectations",
+      "sha256": "23e57ba5a354b308784cd2295db88338148ecb83fd7487604f0c1a291c78beff"
+    },
+    {
+      "path": "specification/conformance/model_python.py",
+      "classification": "validation/semantic model code",
+      "sha256": "01b3a11880655e67e99c6ef7fafc03f5a321eef9465b9e80326ee3253425c3ef"
+    },
+    {
+      "path": "specification/conformance/model_javascript.mjs",
+      "classification": "validation/semantic model code",
+      "sha256": "bf549faaea1f958a6684b0a08497e9b093556072f7586fbc75074ee239649e03"
+    },
+    {
+      "path": "specification/conformance/build_vectors.py",
+      "classification": "validation/fixture generator",
+      "sha256": "b22c7f44767ca4cdf2936ff4cccb124ff15af7896e29da352d172564a2427d4b"
+    },
+    {
+      "path": "specification/conformance/run_conformance.py",
+      "classification": "validation/semantic runner",
+      "sha256": "9807ac3877b75086bcb1a3d855977051dd49c5d6e782543f0b31c7ebf0495c74"
+    },
+    {
+      "path": "specification/validation/commerce-arithmetic.json",
+      "classification": "validation/arithmetic-only regression",
+      "sha256": "890447894ab64b22df15b631c61e1e9e5b4348e1d91434c5ad5832da1992f6ee"
+    },
+    {
+      "path": "specification/p0-review.md",
+      "classification": "historical/review",
+      "sha256": "c6722da202208d90261ee4c5b15732b4e3cc0f407a5c41ebdc61f8335082f81e"
+    },
+    {
+      "path": "specification/review-edition.md",
+      "classification": "historical/review",
+      "sha256": "d80ebde4b388c7982d37e08f7498bf29e2e02ecd6c3e944e8f37f8bcc6e0ac44"
+    },
+    {
+      "path": "specification/publication/review-introduction.md",
+      "classification": "historical/review",
+      "sha256": "8ca43a9c3e4dd024623469d1a766ba308c14ac1095a405e95c617c0f467e0bca"
+    },
+    {
+      "path": "specification/publication/review-manifest.json",
+      "classification": "historical/publication provenance",
+      "sha256": "c555a294a22bd0b3e78e2675527d1156d84c110e1f4c7ba25a808ae9de7e4160"
+    },
+    {
+      "path": "DECISIONS.md",
+      "classification": "historical/decision trail",
+      "sha256": "594a3e48d780dbafebb379310fbbedf2c92c06c0bbbd051d401e460fb26abcbb"
+    }
+  ],
+  "evidence": {
+    "core_semantic_model_validation": {
+      "status": "PASS",
+      "cases": 107,
+      "models": [
+        "Python",
+        "JavaScript"
+      ],
+      "report": "specification/conformance/REPORT.md",
+      "limits": "No real cryptography, proofs, contracts, deployment or cross-team interoperability"
+    },
+    "commerce_arithmetic": {
+      "status": "PASS",
+      "arithmetic_vectors": 14,
+      "source_example_rows": 9,
+      "scope": "arithmetic only; CP/MP/CF settlement scenarios remain planned"
+    },
+    "commerce_marketplace": {
+      "status": "PLANNED_NOT_EXECUTED",
+      "scenario_ids": [
+        "CF-01",
+        "CF-02",
+        "CF-03",
+        "CF-04",
+        "CF-05",
+        "CF-06",
+        "CF-07",
+        "CF-08",
+        "CF-09",
+        "CF-10",
+        "CF-11",
+        "CF-12",
+        "CF-13",
+        "CF-14",
+        "CF-15",
+        "CF-16",
+        "CF-17",
+        "CP-01",
+        "CP-02",
+        "CP-03",
+        "CP-04",
+        "CP-05",
+        "CP-06",
+        "CP-07",
+        "CP-08",
+        "CP-09",
+        "MP-01",
+        "MP-02",
+        "MP-03",
+        "MP-04",
+        "MP-05",
+        "MP-06",
+        "MP-07",
+        "MP-08",
+        "MP-09",
+        "MP-10",
+        "MP-11",
+        "MP-12",
+        "MP-13",
+        "MP-14",
+        "MP-15",
+        "MP-16",
+        "MP-17"
+      ]
+    }
+  }
+}

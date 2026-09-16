@@ -3,13 +3,13 @@
   "version": "v0.3",
   "status": "review draft",
   "editorial_date": "2026-09-15",
-  "source_commit": "1dadeedcff6ca1ab7c2d6e2afc9cd4ee3fcfc319",
+  "source_commit": "99a3ee12d353659374ffe507a12914c1b8830e0f",
   "source_path": "whitepaper/open-game-ownership-protocol-whitepaper.md",
-  "source_url": "https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/1dadeedcff6ca1ab7c2d6e2afc9cd4ee3fcfc319/whitepaper/open-game-ownership-protocol-whitepaper.md",
+  "source_url": "https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/99a3ee12d353659374ffe507a12914c1b8830e0f/whitepaper/open-game-ownership-protocol-whitepaper.md",
   "build_command": "pwsh -File tools/build_release.ps1 -Pandoc <pandoc> -Python <python> -Tectonic <tectonic>",
   "check_command": "python tools/release_manifest.py verify",
   "inputs_sha256": {
-    "whitepaper/open-game-ownership-protocol-whitepaper.md": "b72110d9f35404aef6b7a977f371bf5a87417abf613451d0cfe79760f0a997d7",
+    "whitepaper/open-game-ownership-protocol-whitepaper.md": "b23233b1541f98c419429070fb546d18b50b6cef7abf3ec86d7c7bf02f9cb98a",
     "whitepaper/references.bib": "b7ed3e14442a8192b66188386acb63c138dfdf29c3d83448b36151d7a144bc6f",
     "whitepaper/ogop-numeric.csl": "03d9f5ce6270e2244e50971744f6104d62edf266898ca6663678ccef93961477",
     "whitepaper/pandoc-latex-template.tex": "c1989f93c900f5847c41cd6c726984a62b601278b9ba36e58bf02118f94d462d",
@@ -20,15 +20,15 @@
     "tools/build_pdf.ps1": "f045aa4c4ab67763ced2e3616a92ddcd95a67e1139dd24bf9e0c7891b51c30af",
     "tools/build_docx.ps1": "25308c8f558d86397c21c29884c934ac07a1bfe88551c40f641e2b23027c8e09",
     "tools/build_release.ps1": "db5ca23cf711f3bf57da925a6cf785a920064fc34a203fa381b16fea9376f9a5",
-    "tools/release_manifest.py": "e83e863702c886bedc16080ba2a9a06f17bef2155fc4bc3541dc28141bb8e736"
+    "tools/release_manifest.py": "32af3a362f368816f9e92d486f2a2cddc9cdde7ef62e9c656d70f64f38313979"
   },
   "outputs_sha256": {
-    "whitepaper/open-game-ownership-protocol-whitepaper.tex": "2c44cbce8e61fc9c58a69d19ef2207086e3c5b0ca68a84286cb05ab6aa4c626c",
-    "whitepaper/open-game-ownership-protocol-whitepaper.pdf": "f2acdd47b989727697d2f6aff6a05e12dd045bdbd493088a8f3be7cb69dd0dfa",
-    "whitepaper/open-game-ownership-protocol-whitepaper.docx": "e8802fbc84955e64e2c9dcc9d2b2f8538651335c83d5f6a58606a2fbb5f213f2"
+    "whitepaper/open-game-ownership-protocol-whitepaper.tex": "0fc9c4258a97ce895509fce62322c631be4f93f3ec785ca70aff76b3f2fbfb45",
+    "whitepaper/open-game-ownership-protocol-whitepaper.pdf": "9f9f32a1d11c5496eee31d0f7c02722d3d41279372090e25fc64dc5dd3f2f0b2",
+    "whitepaper/open-game-ownership-protocol-whitepaper.docx": "fe3bd61c647bd0a73ad7c6aa4b9d363fb4051d8827ec2e220ee1c71d5bd498c6"
   },
   "tools": {
-    "pandoc": "pandoc.exe 2.12",
+    "pandoc": "pandoc 2.12",
     "tectonic": "Tectonic 0.17.0"
   },
   "python": "3.12.14",
@@ -42,5 +42,5 @@
     "Microsoft YaHei"
   ],
   "reproducibility": "Same source and toolchain reproduce content; PDF/DOCX metadata and font/runtime versions can change output bytes. Hashes identify this build.",
-  "visual_qa": "Reported separately in whitepaper/issue-5-review.md; a build is not visual acceptance."
+  "visual_qa": "Current rebuild: specification/issue-6-review.md, identified by artifact hash. Historical review: whitepaper/issue-5-review.md. A build is not visual acceptance."
 }
