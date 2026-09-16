@@ -95,7 +95,7 @@ class MetadataTests(unittest.TestCase):
                 source=(metadata.ROOT/name).read_text(encoding='utf-8')
                 if name.endswith('commerce-adapter-v0.1.md'):
                     source=source.replace('版本：`0.1-draft.5`','版本：`0.1-draft.4`')
-                target.write_text(source,encoding='utf-8')
+                target.write_text(source,encoding='utf-8',newline='\n')
             with self.assertRaisesRegex(ValueError,'Visible document identity'):
                 metadata.components(root)
 

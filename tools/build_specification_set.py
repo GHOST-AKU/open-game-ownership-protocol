@@ -153,7 +153,7 @@ def main():
                            'tectonic':run([args.tectonic,'--version']).decode().strip(),'platform':platform.platform()},
               'fonts':['Times New Roman','Arial','Consolas','SimSun','Microsoft YaHei'],
               'reproducibility':'Content/structure reproducible with recorded inputs/toolchain; metadata/font/runtime differences can change bytes.',
-              'visual_qa':'Full-page rendered inspection recorded separately in specification/issue-6-review.md'}
+                'visual_qa':'Not performed by explicit user instruction; structural/text/link checks only; no visual acceptance claimed.'}
     MANIFEST.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps({'published':True,**verify()},ensure_ascii=False))
 
