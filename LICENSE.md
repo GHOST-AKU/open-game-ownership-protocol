@@ -6,7 +6,7 @@ Effective 2026-09-06, this repository uses a small, path-based licensing scheme.
 
 The following original material is licensed under the Apache License, Version 2.0:
 
-- `specification/conformance/` implementation files and machine-readable vectors;
+- `validation/` model implementations and machine-readable vectors;
 - `tools/` build and rendering tools;
 - original SDK, contract, or implementation code added under this repository;
 - code examples that are explicitly marked as Apache-2.0.
@@ -57,4 +57,3 @@ Community Specification process, CLA service, or separate patent commitment is
 adopted by this notice. A future formal standard may require an explicit,
 versioned patent policy from the people or entities that hold the relevant
 rights.
-

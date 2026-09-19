@@ -249,6 +249,19 @@ x = cp(cap); x.update(op="run", now=110)
 add("cloned-device-key-counterexample", x, {"result": "ACCEPT", "body": body},
     "A clone with the same key passes possession: physical-device uniqueness is not proved.")
 
+# v0.2 validation addendum: keep the original 107 vectors byte-for-byte and in order,
+# then append the five approved boundary cases.
+x = cp(manage); x["recipient"] = ""
+reject("transfer-empty-recipient", x, "UNAUTHORIZED", "Transfer cannot target an empty recipient.")
+x = cp(manage); x.update(op="revoke", nonce=1)
+reject("revoke-nonce", x, "NONCE_MISMATCH", "RevokeAll cannot bypass the management nonce.")
+x = cp(ex); x["authorized"] = False
+reject("issuer-exit-unauthorized", x, "UNAUTHORIZED", "Only the issuer authority can close new issuance.")
+x = cp(manage); x.update(op="burn", time=200)
+reject("burn-deadline", x, "EXPIRED", "Burn authorization expires at the exact deadline.")
+x = cp(manage); x.update(op="migrate", migration_supported=True, target="")
+reject("migrate-empty-target", x, "MALFORMED", "Migration must lock a non-empty target.")
+
 with (ROOT / "vectors.json").open("w", encoding="utf-8", newline="\n") as output:
     output.write("[\n" + ",\n".join(json.dumps(c, ensure_ascii=False, separators=(",", ":")) for c in cases) + "\n]\n")
 print(f"Wrote {len(cases)} explicit semantic vectors")

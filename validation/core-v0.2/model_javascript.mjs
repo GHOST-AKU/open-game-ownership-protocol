@@ -106,6 +106,7 @@ const reducers = {
   burn(s,x) {s.status='BURNED';s.oe++;s.ae++;},
   migrate(s,x) {
     if(!x.migration_supported) return 'UNSUPPORTED_MIGRATION';
+    if(!x.target) return 'MALFORMED';
     s.status='MIGRATED';s.oe++;s.ae++;s.target=x.target;
   }
 };

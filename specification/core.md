@@ -1,26 +1,8 @@
----
-{
-  "ogop": {
-    "document_id": "OGOP-SPEC-CORE-0001",
-    "component": "Core",
-    "version": "0.2-draft.1",
-    "status": "Draft",
-    "date": "2026-09-16",
-    "maintainer": "Open Gaming Oasis (OGO)",
-    "supersedes": [],
-    "dependencies": [],
-    "role": "candidate-normative",
-    "classification": "normative/candidate specification",
-    "conformance_target": "Core trust/state model"
-  }
-}
----
-
 # OGOP Core Specification v0.2
 
 **OGOP — Open Game Ownership Protocol**
 
-Maintained by Open Gaming Oasis (OGO)。日期：2026-09-16。技术正文及组件版本不变；元数据与归属补充见[生命周期](document-lifecycle.md)。
+维护者：Open Gaming Oasis（OGO）。
 
 文档 ID：`OGOP-SPEC-CORE-0001`
 
@@ -30,7 +12,7 @@ Maintained by Open Gaming Oasis (OGO)。日期：2026-09-16。技术正文及组
 
 ## 1. 地位、范围和规范用语
 
-编辑注（2026-09-15）：仅同步导航及历史产物定位，以下技术判据和版本不变。[文档地图](../DOCUMENTATION_MAP.md)说明权威性；名称与声明另以 [NAMING 1.0](../NAMING.md)为准。
+编辑注（2026-09-18）：文件名已简化，技术判据和组件版本不变。[文档地图](../DOCUMENTATION_MAP.md)说明文书关系；名称与兼容性声明以 [Naming 1.0](naming.md) 为准。
 
 本文件落实 `OGOP-TASK-0001`。命名、电子游戏范围和 Ownership 语义继承 `DECISIONS.md`，不重新裁决。本文定义的设备登记机制、期限公式和迁移流程是本次工程草案，不应被误记为用户此前已冻结的细节。
 
@@ -305,7 +287,7 @@ ReleaseGrant/RevokeAll、设备泄露、钱包恢复、burn 和 migration 同样
 11. `CAPABILITY_MISMATCH`：提供的 body 与重算结果不同。
 12. `DEVICE_PROOF_INVALID`：会话持有证明不正确。
 
-成功为 `ACCEPT`。操作转换另有 `UNAUTHORIZED`、`NONCE_MISMATCH`、`SLOT_UNAVAILABLE`、`DELEGATE_LIMIT`、`GENERATION_MISMATCH` 和 `TERMINAL_STATE`；精确的模型输入/输出见 `conformance/README.md`。模型中的 proof 布尔值是已验证事实注入接口，**绝不能在网络 API 中让调用者自报 true**。
+成功为 `ACCEPT`。操作转换另有 `UNAUTHORIZED`、`NONCE_MISMATCH`、`SLOT_UNAVAILABLE`、`DELEGATE_LIMIT`、`GENERATION_MISMATCH` 和 `TERMINAL_STATE`；精确的模型输入／输出见 [Core v0.2 语义模型验证](../validation/core-v0.2/scope.md)。模型中的 proof 布尔值是已验证事实注入接口，**绝不能在网络 API 中让调用者自报 true**。
 
 ## 10. Signer 生命周期与发行方退出
 
@@ -349,7 +331,7 @@ signer 泄露可能在撤销前造成恶意 mint；不能承诺追溯无害化�
 
 ## 12. P0 验证与后续边界
 
-本目录的 `conformance/` 提供状态判定向量、两套不同语言且不共享判定实现的模型，以及可复现运行报告。它们只消费第 7 节适配器输出的已验证事实；不把测试布尔值当真实链证明，不发送交易，不部署合约。
+仓库的 `validation/core-v0.2/` 提供 112 个状态判定向量、两套不同语言且不共享判定实现的模型，以及可复现运行报告。原 107 个案例保持不变，新增 5 个管理操作与迁移目标边界案例。它们只消费第 7 节适配器输出的已验证事实；不把测试布尔值当真实链证明，不发送交易，不部署合约。
 
 必要轨迹：正常派生/运行、边界到期、滚动刷新、旧证据反复派生、转让后新旧 Owner、A→B→A、相同授权跨 verifier 重放、slot 冷却、家庭委托、RevokeAll、发行方退出、错误域、伪造证据、缺失 manifest、fork 冲突、迁移终态和恶意快照恢复反例。
 

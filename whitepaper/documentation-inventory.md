@@ -26,11 +26,11 @@
 | 激活与本地派生 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 登记与刷新流程 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 链证据的保证级别 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
-| 期限计算 | 压缩／删除重复 | [../specification/core-v0.2.md](../specification/core-v0.2.md) | 删除重复公式；保留证据锚定、新鲜度与重启不续期理由 | normative（Core 草案） |
+| 期限计算 | 压缩／删除重复 | [../specification/core.md](../specification/core.md) | 删除重复公式；保留证据锚定、新鲜度与重启不续期理由 | normative（Core 草案） |
 | 运行验证与可解释结果 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 转让与撤销的保证边界 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 内核转换 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
-| 有条件收敛 | 压缩／删除重复 | [../specification/core-v0.2.md](../specification/core-v0.2.md) | 收敛公式与保证表由 Core 维护；保留全部重要前提 | normative（Core 草案） |
+| 有条件收敛 | 压缩／删除重复 | [../specification/core.md](../specification/core.md) | 收敛公式与保证表由 Core 维护；保留全部重要前提 | normative（Core 草案） |
 | 发行方退出与链迁移 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 密钥权限与退出 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 迁移与停摆 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
@@ -40,7 +40,7 @@
 | 成就与特殊内容 | 压缩／迁移 | [../research/player-services.md](../research/player-services.md) | 字段示例及服务细则移至研究；产品承诺继续引用 Core-next | proposed／research |
 | 商业适配与退款 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 交易服务与许可权利 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
-| 首购退款与转让资格 | 压缩／删除重复 | [../specification/commerce-adapter-v0.1.md](../specification/commerce-adapter-v0.1.md) | 退款异常和时序不在白皮书重复；保留互斥动机和 Owner 边界 | normative（Commerce 草案） |
+| 首购退款与转让资格 | 压缩／删除重复 | [../specification/commerce.md](../specification/commerce.md) | 退款异常和时序不在白皮书重复；保留互斥动机和 Owner 边界 | normative（Commerce 草案） |
 | 二级交易的结算保护 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 销售分成与赠与 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 首购赠礼 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
@@ -58,10 +58,10 @@
 | 转售对开发者净收益的影响 | 压缩／迁移 | [../research/economics.md](../research/economics.md) | 全部经济公式、数值演算和分析假设迁移；正文保留经济逻辑 | research |
 | 验证结果与实施路线 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 已完成的模型证据 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
-| 部署前的门槛 | 压缩／删除重复 | [../specification/conformance/commerce-marketplace-plan.md](../specification/conformance/commerce-marketplace-plan.md) | 操作门槛集中至已有实施及验收计划；正文保留证据层级 | implementation |
-| 后续阶段 | 压缩／删除重复 | [../specification/mvp-scope.md](../specification/mvp-scope.md) | 压缩实施重复；范围、原子交割与外部验证由 MVP 维护 | implementation／research（解释性） |
-| 社区与采用路径 | 压缩／删除重复 | [../specification/conformance/commerce-marketplace-plan.md](../specification/conformance/commerce-marketplace-plan.md) | 正文保留社区优先顺序；删除重复试点观察表，指标由 Conformance 维护 | implementation／research（解释性） |
-| 协议身份、实现与兼容性声明 | 压缩／删除重复 | [../NAMING.md](../NAMING.md) | 压缩规范复述；身份、声明及独立链精确定义由 NAMING 维护 | normative（正式生效） |
+| 部署前的门槛 | 压缩／删除重复 | [../implementation/commerce-marketplace-plan.md](../implementation/commerce-marketplace-plan.md) | 操作门槛集中至已有实施及验收计划；正文保留证据层级 | implementation |
+| 后续阶段 | 压缩／删除重复 | [../implementation/mvp.md](../implementation/mvp.md) | 压缩实施重复；范围、原子交割与外部验证由 MVP 维护 | implementation／research（解释性） |
+| 社区与采用路径 | 压缩／删除重复 | [../implementation/commerce-marketplace-plan.md](../implementation/commerce-marketplace-plan.md) | 正文保留社区优先顺序；删除重复试点观察表，指标由 Conformance 维护 | implementation／research（解释性） |
+| 协议身份、实现与兼容性声明 | 压缩／删除重复 | [Naming 1.0](../specification/naming.md) | 压缩规范复述；身份、声明及独立链精确定义由 Naming 维护 | normative（正式生效） |
 | 许可与采用条件 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 结论 | 保留／补链接 | [open-game-ownership-protocol-whitepaper.md](open-game-ownership-protocol-whitepaper.md) | 保留公众阅读所需的理由、边界及高层流程；精确规则由文档地图中的组件来源维护 | research（解释性） |
 | 附录 配套材料与复核路径 | 压缩／删除重复 | [../DOCUMENTATION_MAP.md](../DOCUMENTATION_MAP.md) | 将纯路径列表改为可点击的分层入口，完整清单由地图维护 | historical／Operational |

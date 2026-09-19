@@ -16,7 +16,7 @@ not an OGO certification. Identify the specification version, component,
 deployment, and supported capabilities, and provide verifiable evidence for the
 claim. A game, wallet, or marketplace speaks for its own scope; support for one
 payment channel does not establish support for every channel. See the
-[Marketplace Profile](specification/marketplace-profile-v0.1.md) for transaction
+[Marketplace Profile](specification/marketplace.md) for transaction
 protection requirements. Features still described as future work are not
 implemented merely because their design appears in this repository.
 
@@ -40,7 +40,7 @@ node or another client on the same network does not by itself create such a chai
 An incompatible derived protocol must use an independent protocol name. It may
 truthfully state its origin and compatibility with specific OGOP components.
 All naming and compatibility claims must satisfy the effective
-[Naming, Versioning and Compatibility Declaration Specification](NAMING.md),
+[Naming, Versioning and Compatibility Declaration Specification](specification/naming.md),
 including scope, evidence, limitations, and updates when conformance changes.
 
 ## Restricted use

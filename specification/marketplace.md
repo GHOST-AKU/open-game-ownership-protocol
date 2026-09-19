@@ -1,41 +1,10 @@
----
-{
-  "ogop": {
-    "document_id": "OGOP-PROFILE-MARKETPLACE-0001",
-    "component": "Marketplace",
-    "version": "0.1-draft.4",
-    "status": "Draft",
-    "date": "2026-09-16",
-    "maintainer": "Open Gaming Oasis (OGO)",
-    "supersedes": [],
-    "dependencies": [
-      {
-        "document_id": "OGOP-SPEC-COMMERCE-0001",
-        "version": "0.1-draft.5",
-        "scope": "Fee and settlement rules"
-      },
-      {
-        "document_id": "OGOP-SPEC-CORE-0001",
-        "version": "0.2-draft.1",
-        "scope": "Core authority boundary"
-      }
-    ],
-    "role": "candidate-normative",
-    "classification": "normative/candidate specification",
-    "conformance_target": "Marketplace settlement protection"
-  }
-}
----
-
 # OGOP Marketplace Profile v0.1
 
 文档 ID：`OGOP-PROFILE-MARKETPLACE-0001`。版本：`0.1-draft.4`。日期：2026-09-15。
 
-状态：二级市场设计草案；结算最低保护、三类转移和赠与方向已确认，精确接口仍待实现，尚无生产合约或支付集成结果。本文件复用 [Commerce Adapter Specification](commerce-adapter-v0.1.md) 的订单、对账、收费与首购历史规则。
+状态：二级市场设计草案；结算最低保护、三类转移和赠与方向已确认，精确接口仍待实现，尚无生产合约或支付集成结果。本文件复用 [Commerce Adapter Specification](commerce.md) 的订单、对账、收费与首购历史规则。
 
-2026-09-16 元数据补充不改下列 2026-09-15 的正文版本或条款；依赖快照使用仅纠正算例的 Commerce draft.5。
-
-本版为编辑修订：保留前版条款，增加分节、解释性核验表和未决索引。未增加字段、权限、收费参数或兼容等级。阅读顺序与版本记录见[规范入口](README.md)；权威性见[文档地图](../DOCUMENTATION_MAP.md)，名称声明见 [NAMING 1.0](../NAMING.md)。
+本版为编辑修订：保留前版条款，增加分节、解释性核验表和未决索引。未增加字段、权限、收费参数或兼容等级。[文档地图](../DOCUMENTATION_MAP.md)说明文书关系；名称与兼容性声明见 [Naming 1.0](naming.md)。
 
 ## 1. 目标与兼容范围
 
@@ -43,7 +12,7 @@ Secondary Settlement Protection 保障约定资金与 License 交付正确对应
 
 经营二级交易并声明 `OGOP Compatible` 的市场须至少满足结算保护，公开所用 Core、ChainProfile、Marketplace Profile 版本、支持的支付资产／渠道及可复核证据。允许自行声明并接受市场监督，不以 OGO 上线审批为前提；声明限于实际验证的部署和流程，单一已支持渠道也可作限定声明。游戏和钱包按自己的角色声明兼容，无需成为支付处理商。声明格式、公开测试和不符合项复核工具由规范及开源实现逐步完善。
 
-Core 不接入支付处理服务或一般售后冻结接口。参考部署需要可组合执行、结果可验证的转移路径；收费组合在外层执行，有限赠与回收的权限和运行关系则须由[后续 Core 扩展](core-next-requirements.md)明确。仅支持 Core v0.2 的实现不能据此声称已执行首购条件、强制分成或赠与期限制。
+Core 不接入支付处理服务或一般售后冻结接口。参考部署需要可组合执行、结果可验证的转移路径；收费组合在外层执行，有限赠与回收的权限和运行关系仍在[后续 Core 提案](../proposals/core-next.md)中讨论。仅支持 Core v0.2 的实现不能据此声称已执行首购条件、强制分成或赠与期限制。
 
 ## 2. 最低结算保证
 
@@ -197,11 +166,11 @@ SETTLED 关闭本次 ordinary secondary settlement refund（普通结算失败�
 
 ## 8. 实施范围
 
-下一阶段先完成 [验证型 MVP](mvp-scope.md)：单链、单一测试资产的真实签名与原子交割，包含可核验资金、许可结果、旧离线凭证边界和商店退出后独立验证。随后进入公开测试网及外部体验。第一款游戏的真实销售、转移和结算仍为后续目标，测试币演示不计作真实销售闭环。稳定币和 PayPal、Stripe 等第三方渠道可以分批实现；每个渠道均须落实本 profile 的实际支付保障和失败演练，列入范围不等于已接入或获支付商批准。外部法币渠道不纳入首个原子 MVP。
+下一阶段先完成 [验证型 MVP](../implementation/mvp.md)：单链、单一测试资产的真实签名与原子交割，包含可核验资金、许可结果、旧离线凭证边界和商店退出后独立验证。随后进入公开测试网及外部体验。第一款游戏的真实销售、转移和结算仍为后续目标，测试币演示不计作真实销售闭环。稳定币和 PayPal、Stripe 等第三方渠道可以分批实现；每个渠道均须落实本 profile 的实际支付保障和失败演练，列入范围不等于已接入或获支付商批准。外部法币渠道不纳入首个原子 MVP。
 
 钱包与市场界面、支付适配器、执行服务和托管账本由第三方及开源开发者完成。家庭管理、完整玩家身份或全支付渠道覆盖不作为首个闭环的前置条件；凡是对外宣称支持的赠与与豁免能力，仍须完成相应权限验证。
 
-完整试点路线、指标、Core 缺口及测试列表见[实施与验收计划](conformance/commerce-marketplace-plan.md)。
+完整试点路线、指标、Core 缺口及测试列表见[实施与验收计划](../implementation/commerce-marketplace-plan.md)。
 
 ## 9. 接口审阅边界与版本记录
 
@@ -209,7 +178,7 @@ SETTLED 关闭本次 ordinary secondary settlement refund（普通结算失败�
 
 本 profile 已给出最低保护和终态含义，但不是完整 API。订单／签名编码、链最终性映射、资产支持、资金保障部署和错误处理需要对应实现及证据；§7.3 的赠与路径与 §7.1 的组合销售、附着内容及退货费用映射也仍待明确。这里不以新增伪代码或占位字段代替这些决定。
 
-审阅时按三个入口核对：许可权限进入 [Core-next](core-next-requirements.md)，金额和首购历史进入 [Commerce](commerce-adapter-v0.1.md)，交易状态与交割责任回到本文 §2–6。支持范围由实现公开声明，具体名称与证据要求使用 [NAMING](../NAMING.md)。[验收索引](conformance/requirements-traceability.md)连接现有 MP／CF 场景；索引中的计划不表示执行通过。
+审阅时按三个入口核对：许可权限进入 [Core-next 提案](../proposals/core-next.md)，金额和首购历史进入 [Commerce](commerce.md)，交易状态与交割责任回到本文 §2–6。支持范围由实现公开声明，具体名称与证据要求使用 [Naming](naming.md)。计划中的 MP／CF 场景见[实施与验收计划](../implementation/commerce-marketplace-plan.md)；计划不表示执行通过。
 
 ### 9.2 修订记录
 

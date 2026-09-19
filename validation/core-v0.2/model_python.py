@@ -154,6 +154,8 @@ def transition(x):
     elif op in ("burn", "migrate"):
         if op == "migrate" and not x["migration_supported"]:
             return fail("UNSUPPORTED_MIGRATION")
+        if op == "migrate" and not x.get("target"):
+            return fail("MALFORMED")
         s["status"] = "BURNED" if op == "burn" else "MIGRATED"
         s["oe"] += 1
         s["ae"] += 1

@@ -1,47 +1,16 @@
----
-{
-  "ogop": {
-    "document_id": "OGOP-SPEC-CORE-NEXT-0001",
-    "component": "Core-next requirements",
-    "version": "0.1-draft.4",
-    "status": "Draft",
-    "date": "2026-09-16",
-    "maintainer": "Open Gaming Oasis (OGO)",
-    "supersedes": [
-      "0.1-draft.3"
-    ],
-    "dependencies": [
-      {
-        "document_id": "OGOP-SPEC-CORE-0001",
-        "version": "0.2-draft.1",
-        "scope": "Existing baseline"
-      },
-      {
-        "document_id": "OGOP-SPEC-COMMERCE-0001",
-        "version": "0.1-draft.5",
-        "scope": "Accepted commerce boundaries"
-      }
-    ],
-    "role": "proposed-informative",
-    "classification": "proposed next-version requirements",
-    "conformance_target": null
-  }
-}
----
-
 # OGOP 后续 Core 与产品规则扩展要求
 
 文档 ID：`OGOP-SPEC-CORE-NEXT-0001`。版本：`0.1-draft.4`。日期：2026-09-16。
 
-状态：已确认设计方向的规范化需求，不是完整 Core 新版本、wire profile 或实现。现有 [Core v0.2](core-v0.2.md) 与 107 个案例保持原义。本文件区分已定权限、工程映射和待决事项，避免把商业页面上的承诺当成已实现的底层限制。
+状态：提案。本文记录已确认方向、参考方案和待决事项，但不是正式 Core 新版本、wire profile 或实现。现有 [Core v0.2](../specification/core.md) 与 112 个案例保持原义；新增的 5 个案例仅补充既有 Core 边界覆盖。
 
-本版明确隔离已接受未来要求、条件化参考方案和未决事项；权限方向不变。最小销售子集另由 [MVP Transfer Profile](mvp-transfer-profile-v0.1.md) 承接，不升级本文件为当前 Core。阅读顺序与版本记录见[规范入口](README.md)；权威性见[文档地图](../DOCUMENTATION_MAP.md)，名称声明见 [NAMING 1.0](../NAMING.md)。
+本版明确隔离已接受未来要求、条件化参考方案和未决事项；权限方向不变。Issue #6 曾提出的独立 MVP Transfer Profile 未被采纳为正式组件，不在本文中另设一份协议。名称与兼容性声明见 [Naming 1.0](../specification/naming.md)。
 
 ## 阅读与采纳边界
 
 本文件有三种不同成熟度的内容：§2–4 主文的已接受未来要求、§4.1–4.2 的非规范参考方案、§5 的未决事项。下面的明确分区分别适用，全文不产生当前 Core v0.2 符合性要求。目录细分不把参考方案升级为冻结标准。拟采用扩展的实现者先核对权限方向，再补齐 §5 的对应设计；现有 Core v0.2 的模型结果不能填补这些缺口。
 
-尤其需要区分两种赠礼：这里的二级赠与以接受事件开始三至十四天条件期；[Commerce §6](commerce-adapter-v0.1.md#6-首购赠礼)的首购赠礼以付款订单为起点组织，三十天未接受退出的精确起算尚未决定。二者的期限、控制关系和退回问题不能互相代填。
+尤其需要区分两种赠礼：这里的二级赠与以接受事件开始三至十四天条件期；[Commerce §6](../specification/commerce.md#6-首购赠礼)的首购赠礼以付款订单为起点组织，三十天未接受退出的精确起算尚未决定。二者的期限、控制关系和退回问题不能互相代填。
 
 ## 1. 分工与版本适用
 
@@ -160,10 +129,10 @@
 | 赠礼接受与注销竞态 | 新版本须保证二者唯一终局，不能事后注销已经取得普通权利的下游许可 |
 | 赠与收回、期满、设备登记竞态 | 第 4.1 节提出执行时间小于截止时刻才可回收、期满凭新状态转换的规则；登记与运行的竞态、消息字节及具体 profile 待实现验证 |
 | 附着内容随许可转售 | 皮肤等不拆成可交易 token；是否随转、留原玩家或另行处置尚未决定 |
-| 收费／额度校验与底层组合 | 单链销售的最小语义映射见 [MVP Transfer Profile](mvp-transfer-profile-v0.1.md)；其精确编码与实现属 #3。赠与／豁免、托管内部账本仍未解决 |
-| 收费 profile 的剩余范围 | 实际首购 B、授权报价及支付核验、S 内分成、整数与舍入已由 DEC-0028 及 [Commerce §5](commerce-adapter-v0.1.md#53-首购基数计算与分配)确定；待定的是通用 f 上限、跨币种／跨资产 B、复杂捆绑分配和赠与费上限，另需可执行向量。运行不依赖实时价格 |
+| 收费／额度校验与底层组合 | 单链销售的底层语义、精确编码与实现仍属 #3；赠与／豁免、托管内部账本仍未解决 |
+| 收费 profile 的剩余范围 | 实际首购 B、授权报价及支付核验、S 内分成、整数与舍入已由 DEC-0028 及 [Commerce §5](../specification/commerce.md#53-首购基数计算与分配)确定；待定的是通用 f 上限、跨币种／跨资产 B、复杂捆绑分配和赠与费上限，另需可执行向量。运行不依赖实时价格 |
 
-以上不阻止文档记录已定方向，但在对应设计、合约与测试完成前，不得声明具备这些新能力。验收见[商业与市场计划](conformance/commerce-marketplace-plan.md)。
+以上不阻止文档记录已定方向，但在对应设计、合约与测试完成前，不得声明具备这些新能力。验收见[商业与市场计划](../implementation/commerce-marketplace-plan.md)。
 
 ## 6. 版本记录与验收入口
 
@@ -173,4 +142,4 @@
 | 0.1-draft.3 | 2026-09-15 | 编辑修订；保留 draft.2 条款，细分转移与运行章节，增加成熟度说明和观察结果索引；不选择签名字节或新鲜度参数 |
 | 0.1-draft.2 | 2026-09-11 | 记录已接受方向及赠与运行参考方案；2026-09-15 的 Issue #5 编辑另纠正 §5 中已经由 DEC-0028 决定的事项状态 |
 
-本文件没有独立的已执行向量集。待实现任务见[商业验收计划](conformance/commerce-marketplace-plan.md)，逐项对应和证据缺口见[验收索引](conformance/requirements-traceability.md)。Core v0.2 与既有 107 个模型案例保留原版本和原义。
+本文件没有独立的已执行向量集。待实现任务见[商业验收计划](../implementation/commerce-marketplace-plan.md)。Core v0.2 与现有 112 个模型案例保留原版本和原义。

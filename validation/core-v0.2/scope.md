@@ -1,10 +1,10 @@
-# OGOP Core semantic model validation
+# OGOP Core v0.2 语义模型验证说明
 
-Core v0.2 语义模型验证。目录名 `conformance` 和运行器 `run_conformance.py` 为保留的历史路径，不表示完整 Protocol Conformance Suite。
+此目录验证 [Core v0.2](../../specification/core.md) 的 P0 信任／状态模型。它不是完整 Protocol Conformance Suite，也不是 SDK、合约、启动器或网络服务。
 
-此目录验证 [Core v0.2](../core-v0.2.md) 的 P0 信任/状态模型；文件职责与状态见[文档地图](../../DOCUMENTATION_MAP.md)。它不是 SDK、合约、启动器或网络服务。
+当前集合含 112 个显式预期案例：保留原 107 个案例，并增加 5 个管理操作与迁移目标边界案例；35 个预期接受，77 个预期拒绝。
 
-[商业与市场实施及验收计划](commerce-marketplace-plan.md)列出后续首购资格、二级结算、收费、赠与、豁免及产品规则的待实现任务；[Core 扩展要求](../core-next-requirements.md)说明权限差异。它们不属于当前向量，也不构成新增通过结果。
+[商业与市场实施及验收计划](../../implementation/commerce-marketplace-plan.md)列出后续首购资格、二级结算、收费、赠与、豁免及产品规则的待实现任务；[Core-next 提案](../../proposals/core-next.md)说明尚未进入当前 Core 的权限差异。它们不属于当前向量，也不构成新增通过结果。
 
 ## 文件
 
@@ -12,8 +12,8 @@ Core v0.2 语义模型验证。目录名 `conformance` 和运行器 `run_conform
 - `model_javascript.mjs`：使用判定表和状态 reducer 的 JavaScript 模型。
 - `build_vectors.py`：用人工指定的状态及预期展开测试输入，不调用上述模型。
 - `vectors.json`：完整输入与预期，供其他实现直接使用。
-- `run_conformance.py`：比对两个模型的完整输出与预期，生成 `REPORT.md`。
-- `REPORT.md`：实际运行结果、文件摘要和验证范围。
+- `run_validation.py`：比对两个模型的完整输出与预期，生成 `report.md`。
+- `report.md`：实际运行结果、文件摘要和验证范围。
 
 两个模型没有共享判定代码；它们由同一作者起草，不能称为两个独立团队的实现或安全评审。所有输入都是固定事实，不连接真实网络、不操作用户资产。
 
@@ -58,8 +58,8 @@ Core v0.2 语义模型验证。目录名 `conformance` 和运行器 `run_conform
 在仓库根目录使用 PowerShell 7：
 
 ```powershell
-& 'C:/ProgramData/Anaconda3/python.exe' specification/conformance/build_vectors.py
-& 'C:/ProgramData/Anaconda3/python.exe' specification/conformance/run_conformance.py
+& 'C:/ProgramData/Anaconda3/python.exe' validation/core-v0.2/build_vectors.py
+& 'C:/ProgramData/Anaconda3/python.exe' validation/core-v0.2/run_validation.py
 ```
 
 需要 Python 3.9+ 和支持 structuredClone 的 Node.js。运行只读模型/向量并写报告；不安装依赖、不发网络请求。

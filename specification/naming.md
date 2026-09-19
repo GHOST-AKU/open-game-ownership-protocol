@@ -1,30 +1,10 @@
----
-{
-  "ogop": {
-    "document_id": "OGOP-SPEC-NAMING-0001",
-    "component": "Naming",
-    "version": "1.0",
-    "status": "Final",
-    "date": "2026-09-16",
-    "maintainer": "Open Gaming Oasis (OGO)",
-    "supersedes": [],
-    "dependencies": [],
-    "role": "normative",
-    "classification": "normative/candidate specification",
-    "conformance_target": "Naming and compatibility disclosures"
-  }
-}
----
-
 # OGOP 命名、版本与兼容性声明规范
 
 版本：1.0。状态：正式生效。生效日期：2026-09-14。
 
 本规范是 OGOP 的规范性组成部分，适用于协议名称、实现与发行版名称、版本标识、兼容性声明及独立链身份。本文中的“必须”“不得”为强制要求，“可以”为允许行为。本文版本仅标识本规范，不代表 OGOP 协议、Core 或实现升级。
 
-编辑导航（2026-09-15）：本文仍为 1.0 生效规范，以下条款未改；与其他规范的职责边界见[文档地图](DOCUMENTATION_MAP.md)。
-
-元数据补充（2026-09-16）：文档 ID `OGOP-SPEC-NAMING-0001`；Maintained by Open Gaming Oasis (OGO)。生效日仍为 2026-09-14，1.0 条款未改。
+文档 ID：`OGOP-SPEC-NAMING-0001`。维护者：Open Gaming Oasis（OGO）。与其他文书的关系见[文档地图](../DOCUMENTATION_MAP.md)。
 
 ## 1. 协议与实现身份
 
@@ -79,7 +59,7 @@ OGOP by ExampleCorp <实现版本>
 
 ## 5. 名称使用与技术要求的边界
 
-代码和文档的使用许可，与名称、Logo、认证标识的使用规则分别适用，具体见 [仓库许可](LICENSE.md)与[品牌使用说明](TRADEMARKS.md)。本规范不授予认证标识或 OGO Logo 使用许可。
+代码和文档的使用许可，与名称、Logo、认证标识的使用规则分别适用，具体见 [仓库许可](../LICENSE.md)与[品牌使用说明](../TRADEMARKS.md)。本规范不授予认证标识或 OGO Logo 使用许可。
 
 本规范确立身份与声明义务，不通过名称隐含新增迁移、导入导出、序列化或 Core 状态转换要求。这些能力按声明所依据的技术规范判定；已生效的兼容要求不因本文未重复列出而失效。
 

@@ -4,7 +4,7 @@ OGOP is currently a small research and specification repository. Keep changes
 focused on the existing videogame ownership protocol scope and preserve the
 protocol identity: **Open Game Ownership Protocol (OGOP)**. **OGOP by OGO**
 identifies OGO's implementation and distribution. Follow the effective
-[naming, versioning, and compatibility declaration specification](NAMING.md).
+[naming, versioning, and compatibility declaration specification](specification/naming.md).
 
 ## Before submitting a change
 
@@ -35,6 +35,6 @@ You may describe a project as implementing or being compatible with a named OGOP
 version when the statement is accurate and can be supported by the published
 specification or conformance evidence. Such a description does not imply OGO
 certification, endorsement, or permission to use the logo. See
-[`TRADEMARKS.md`](TRADEMARKS.md). Claims must also satisfy [NAMING.md](NAMING.md),
+[`TRADEMARKS.md`](TRADEMARKS.md). Claims must also satisfy [NAMING.md](specification/naming.md),
 including explicit implementation and specification versions, scope, evidence,
 limitations, and independent-chain identity.

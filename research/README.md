@@ -13,4 +13,4 @@
 | [外部评审原文](peer-reviews/2026-09-04-external-peer-review-original.md) | 历史评审及旧名，编辑不改变其原始结论 |
 | [文献库](../whitepaper/references.bib)及[来源用途](../whitepaper/sources.md) | 所有引用键的来源、版本和用途；保留已记录的访问日期 |
 
-收费判定以 [Commerce](../specification/commerce-adapter-v0.1.md)为准，产品与未来权限以 [Core-next](../specification/core-next-requirements.md)区分已定方向和待决事项。发现实质冲突，按[文档地图](../DOCUMENTATION_MAP.md)处理。
+收费判定以 [Commerce](../specification/commerce.md)为准，产品与未来权限以 [Core-next](../proposals/core-next.md)区分已定方向和待决事项。发现实质冲突，按[文档地图](../DOCUMENTATION_MAP.md)处理。

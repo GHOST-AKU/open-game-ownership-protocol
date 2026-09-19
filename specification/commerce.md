@@ -1,36 +1,10 @@
----
-{
-  "ogop": {
-    "document_id": "OGOP-SPEC-COMMERCE-0001",
-    "component": "Commerce",
-    "version": "0.1-draft.5",
-    "status": "Draft",
-    "date": "2026-09-16",
-    "maintainer": "Open Gaming Oasis (OGO)",
-    "supersedes": [
-      "0.1-draft.4"
-    ],
-    "dependencies": [
-      {
-        "document_id": "OGOP-SPEC-CORE-0001",
-        "version": "0.2-draft.1",
-        "scope": "Core authority boundary; no reinterpretation"
-      }
-    ],
-    "role": "candidate-normative",
-    "classification": "normative/candidate specification",
-    "conformance_target": "Commerce candidate rules"
-  }
-}
----
-
 # OGOP Commerce Adapter Specification v0.1
 
 文档 ID：`OGOP-SPEC-COMMERCE-0001`。版本：`0.1-draft.5`。日期：2026-09-16。
 
 状态：商业规则的版本化设计草案。已接受的首购、收费和分成原则在本文承接；工程映射仍待编码和验证。“须”表示本草案范围内的要求，不表示每项工程选择均已作为协议决策批准，也不表示生产 API、合同或 Core v0.2 扩展已经交付。
 
-本版纠正 §5.3.4 的最小单位算例歧义（Issue #6），不改变 DEC-0028 的公式、费率或政策；补充统一元数据。阅读顺序与版本记录见[规范入口](README.md)；权威性见[文档地图](../DOCUMENTATION_MAP.md)，名称声明见 [NAMING 1.0](../NAMING.md)。
+本版纠正 §5.3.4 的最小单位算例歧义（Issue #6），不改变 DEC-0028 的公式、费率或政策。[文档地图](../DOCUMENTATION_MAP.md)说明文书关系；名称与兼容性声明见 [Naming 1.0](naming.md)。
 
 **阅读方法。** §2 定义普通首购退款及转让资格；§3–4 说明资金事实与许可权限的分离；§5 是费用与首购基数的判定入口；§6 独立处理首购赠礼。§8 汇总尚未固定的参数和映射。解释表用于核对正文，不是新状态、字段或错误码。
 
@@ -39,10 +13,10 @@
 | 层次 | 本次职责 | 版本边界 |
 |---|---|---|
 | Whitepaper | 说明首购、结算、可选售后的关系及参与方价值 | 解释性文本 |
-| Core Specification | Owner 权限、Transfer、Burn/Redeem、设备授权、迁移 | v0.2 保持原义；首购条件、三类转移与有限赠与回收见[后续扩展要求](core-next-requirements.md) |
+| Core Specification | Owner 权限、Transfer、Burn/Redeem、设备授权、迁移 | v0.2 保持原义；尚未进入当前 Core 的扩展见[后续提案](../proposals/core-next.md) |
 | Commerce Adapter Specification | 原订单、普通首购退款、首购赠礼、收费与额度、资金履行和对账 | 本草案 |
-| Marketplace Profile | 二级交易结算最低保证、支付参考流程、可选退货 | [市场草案](marketplace-profile-v0.1.md)复用本文件的资金规则 |
-| Issue／roadmap 与 conformance | 接口缺口、试点顺序、待实现的验收条件 | [实施与验收计划](conformance/commerce-marketplace-plan.md) |
+| Marketplace Profile | 二级交易结算最低保证、支付参考流程、可选退货 | [市场草案](marketplace.md)复用本文件的资金规则 |
+| 实施计划 | 接口缺口、试点顺序、待实现的验收条件 | [实施与验收计划](../implementation/commerce-marketplace-plan.md) |
 
 **Primary Refund** 是原始玩家与发行商／首购商店之间的普通首购退款流程。**Secondary Settlement Protection** 是买家与当前 License Owner／市场之间的交易履行保护。**Secondary Return Policy** 是成交完成后的可选退货安排。后两者均不继承原订单的普通首购退款资格。
 
@@ -114,7 +88,7 @@ AND 不存在有效的 Owner 退款处理中限制
 
 本草案不新增 Core 原子支付接口。部署型 ChainProfile 须提供可组合、失败可判定的 Transfer 映射，具体市场合约在外层组合资金与许可操作。若某个部署无法将两腿置于同一事务，就只能声明经验证的非原子模式，不能冒充原子参考流程。
 
-次级交易的状态闭合、资金保障、可选退货和披露要求以 [Marketplace Profile](marketplace-profile-v0.1.md) 为准。完整字段编码、支付渠道映射、真实托管安排及兼容性测试的发布是后续实施工作。
+次级交易的状态闭合、资金保障、可选退货和披露要求以 [Marketplace Profile](marketplace.md) 为准。完整字段编码、支付渠道映射、真实托管安排及兼容性测试的发布是后续实施工作。
 
 ## 5. 分成、赠与费与钱包豁免
 
@@ -223,7 +197,7 @@ D = min(K, max(P, L))
 
 <!-- /arithmetic:display -->
 
-最后一行与 CF-03 同为 S=1 个最小单位；CF-01 使用上面的 B=100 最小单位整数表。展示表另以 B=10000 计算，不能把展示分成 0.50 写成最小单位分成 0.5。全部演算由[整数回归](validation/commerce-arithmetic.json)及检查工具校验；这不是完整 Commerce 合约验证。
+最后一行与 CF-03 同为 S=1 个最小单位；CF-01 使用上面的 B=100 最小单位整数表。展示表另以 B=10000 计算，不能把展示分成 0.50 写成最小单位分成 0.5。这些表是公式演算，不是 Commerce 合约验证。
 
 #### 5.3.5 买卖双方收支与服务费
 
@@ -288,13 +262,13 @@ D = min(K, max(P, L))
 | §5.2 | 钱包额度、销售不得豁免、恢复／迁移消耗与 Gas 归属 | 发放参数、代付／多步归属、托管映射及额度不足时恢复／迁移路径 |
 | §6 | 同一付款／赠礼人、指定受赠人及未接受自动退出 | 三十天起算、接受与注销竞态、主动退回含义、保管／铸造时点 |
 
-本表列出缺口，不替代其责任章节，也不把尚未选择的参数填成默认值。章节与既有验收场景的对应见[验收索引](conformance/requirements-traceability.md)。
+本表列出缺口，不替代其责任章节，也不把尚未选择的参数填成默认值。计划中的验收场景另见[实施与验收计划](../implementation/commerce-marketplace-plan.md)；计划不表示已经执行通过。
 
 ## 9. 版本记录
 
 | 版本 | 日期 | 修订性质 |
 |---|---|---|
-| 0.1-draft.5 | 2026-09-16 | 最小单位算例纠错；CF-01 与 CF-03 统一；公式及经济政策不变；统一元数据 |
+| 0.1-draft.5 | 2026-09-16 | 最小单位算例纠错；CF-01 与 CF-03 统一；公式及经济政策不变 |
 | 0.1-draft.4 | 2026-09-15 | 编辑修订；保留 draft.3 正文条款，拆分费用章节，补充单位演算、授权／结果核验及未决索引；没有新增协议决策 |
 | 0.1-draft.3 | 2026-09-14 | 纳入 DEC-0028 的实际首购报价／B 核验及足额待领取判据；相关实施范围由 DEC-0029 和 MVP 文档管理 |
 

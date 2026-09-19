@@ -1,10 +1,8 @@
 # OGOP by OGO 验证型 MVP 范围
 
-日期：2026-09-14。状态：已批准的实施范围，尚未实现。本文不是实现发行版，也不修改 Core v0.2。依据：DEC-0028／0029、[Commerce](commerce-adapter-v0.1.md)、[Marketplace](marketplace-profile-v0.1.md)、[命名规范 1.0](../NAMING.md)。
+日期：2026-09-14。状态：已批准的实施范围，尚未实现。本文不是规范组件或实现发行版，也不修改 Core v0.2。依据：DEC-0028／0029、[Commerce](../specification/commerce.md)、[Marketplace](../specification/marketplace.md)、[Naming 1.0](../specification/naming.md)。
 
-文档维护（2026-09-15）：角色与冲突规则见[文档地图](../DOCUMENTATION_MAP.md)；名称及兼容声明见 [NAMING 1.0](../NAMING.md)。本轮仅编辑说明、状态与链接，保留所载技术版本和已接受语义。
-
-当前规范映射（2026-09-16）：[MVP Transfer Profile 0.1-draft.1](mvp-transfer-profile-v0.1.md) 提供销售入口、首购记录和双 epoch 的最小语义映射；实际签名编码、合约、游戏及验证仍属 #3。本文身份始终是 implementation／批准实施范围，不是协议组件。
+实际签名编码、合约、游戏及验证仍属 #3。Issue #6 曾提出的独立 MVP Transfer Profile 未被采纳为正式组件；实施不能把未批准的映射写成既成协议。
 
 ## 目标与范围
 

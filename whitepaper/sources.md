@@ -4,7 +4,7 @@ v0.1 来源访问日期为 2026-09-03；v0.2 增补材料核对日期为 2026-09
 
 ## v0.2 增补与核验范围
 
-- 当前技术基线为 [Core v0.2](../specification/core-v0.2.md)，验证边界见 [双模型报告](../specification/conformance/REPORT.md)。本次是文稿整合，未新增生产协议验证。
+- 当前技术基线为 [Core v0.2](../specification/core.md)，验证边界见 [双模型报告](../validation/core-v0.2/report.md)。本次是文稿整合，未新增生产协议验证。
 - Valist、Madine 等、ERC-4907／5643 与 FlexNet BORROW 的精确源码版本和材料范围见 [P1 来源记录 T01–T11](../research/p1-2026-09-06/sources.md)。未运行这些项目的实验或进行穷尽新颖性检索。
 - 美国法典、Nintendo、Tom Kabinet、法国 Valve/UFC、2011/83 与 2023/2673 修正、CFPB 的定位见同一记录 L01–L11；2019/770、UsedSoft、Vernor 和 ReDigi 也在该研究中重新核对。
 - 法律分析采用已读的 2022 合并文本及 2023/2673 修正原文，未声称核验完整的 2026 各国实施法。
