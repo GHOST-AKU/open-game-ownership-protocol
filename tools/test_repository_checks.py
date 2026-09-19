@@ -1,8 +1,12 @@
 import unittest
 from pathlib import Path
 
-from check_docs import commerce_arithmetic_errors
-from release_manifest import source_metadata
+if __package__:
+    from .check_docs import commerce_arithmetic_errors
+    from .release_manifest import source_metadata
+else:
+    from check_docs import commerce_arithmetic_errors
+    from release_manifest import source_metadata
 
 
 ROOT = Path(__file__).resolve().parents[1]
