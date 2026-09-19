@@ -99,7 +99,7 @@ const reducers = {
     s.ae++;
   },
   transfer(s,x) {
-    if(!x.recipient) return 'UNAUTHORIZED';
+    if(!x.recipient) return 'MALFORMED';
     s.owner=x.recipient; s.oe++; s.ae++;
     s.slots=s.slots.map(()=>({generation:0,grant:null,reuse:0}));
   },

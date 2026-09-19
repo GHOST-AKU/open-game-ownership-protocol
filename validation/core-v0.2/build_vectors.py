@@ -252,7 +252,7 @@ add("cloned-device-key-counterexample", x, {"result": "ACCEPT", "body": body},
 # v0.2 validation addendum: keep the original 107 vectors byte-for-byte and in order,
 # then append the five approved boundary cases.
 x = cp(manage); x["recipient"] = ""
-reject("transfer-empty-recipient", x, "UNAUTHORIZED", "Transfer cannot target an empty recipient.")
+reject("transfer-empty-recipient", x, "MALFORMED", "Transfer cannot target an empty recipient.")
 x = cp(manage); x.update(op="revoke", nonce=1)
 reject("revoke-nonce", x, "NONCE_MISMATCH", "RevokeAll cannot bypass the management nonce.")
 x = cp(ex); x["authorized"] = False

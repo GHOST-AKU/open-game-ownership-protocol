@@ -145,7 +145,7 @@ def transition(x):
         s["ae"] += 1
     elif op == "transfer":
         if not x["recipient"]:
-            return fail("UNAUTHORIZED")
+            return fail("MALFORMED")
         s["owner"] = x["recipient"]
         s["oe"] += 1
         s["ae"] += 1

@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import platform
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -27,6 +28,16 @@ def git(*args):
 
 def inputs():
     return {path: digest(path) for path in INPUTS}
+
+def source_metadata():
+    source=(ROOT/(STEM+'.md')).read_text(encoding='utf-8')
+    values={}
+    for key,field in [('date','editorial_date'),('version','display_version')]:
+        match=re.search(r'^'+key+r':\s*"([^"]+)"\s*$',source,re.M)
+        if not match:
+            raise ValueError('Missing whitepaper front-matter field: '+key)
+        values[field]=match.group(1)
+    return values
 
 def verify_source(commit, hashes):
     for path, value in hashes.items():
@@ -59,9 +70,10 @@ def main():
         return
     pending = json.loads(PENDING.read_text(encoding='utf-8'))
     assert pending == {'commit': commit, 'hashes': hashes}, 'Source changed during build'
+    metadata=source_metadata()
     data = {
         'document': 'OGOP whitepaper', 'version': 'v0.3', 'status': 'review draft',
-        'editorial_date': '2026-09-15', 'source_commit': commit,
+        'editorial_date': metadata['editorial_date'], 'source_commit': commit,
         'source_path': STEM + '.md',
         'source_url': f'https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/{commit}/{STEM}.md',
         'build_command': 'pwsh -File tools/build_release.ps1 -Pandoc <pandoc> -Python <python> -Tectonic <tectonic>',
@@ -74,7 +86,7 @@ def main():
         'platform': platform.platform(),
         'fonts': ['Times New Roman', 'Arial', 'Consolas', 'SimSun', 'Microsoft YaHei'],
         'reproducibility': 'Same source and toolchain reproduce content; PDF/DOCX metadata and font/runtime versions can change output bytes. Hashes identify this build.',
-        'visual_qa': 'Reported separately in whitepaper/issue-5-review.md; a build is not visual acceptance.'
+        'visual_qa': 'Build and hash verification are not visual acceptance; record the latest visual review separately.'
     }
     MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('PASS: release manifest written')

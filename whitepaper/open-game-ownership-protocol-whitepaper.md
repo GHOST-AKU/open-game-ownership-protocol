@@ -3,7 +3,7 @@ title: "Open Game Ownership Protocol"
 subtitle: "面向买断制电子游戏的可携带数字使用权协议"
 author: "GHOST_AKU"
 email: "ghost.aku.ai@gmail.com"
-date: "2026-09-15"
+date: "2026-09-19"
 cover-image: "../brand/ogop-cover-logo.png"
 version: "白皮书 v0.3 审阅稿"
 short-version: "v0.3 Review Draft"
@@ -38,7 +38,7 @@ OGOP 的最小闭环是：发行方按承诺的权利文本铸造 License；当�
 
 # 文档地位与阅读范围
 
-本文为白皮书 v0.3 审阅稿（2026-09-15 编辑修订），在 v0.2 基础上整合转让路径、赠与与商业模型的扩展，以及独立评审后的修订，供玩家、开发者与实现者讨论。白皮书版本记录论述与设计范围的变化，与 Core 的实现和验证版本分别维护。生产实现、独立审查和具体市场的法律准备仍在后续阶段。
+本文为白皮书 v0.3 审阅稿（2026-09-19 编辑修订），在 v0.2 基础上整合转让路径、赠与与商业模型的扩展，以及独立评审后的修订，供玩家、开发者与实现者讨论。白皮书版本记录论述与设计范围的变化，与 Core 的实现和验证版本分别维护。生产实现、独立审查和具体市场的法律准备仍在后续阶段。
 
 现有语义模型的完整技术判定以 **OGOP Core Specification v0.2-draft.1** 为准。本文同时说明后续版本的产品承诺、销售分成与附条件赠与设计。转让路径和赠与回收会改变既有权限语义，已单列 Core 扩展要求；订单、费用及结算由 Commerce Adapter Specification 与 Marketplace Profile 细化。这些设计尚未进入现有 Core 字段或测试，也不追溯改变旧版 License。配套材料承载实现规则和验收场景，正文集中解释设计关系。[文档地图](../DOCUMENTATION_MAP.md)规定事实来源和冲突处理；本次编辑不改变 DEC-0028／0029 或组件规范的已接受语义。
 

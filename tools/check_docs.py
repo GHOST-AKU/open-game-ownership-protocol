@@ -46,6 +46,43 @@ def inline_text(value):
 def slug(text):
     return ''.join(c for c in text.lower() if c in '-_' or not unicodedata.category(c).startswith(('P','S'))).replace(' ', '-')
 
+def commerce_arithmetic_errors(commerce, plan):
+    errors=[]
+    match=re.search(r'<!-- arithmetic:smallest-unit -->(.*?)<!-- /arithmetic:smallest-unit -->',commerce,re.S)
+    if not match:
+        return ['Commerce smallest-unit arithmetic table markers are missing']
+    rows=[]
+    for line in match.group(1).splitlines():
+        if not line.startswith('|') or re.match(r'^\|[-| ]+\|$',line):
+            continue
+        cells=[cell.strip() for cell in line.strip('|').split('|')]
+        if cells and cells[0].isdigit():
+            try:
+                rows.append(tuple(int(cell) for cell in cells))
+            except ValueError:
+                errors.append('Commerce smallest-unit table contains a non-integer value: '+line)
+    expected=[
+        (80,100,1000,200,5000,8,2,40,8),
+        (20,100,1000,200,5000,2,2,10,2),
+        (5,100,1000,200,5000,0,2,2,2),
+        (1,100,1000,200,5000,0,2,0,0),
+    ]
+    if len(rows)!=len(expected):
+        errors.append(f'Commerce smallest-unit table has {len(rows)} data rows; expected {len(expected)}')
+    for index,row in enumerate(rows[:len(expected)]):
+        sale,basis,r,f,cap,p,l,k,d=row
+        calculated=(sale*r//10000,basis*f//10000,sale*cap//10000)
+        calculated_d=min(calculated[2],max(calculated[0],calculated[1]))
+        if (p,l,k,d)!=(*calculated,calculated_d) or row!=expected[index]:
+            errors.append(f'Commerce smallest-unit arithmetic mismatch for S={sale}: {row}')
+    cf01=next((line for line in plan.splitlines() if line.startswith('| CF-01 |')), '')
+    if not all(value in cf01 for value in ['B=100','S=80／20／5／1','D=8／2／2／0']):
+        errors.append('CF-01 no longer matches the Commerce smallest-unit examples')
+    cf03=next((line for line in plan.splitlines() if line.startswith('| CF-03 |')), '')
+    if 'S=一个最小单位' not in cf03 or 'D=0' not in cf03:
+        errors.append('CF-03 no longer preserves the one-smallest-unit D=0 boundary')
+    return errors
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--pandoc',default='pandoc')
@@ -109,6 +146,9 @@ def main():
     headings=re.findall(r'^#{1,2} (.+)$',old,re.M)
     for heading in headings:
         if f'| {heading} |' not in inventory:errors.append('Missing inventory row: '+heading)
+    commerce=(ROOT/'specification/commerce.md').read_text(encoding='utf-8')
+    plan=(ROOT/'implementation/commerce-marketplace-plan.md').read_text(encoding='utf-8')
+    errors.extend(commerce_arithmetic_errors(commerce,plan))
     # Specification and validation history is reviewed through Git. This
     # checker validates the current Markdown tree without freezing old paths.
     result={'markdown_files':len(files),'local_links_and_images':links,'unique_external_urls_not_network_checked':len(external),

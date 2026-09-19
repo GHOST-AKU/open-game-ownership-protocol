@@ -1,6 +1,6 @@
 # 文档构建与发布
 
-状态：Operational，2026-09-15。事实来源规则见[文档地图](DOCUMENTATION_MAP.md)。本流程准备公开分发材料，不改变仓库可见性、不宣布技术草案冻结，也不创建实现发行版。
+状态：Operational，2026-09-19。事实来源规则见[文档地图](DOCUMENTATION_MAP.md)。本流程准备公开分发材料，不改变仓库可见性、不宣布技术草案冻结，也不创建实现发行版。
 
 ## 发布什么
 
@@ -22,6 +22,7 @@
 在仓库根目录执行；下面的 `python` 须指向真实 Python，而非 Windows 应用商店占位程序。
 
 ```powershell
+python -m unittest discover -s tools -p 'test_repository_checks.py'
 python tools/check_docs.py --allow-pending-artifacts
 python validation/core-v0.2/run_validation.py
 git diff --check
@@ -42,10 +43,10 @@ git diff --check
 
 ## 分开验收
 
-1. **Markdown／链接**：`check_docs.py` 用 Pandoc 解析，核对本地文件、标题锚点、引用键、围栏、完整章节矩阵、压缩比例和受保护规范／模型差异。外部 URL 只统计，不以本地检查冒充网络可达性或来源内容核验。
+1. **Markdown／链接**：`check_docs.py` 用 Pandoc 解析，核对本地文件、标题锚点、引用键、围栏、完整章节矩阵、压缩比例，并核验 Commerce 最小单位算例与 CF-01／CF-03 一致。规范与模型的历史差异另由 Git 评审；外部 URL 只统计，不以本地检查冒充网络可达性或来源内容核验。
 2. **协议回归**：运行现有 112 个向量与两个模型，不在运行过程中生成或修改预期。报告中 Core 源码哈希会因编辑注变化而更新；原 107 个案例保持不变，新增 5 个边界案例另有明确预期。
 3. **构建／结构**：核验清单；检查 PDF 页数、文本、引用和链接，DOCX 的包结构与超链接；无未解析引用或缺失字形。
 4. **视觉 QA**：将 PDF 渲染为页面，记录实际查看的页范围及排版问题。DOCX 的结构检查不代表在 Word 中逐页验收。未看的部分必须明确注明。
-5. **状态／发布**：按 [Issue #5](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/5)逐项记录证据和未完成范围，再同步线上清单；#3／#4 的实施任务保持独立。不得将本轮内部编辑复核称为外部同行评审或生产认证。
+5. **状态／发布**：按相应工作项记录证据和未完成范围，再同步线上清单；#3／#4 的实施任务保持独立。不得将本轮内部编辑复核称为外部同行评审或生产认证。
 
 正文压缩以 `c5327ab07b969f57ca8661cd7830d1644396cd84` 为基线：去除 YAML 元数据和附录，将 Markdown 链接化为标签、去除引用键和空白后计字符。该口径适合中英混排；公开算法在检查脚本中，PDF 页数不作为硬指标。
