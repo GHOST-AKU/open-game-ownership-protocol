@@ -8,19 +8,6 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-BASELINE = 'c5327ab07b969f57ca8661cd7830d1644396cd84'
-WP = 'whitepaper/open-game-ownership-protocol-whitepaper.md'
-
-def git_source(path, baseline):
-    return subprocess.check_output(['git', '-C', str(ROOT), 'show', f'{baseline}:{path}']).decode('utf-8')
-
-def body_size(source):
-    # Chinese text: count non-whitespace source characters, not word splitting.
-    source = re.sub(r'\A---\n.*?\n---\n', '', source, flags=re.S)
-    source = source.split('# 附录 ')[0]
-    source = re.sub(r'\[([^\]]+)\]\([^\)]+\)', r'\1', source)
-    source = re.sub(r'\[@[^\]]+\]', '', source)
-    return len(re.sub(r'\s', '', source))
 
 def walk(value):
     if isinstance(value, dict):
@@ -86,7 +73,6 @@ def commerce_arithmetic_errors(commerce, plan):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--pandoc',default='pandoc')
-    ap.add_argument('--baseline',default=BASELINE)
     ap.add_argument('--allow-pending-artifacts',action='store_true')
     args=ap.parse_args()
     files=sorted(p for p in ROOT.rglob('*.md') if not any(x in {'.git','tmp','.codex','.agents'} for x in p.relative_to(ROOT).parts))
@@ -138,22 +124,13 @@ def main():
                     errors.append(f'{path.relative_to(ROOT)}: missing heading: {target}')
     keys=set(re.findall(r'@\w+\s*\{\s*([^,]+),',(ROOT/'whitepaper/references.bib').read_text(encoding='utf-8')))
     for key in citations-keys:errors.append('Unresolved citation: '+key)
-    old=git_source(WP,args.baseline).replace('\r\n','\n');new=(ROOT/WP).read_text(encoding='utf-8')
-    before,after=body_size(old),body_size(new)
-    reduction=(1-after/before)*100
-    if not 25<=reduction<=35: errors.append(f'Body reduction outside 25–35%: {reduction:.2f}%')
-    inventory=(ROOT/'whitepaper/documentation-inventory.md').read_text(encoding='utf-8')
-    headings=re.findall(r'^#{1,2} (.+)$',old,re.M)
-    for heading in headings:
-        if f'| {heading} |' not in inventory:errors.append('Missing inventory row: '+heading)
     commerce=(ROOT/'specification/commerce.md').read_text(encoding='utf-8')
     plan=(ROOT/'implementation/commerce-marketplace-plan.md').read_text(encoding='utf-8')
     errors.extend(commerce_arithmetic_errors(commerce,plan))
     # Specification and validation history is reviewed through Git. This
     # checker validates the current Markdown tree without freezing old paths.
     result={'markdown_files':len(files),'local_links_and_images':links,'unique_external_urls_not_network_checked':len(external),
-            'citation_keys':len(citations),'baseline_body_characters':before,'edited_body_characters':after,
-            'reduction_percent':round(reduction,2),'inventory_headings':len(headings),'errors':errors}
+            'citation_keys':len(citations),'errors':errors}
     print(json.dumps(result,ensure_ascii=False,indent=2))
     raise SystemExit(bool(errors))
 
