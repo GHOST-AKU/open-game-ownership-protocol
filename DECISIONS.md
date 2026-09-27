@@ -209,14 +209,16 @@
 
 ### OGOP-DEC-0029：以原子交易 MVP 验证下一阶段
 
-- 状态：Accepted scope（2026-09-14）；收束 0023 的首个实施目标，详细范围见 [MVP 说明](implementation/mvp.md)。
+- 状态：Accepted scope（2026-09-14；演示时长条件于 2026-09-27 修订）；收束 0023 的首个实施目标，详细范围见 [MVP 说明](implementation/mvp.md)。
 - 闭环：单链、单一测试资产、两个钱包与可操作游戏；真实签名、License 状态、游戏验证及原子首购／二级交割。付款、卖方收款、开发者分成与 License 转移同事务完成或回滚。
 - 运行：展示新 Owner 验证及旧离线凭证到期／更新状态失效；重启不重置期限，转移不等于瞬间终止全部旧副本。
-- 验收：五分钟内展示成功成交、失败回滚和旧凭证边界；停商店服务后保留链访问并验证独立激活。外部体验至少收集一轮结构化批评，作为继续扩展的依据。
+- 验收：实际展示成功成交、失败回滚和旧凭证边界；停商店服务后保留链访问并验证独立激活。演示视频可剪辑，时长不作为功能验收条件，完整执行与失败证据须可复核。外部体验至少收集一轮结构化批评，作为继续扩展的依据。
 - 顺序：先本地开发链，再公开测试网及外部体验；真实支付渠道后续分别验证。MVP 未支持的赠与、退款、迁移等功能须明确列出且无旁路，不借省略实现声称完整兼容。
 - 声明：遵守 Naming 1.0，实现、协议和白皮书版本分别声明。测试币结果、生产交易、跨实现互操作与市场验证分别报告。
 
 ### Evidence log
+
+- 2026-09-27：用户撤销“约五分钟”作为 MVP 演示与验收门槛，并要求修复策划中的任意 90 秒离线窗口。演示视频可剪辑；功能验收继续依据真实交易、许可及客户端证据。同步 MVP 范围、产品策划、商业验收计划和白皮书，不改变协议运行规则。
 
 - 2026-09-18：按用户要求把正式 `specification/` 收敛为 Core、Commerce、Marketplace、Naming 四份 Markdown。Issue #6 曾写入的 DEC-0030 与独立 MVP Transfer Profile 因授权和需求追溯不足撤下；其内容不得作为已接受协议规则。Commerce 的整数算例纠错保留，不改变 DEC-0028 公式。经用户批准，Core v0.2 的原 107 个语义案例全部保留，另增 5 个管理操作与迁移目标边界案例；新增覆盖不改变 Core 版本或扩展到 Commerce／Marketplace。
 
@@ -458,14 +460,16 @@ This document preserves approval rationales, supersession relationships, and his
 
 ### OGOP-DEC-0029: Validate the next phase with an atomic-transaction MVP
 
-- Status: Accepted scope (2026-09-14); narrows the first implementation objective in 0023. See the [MVP description](implementation/mvp.md) for detailed scope.
+- Status: Accepted scope (2026-09-14; demonstration-duration condition amended 2026-09-27); narrows the first implementation objective in 0023. See the [MVP description](implementation/mvp.md) for detailed scope.
 - Closed loop: one chain, one test asset, two wallets, and a playable game; real signatures, License state, game verification, and atomic original-purchase/secondary delivery. Buyer payment, seller receipt, developer share, and License transfer complete or roll back in the same transaction.
 - Runtime: demonstrate new-Owner verification and expiry/invalidation-on-update of old offline credentials; restarting does not reset the deadline, and transfer does not mean every old copy stops instantly.
-- Acceptance: within five minutes, demonstrate a successful transaction, failed rollback, and the old-credential boundary; after stopping the store service, retain chain access and verify independent activation. Collect at least one round of structured criticism from an external experience as the basis for further expansion.
+- Acceptance: demonstrate an actual successful transaction, failed rollback, and the old-credential boundary; after stopping the store service, retain chain access and verify independent activation. A demonstration video may be edited; its length is not a functional acceptance condition, and the complete execution and failure evidence must remain reviewable. Collect at least one round of structured criticism from an external experience as the basis for further expansion.
 - Sequence: first a local development chain, then a public testnet and external experience; real payment channels are verified separately afterward. Gift, refund, migration, and other features not supported by the MVP MUST be listed clearly and have no bypass; omitted implementation is not used to claim full compatibility.
 - Claim: comply with Naming 1.0 and declare implementation, protocol, and whitepaper versions separately. Report test-token results, production transactions, cross-implementation interoperability, and market validation separately.
 
 ### Evidence log
+
+- 2026-09-27: The user removed “about five minutes” as an MVP demonstration and acceptance threshold and requested correction of the arbitrary 90-second offline window in the product plan. A demonstration video may be edited; functional acceptance still rests on real transaction, License, and client evidence. The MVP scope, product plan, commerce acceptance plan, and whitepaper were aligned without changing protocol runtime rules.
 
 - 2026-09-18: at the user's request, the formal `specification/` set was narrowed to four Markdown files: Core, Commerce, Marketplace, and Naming. DEC-0030 and the standalone MVP Transfer Profile introduced by Issue #6 were withdrawn because authorization and requirements traceability were insufficient; their content MUST NOT be treated as accepted protocol rules. The correction to the Commerce integer example was retained and does not change the DEC-0028 formula. With user approval, all of Core v0.2's original 107 semantic cases were retained and five cases covering administrative operations and migration-target boundaries were added; this additional coverage does not change the Core version or extend it to Commerce/Marketplace.
 

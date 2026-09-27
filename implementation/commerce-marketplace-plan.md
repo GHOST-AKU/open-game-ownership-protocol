@@ -12,7 +12,7 @@
 |---|---|---|
 | #1 初始转让锁 | 保留退款／转让互斥；产品开放时间改用游戏或版本正式发售基准，替代每份 License 的 mint 后最短持有期提案 | 新版本资格字段、Owner 意图、期限与统一转让判定 |
 | #2 社区优先采用 | 保留玩家共识→独立开发者公测→reference ecosystem→行业采用；加入可测试市场流程与指标 | 版本化兼容声明、公开公测、跨实现与退出证据 |
-| [#3 验证型 MVP](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3) | 2026-09-14 批准单链单资产原子演示与外部反馈门槛，见 [MVP 范围](mvp.md) | 真实实现、五分钟演示、失败注入及至少一轮外部批评 |
+| [#3 验证型 MVP](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3) | 2026-09-14 批准单链单资产原子演示与外部反馈门槛，见 [MVP 范围](mvp.md) | 真实实现、可复核演示、失败注入及至少一轮外部批评 |
 | [#4 首购基数费用](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/4) | 采用实际首购 B、S 内分成、比例上限和整数计算；商品价格参照退出规范 | 合约及可执行向量；通用 f 上限、跨币种／跨资产 B、复杂捆绑分配、赠与费独立上限 |
 | 二级结算后续工作 | Marketplace Profile 以链上原子为参考，早期范围含稳定币与第三方支付 | 可组合合约、实际资金保障、故障补偿和独立审查 |
 | 2026-09-10 设计对齐 | 三类转移、分成、有限赠与回收、首购赠礼、额度及产品要求 | 版本化权限映射、运行签名待决、实际费率与额度 profile |
