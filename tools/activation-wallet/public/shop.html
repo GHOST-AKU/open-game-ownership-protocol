@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- A tiny storefront for the existing native game. All money here belongs to the local demo. -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OGOP Blocks · 小商店</title>
+  <link rel="stylesheet" href="/shop.css">
+  <script type="module" src="/shop-page.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/shop" aria-label="OGOP Blocks 商店首页">OGOP<span> / Blocks</span></a>
+    <span>本地小商店</span>
+  </header>
+  <main>
+    <section class="product" aria-labelledby="product-name">
+      <!-- Use the original hash-checked NFT cover, with no generated substitute or color overlay. -->
+      <figure class="cover">
+        <img src="/shop-cover.png" alt="Block Garden 游戏许可 NFT 收藏封面" width="1024" height="1536">
+        <figcaption>Block Garden · 游戏许可收藏封面</figcaption>
+      </figure>
+      <div class="purchase">
+        <h1 id="product-name">OGOP Blocks</h1>
+        <p class="intro">一点方块，一份属于你的游戏许可。</p>
+        <p class="description">本地桌面俄罗斯方块。购买 License NFT 后，回到游戏连接同一个钱包，验证许可即可游玩。</p>
+        <p class="price"><span id="price">100</span> <span class="currency">DEV</span></p>
+        <p class="practice">DEV 是本地测试代币，无需购买，没有现实价值。</p>
+
+        <section class="wallet" aria-labelledby="wallet-heading">
+          <h2 id="wallet-heading">1. 连接钱包</h2>
+          <label for="wallet">浏览器钱包</label>
+          <div class="wallet-controls">
+            <select id="wallet"><option value="">正在寻找钱包…</option></select>
+            <button id="connect" type="button">连接钱包</button>
+          </div>
+          <p id="account" class="account">支持 MetaMask、Rabby 等浏览器钱包的普通账户。</p>
+          <div class="balance-row"><span>测试币余额</span><strong id="balance">— DEV</strong></div>
+          <div class="balance-row"><span>手续费余额</span><span id="gas">— ETH</span></div>
+        </section>
+
+        <section class="checkout" aria-labelledby="checkout-heading">
+          <h2 id="checkout-heading">2. 领取，然后购买</h2>
+          <button id="faucet" class="secondary full" type="button" disabled>领取 1,000 DEV + 0.01 测试 ETH</button>
+          <p class="hint">每个钱包在本次部署中可领取一次，ETH 用于本地交易手续费。</p>
+          <button id="buy" class="primary full" type="button" disabled>授权并购买 · 100 DEV</button>
+          <p id="purchase-hint" class="hint">首次购买需分别确认代币授权和购买交易。付款成功后，NFT 直接发到当前钱包。</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="collection" aria-labelledby="collection-heading">
+      <div class="section-heading"><h2 id="collection-heading">3. 我的游戏许可</h2><button id="refresh" class="text-button" type="button" disabled>刷新</button></div>
+      <p id="empty">连接钱包后，在这里查看你的 License NFT。</p>
+      <ul id="licenses" class="licenses"></ul>
+      <button id="play" class="secondary" type="button" disabled>打开本地游戏</button>
+      <p class="hint">在游戏中点击“连接钱包并验证”，使用刚才购买的钱包和许可。也可手动运行 start-game.cmd。</p>
+    </section>
+
+    <!-- Progress is plain text. A submitted hash is shown separately from a confirmed purchase. -->
+    <section class="activity" aria-labelledby="activity-heading">
+      <h2 id="activity-heading">当前进度</h2>
+      <p id="status" role="status" aria-live="polite">正在连接本地商店…</p>
+      <ol id="activity" class="activity-list"></ol>
+    </section>
+
+    <details class="network">
+      <summary>本地网络与许可信息</summary>
+      <dl><dt>网络</dt><dd>Anvil · chain ID 31337</dd><dt>RPC</dt><dd>http://127.0.0.1:8545</dd>
+        <dt>License 合约</dt><dd id="registry">—</dd><dt>DEV 合约</dt><dd id="asset">—</dd>
+        <dt>本次部署指纹</dt><dd id="deployment">—</dd></dl>
+      <p class="hint">钱包导入 NFT 时，填写这里的 License 合约和“我的游戏许可”中的 Token ID。</p>
+    </details>
+  </main>
+  <footer>OGOP 本地 MVP · 购买记录写入本机开发链，游戏验证由原生程序完成。</footer>
+</body>
+</html>

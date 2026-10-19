@@ -21,6 +21,8 @@ import {createPublicClient, http, encodeFunctionData} from 'viem';
 import {foundry} from 'viem/chains';
 // Make these declarations available to the module below.
 import {address, domain, grantTypes, primaryTypes, saleTypes, grantTuple, objectHash, jsonWire} from './protocol.mjs';
+// Only the explicit shop mode enables the practice faucet and development quote signer.
+import {createShop} from './shop.mjs';
 
 // Resolve helper assets relative to this module instead of the caller's working folder.
 const directory = path.dirname(fileURLToPath(import.meta.url));
@@ -36,6 +38,8 @@ if (deployment.format !== 'ogop-local-mvp-0.1' || deployment.rpc_url !== 'http:/
 // Read public state from the explicitly configured local development chain.
 const client = createPublicClient(
     {chain : foundry, transport : http(deployment.rpc_url, {timeout : 10000, retryCount : 0})});
+const shopMode = process.argv.includes('--shop');
+const shop = shopMode ? await createShop({deployment, client, directory, deploymentPath}) : null;
 // Create an unpredictable temporary HTTP-session token; this is not a wallet private key.
 const secret = randomBytes(32).toString('hex');
 // Give this helper instance a separate conversation identity.
@@ -121,7 +125,7 @@ async function handle(req, res)
     const respond = (status, body, type = 'application/json') => {
         // Send the response status and headers before sending its body.
         res.writeHead(status, {
-            'Content-Type' : type + '; charset=utf-8',
+            'Content-Type' : type + (type.startsWith('image/') ? '' : '; charset=utf-8'),
             // Choose the cache policy appropriate for the public asset or current session response.
             'Cache-Control' : 'no-store',
             'X-Content-Type-Options' : 'nosniff',
@@ -129,7 +133,7 @@ async function handle(req, res)
             'X-Frame-Options' : 'DENY',
             // Constrain what this helper page may load, execute, or embed.
             'Content-Security-Policy' :
-                "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+                "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
         });
         // Finish the HTTP response; HEAD requests deliberately omit the body where handled.
         res.end(type === 'application/json' ? jsonWire(body) : body);
@@ -149,11 +153,16 @@ async function handle(req, res)
         if (req.headers['sec-fetch-site'] === 'cross-site')
             throw error('CROSS_SITE', 403);
         const url = new URL(req.url, origin);
+        // A single hash-checked cover is public; requests cannot choose arbitrary local files.
+        if (shop && req.method === 'GET' && url.pathname === '/shop-cover.png')
+            return respond(200, shop.artwork.bytes, 'image/png');
         // Route only the supported HTTP method for this endpoint.
-        if (req.method === 'GET' && [ '/', '/page.mjs', '/style.css' ].includes(url.pathname))
+        if (req.method === 'GET' && [ '/', '/page.mjs', '/style.css',
+            ...(shop ? ['/shop', '/shop-page.mjs', '/shop.css'] : []) ].includes(url.pathname))
         {
             // Match an explicit route; arbitrary filesystem paths are not accepted.
-            const name = url.pathname === '/' ? 'confirmation.html' : url.pathname.slice(1);
+            const name = url.pathname === '/shop' || (shop && url.pathname === '/') ? 'shop.html' :
+                url.pathname === '/' ? 'confirmation.html' : url.pathname.slice(1);
             // Read the requested local source or preserved deployment bytes.
             return respond(200, await readFile(path.join(directory, 'public', name), 'utf8'),
                            name.endsWith('.mjs')   ? 'text/javascript'
@@ -174,6 +183,8 @@ async function handle(req, res)
         // Route only the supported HTTP method for this endpoint.
         if (url.pathname === '/v1/request' && req.method === 'GET')
             return respond(200, {request, deployment, expires});
+        if (shop && url.pathname === '/v1/shop' && req.method === 'GET')
+            return respond(200, await shop.catalog(url.searchParams.get('owner')));
         // Route only the supported HTTP method for this endpoint.
         if (url.pathname === '/v1/state' && req.method === 'GET')
         {
@@ -215,6 +226,13 @@ async function handle(req, res)
         if (req.method !== 'POST')
             throw error('NOT_FOUND', 404);
         const body = await readBody(req);
+        // The normal native-game wallet process exposes none of these issuer operations.
+        if (shop && url.pathname === '/v1/shop/faucet')
+            return respond(200, await shop.faucet(body.owner));
+        if (shop && url.pathname === '/v1/shop/quote')
+            return respond(200, await shop.quote(body.owner));
+        if (shop && url.pathname === '/v1/shop/launch')
+            return respond(200, await shop.launch());
         // Match an explicit route; arbitrary filesystem paths are not accepted.
         if (url.pathname === '/v1/result')
         {
@@ -385,9 +403,12 @@ server.headersTimeout = 10000;
 // Bind this helper to loopback; it is not a public network service.
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 // Put the session token in the URL fragment, which the browser does not send as an HTTP path.
-const url = `http://127.0.0.1:${server.address().port}/#${secret}`;
+const url = `http://127.0.0.1:${server.address().port}/${shop ? 'shop' : ''}#${secret}`;
 // Tell the native parent the helper is ready and which local URL to open.
 emit({type : 'ready', url, id : sessionId});
+if (shop) process.stderr.write(`OGOP Blocks shop: ${url}\n`);
+if (shop && process.argv.includes('--open')) shop.open(url).catch(error =>
+    process.stderr.write(`Open this shop URL in your browser: ${url}\n${error.message}\n`));
 // Close owned resources and allow the helper process to finish.
 function shutdown()
 {
@@ -398,7 +419,13 @@ function shutdown()
     // Stop accepting new connections while existing work winds down.
     server.close();
     // Schedule a later check or cleanup without blocking this event loop.
-    setTimeout(() => process.exit(0), 100).unref();
+    if (shop) {
+        // Finish durable writes before releasing the issuer lock, even when the terminal closes.
+        shop.idle().then(() => shop.release()).then(() => process.exit(0)).catch(error => {
+            process.stderr.write(`Shop shutdown: ${error.message}\n`);
+            process.exit(1);
+        });
+    } else setTimeout(() => process.exit(0), 100).unref();
 }
 // Read one complete command at a time from the native parent process.
 // Listen to complete newline-delimited commands from the native parent.

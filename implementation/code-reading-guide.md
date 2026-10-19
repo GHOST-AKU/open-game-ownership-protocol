@@ -91,6 +91,14 @@ signed bytes get no creative rewriting.
 
 ## Follow the NFT and its artwork
 
+The [small local shop](../tools/activation-wallet/SHOP.md) adds a one-product
+checkout to the existing wallet helper. Read
+[`shop.mjs`](../tools/activation-wallet/shop.mjs) for the practice faucet and
+buyer-specific quotes, and
+[`shop-page.mjs`](../tools/activation-wallet/public/shop-page.mjs) for wallet
+confirmations and purchase receipts. It buys the same License NFT that native
+activation verifies; buying does not skip device authorization.
+
 | File | Job |
 |---|---|
 | [`ActivationRegistry.sol`](../prototype/activation/contracts/ActivationRegistry.sol) | Implements the NFT interfaces and produces inline Base64 JSON in `tokenURI()`. |

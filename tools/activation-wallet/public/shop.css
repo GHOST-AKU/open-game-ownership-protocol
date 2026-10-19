@@ -1,0 +1,88 @@
+/* Keep the existing wallet helper's dark-green palette and native system fonts. No font downloads. */
+:root {
+    color-scheme: dark;
+    --background: #101b18;
+    --surface: #172923;
+    --text: #e1ede7;
+    --muted: #a7bbb0;
+    --line: #395348;
+    --accent: #b7dd88;
+    --focus: #fae394;
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, select { font: inherit; }
+button, select, summary { -webkit-tap-highlight-color: transparent; }
+button, select { border-radius: 6px; }
+button { padding: 10px 18px; border: 1px solid transparent; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button:not(:disabled):hover { filter: brightness(1.08); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+a { color: inherit; }
+.topbar, main, footer { width: min(1040px, calc(100% - 64px)); margin-inline: auto; }
+.topbar { min-height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.brand { color: var(--accent); text-decoration: none; font-weight: 750; letter-spacing: -.03em; font-size: 22px; }
+.brand span { color: var(--text); font-weight: 450; }
+main { padding-block: 48px 12px; }
+/* One portrait cover and one checkout column form the entire product view. */
+.product { display: grid; grid-template-columns: minmax(240px, .85fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.cover { margin: 0; }
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: 8px; box-shadow: 0 16px 46px #0005; }
+figcaption { margin-top: 14px; color: var(--muted); font-size: 13px; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 8px; font-size: clamp(34px, 4.8vw, 54px); font-weight: 700; line-height: 1.1; letter-spacing: -.045em; }
+h2 { font-size: 16px; font-weight: 650; line-height: 1.5; margin-bottom: 14px; }
+.intro { color: var(--accent); margin-bottom: 18px; }
+.description { color: var(--muted); max-width: 44ch; margin-bottom: 22px; }
+.price { font-size: 40px; line-height: 1.1; font-weight: 650; letter-spacing: -.04em; margin-bottom: 6px; }
+.currency { font-size: 21px; font-weight: 500; letter-spacing: 0; }
+.practice, .hint { font-size: 12px; color: var(--muted); }
+.practice { margin-bottom: 26px; }
+.wallet, .checkout { padding-top: 22px; border-top: 1px solid var(--line); }
+.wallet { margin-bottom: 22px; }
+label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+.wallet-controls { display: flex; gap: 8px; }
+select { min-width: 0; flex: 1; padding: 10px; border: 1px solid var(--line); color: var(--text); background: var(--surface); }
+#connect { background: var(--text); color: var(--background); white-space: nowrap; }
+.account { margin-block: 10px 16px; font: 12px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); overflow-wrap: anywhere; }
+.balance-row { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 13px; }
+.balance-row strong { color: var(--text); font-weight: 550; }
+.full { width: 100%; }
+.primary { background: var(--accent); color: #132019; font-weight: 650; font-size: 16px; min-height: 48px; }
+.secondary { border-color: #648571; color: var(--text); background: transparent; }
+.hint { margin-block: 8px 16px; }
+.collection, .activity { padding-block: 28px; border-top: 1px solid var(--line); }
+.collection { margin-top: 44px; }
+.section-heading { display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+.section-heading h2 { margin: 0; }
+.text-button { padding: 6px 0 6px 16px; color: var(--accent); background: transparent; }
+#empty { color: var(--muted); font-size: 14px; margin-block: 16px; }
+.licenses { padding: 0; margin: 12px 0 18px; list-style: none; }
+.licenses li { padding-block: 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
+.licenses small { display: block; color: var(--muted); }
+.licenses button { flex: 0 0 auto; font-size: 12px; }
+.activity { padding-bottom: 14px; }
+#status { margin-bottom: 12px; font-size: 14px; overflow-wrap: anywhere; }
+.activity-list { padding-left: 20px; color: var(--muted); font: 12px/1.8 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.activity-list li { padding-bottom: 7px; }
+.network { border-top: 1px solid var(--line); padding-block: 20px; font-size: 13px; }
+summary { color: var(--muted); cursor: pointer; }
+dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 8px 18px; }
+dt { color: var(--muted); }
+dd { margin: 0; overflow-wrap: anywhere; font-family: ui-monospace, Consolas, monospace; }
+footer { padding-block: 24px 36px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+/* Keep the checkout readable when this local page is opened in a narrow browser window. */
+@media (max-width: 680px) {
+    .topbar, main, footer { width: calc(100% - 36px); }
+    .topbar { min-height: 72px; }
+    main { padding-top: 28px; }
+    .product { grid-template-columns: 1fr; gap: 30px; }
+    .cover { width: min(280px, 100%); margin-inline: auto; }
+    .purchase { width: 100%; }
+    .collection { margin-top: 24px; }
+    dl { grid-template-columns: 1fr; gap: 2px; }
+    dd { margin-bottom: 10px; }
+}

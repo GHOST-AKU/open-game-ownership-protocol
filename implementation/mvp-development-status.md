@@ -8,6 +8,8 @@
 
 2026-10-19：优先完成[测试 NFT](../prototype/activation/NFT-MVP.md)。已补充 Block Garden 封面、合约生成的 metadata、NFT 展示／审批接口及只读本地资源服务；转让仍为 sale-only。NFT 更新产生新部署，旧 Windows 包不能直接识别；具体构建与部署记录另存。运行库参考设计仍待实施，完整钱包展示和游戏闭环尚未验收。
 
+2026-10-19 后续：新增[小商店与测试币领取](../tools/activation-wallet/SHOP.md)，支持普通本地钱包的专属首购报价；复用现有 DEV／License 合约，无需再次部署。Windows DLL 已按当前 NFT 部署重新构建，完整部署字节匹配通过，并重新导出 EXE。未进行真实钱包、Windows 实机、购买／激活闭环或视觉验收。
+
 ## 源码已写入，完整运行尚未验收
 
 | 部分 | 源码位置 | 当前边界 |

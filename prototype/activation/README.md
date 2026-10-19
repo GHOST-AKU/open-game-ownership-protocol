@@ -4,6 +4,8 @@
 
 2026-10-19 更新：已补齐 Block Garden 静态封面、NFT metadata、接口声明与本地资源服务，见[测试 NFT 入口](NFT-MVP.md)。此轮生成新部署；此前导出的游戏仍绑定旧部署，需要重编译后才能识别新许可。
 
+后续进展：已新增[小商店](../../tools/activation-wallet/SHOP.md)，可让任意普通本地测试钱包领取 DEV／测试 ETH、获得专属报价并购买 License NFT；入口为 `npm run mvp:shop`。Windows 原生模块已按本次 NFT 部署重建并重新导出游戏，真实钱包闭环仍待验收。
+
 ## 已写入的实现
 
 - 单游戏 License、预置测试许可、设备授权签名／持有证明、5 个登记槽、双 epoch、撤销和冷却。
