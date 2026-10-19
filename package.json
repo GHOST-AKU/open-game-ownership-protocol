@@ -1,0 +1,16 @@
+{
+  "name": "ogop-local-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["prototype/activation", "tools/activation-wallet"],
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "mvp:node": "npm run node --workspace @ogop/local-chain",
+    "mvp:compile": "npm run compile --workspace @ogop/local-chain",
+    "mvp:deploy": "npm run deploy --workspace @ogop/local-chain",
+    "mvp:wallet": "npm run start --workspace @ogop/activation-wallet",
+    "mvp:evidence": "npm run evidence --workspace @ogop/local-chain",
+    "mvp:nft": "npm run nft --workspace @ogop/local-chain",
+    "mvp:nft:export": "npm run nft:export --workspace @ogop/local-chain --"
+  }
+}

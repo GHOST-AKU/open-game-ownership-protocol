@@ -1,0 +1,31 @@
+; Build and project wiring: settings here connect source files to the native desktop app.
+; OGOP Blocks native desktop source project. No exported build is included.
+; Use Godot project-file format version 5.
+config_version=5
+
+; Set the desktop app name and the scene Godot opens first.
+[application]
+config/name="OGOP Blocks"
+; Start the Control scene that loads game.gd.
+run/main_scene="res://main.tscn"
+; Record the engine version and compatibility renderer this project targets.
+config/features=PackedStringArray("4.6", "GL Compatibility")
+; Label this development source version.
+config/version="0.2.0-dev"
+
+; Choose the initial window size and the smallest supported layout.
+[display]
+window/size/viewport_width=900
+window/size/viewport_height=820
+window/size/min_width=720
+window/size/min_height=720
+; Scale the 2D interface as the window changes size.
+window/stretch/mode="canvas_items"
+
+; Use the compatibility renderer for this small 2D desktop game.
+[rendering]
+renderer/rendering_method="gl_compatibility"
+; Keep the same rendering choice in the inherited mobile setting.
+renderer/rendering_method.mobile="gl_compatibility"
+; Paint the dark background before the game controls draw.
+environment/defaults/default_clear_color=Color(0.0627451, 0.0823529, 0.0705882, 1)

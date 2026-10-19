@@ -1,0 +1,5 @@
+{
+  "name": "@ogop/activation-wallet", "version": "0.1.0", "private": true, "type": "module",
+  "scripts": {"start": "node bridge.mjs"},
+  "dependencies": {"viem": "2.38.5"}
+}

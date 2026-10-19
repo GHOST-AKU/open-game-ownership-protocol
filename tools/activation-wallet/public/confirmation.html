@@ -1,0 +1,36 @@
+<!-- The wallet helper page. The actual game runs in a separate native Godot window. -->
+<!doctype html>
+<!-- Keep the existing Chinese page language, character encoding, viewport, and stylesheet. -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OGOP 本机钱包确认</title><link rel="stylesheet" href="/style.css"></head>
+<!-- Open the main content area for this local confirmation session. -->
+<body><main>
+<!-- Name this page so the player knows which local helper is asking. -->
+<h1>OGOP 本机钱包确认</h1>
+<!-- Explain the development assets and the page's limited role before asking for wallet actions. -->
+<p>这是本地开发链工具，测试资产没有现实价值。游戏在 Godot 原生窗口运行。本页没有运行许可签发权。</p>
+<!-- Wallet discovery fills this select; connecting alone does not activate the game. -->
+<section><h2>钱包与游戏激活</h2><label>选择钱包 <select id="wallet"></select></label><button id="connect">连接钱包</button>
+<!-- Show the connected account and let the player read fresh public license/payment state. -->
+<p id="account">尚未连接</p><button id="refresh">读取许可与余额</button>
+<!-- Select an owned license to send back to the native game for grant preparation. -->
+<label>用于激活的许可 <select id="licenses"></select></label><button id="choose">使用这份许可</button>
+<!-- Show the prepared grant; enable its signing button only after the matching request arrives. -->
+<pre id="grant">等待游戏请求</pre><button id="authorize" disabled>签署设备授权并登记</button><button id="cancel">取消本次激活</button></section>
+<!-- Keep purchase and resale actions in their own section, with separate wallet confirmations. -->
+<section><h2>本地交易演示</h2><p>买方先授权准确测试资产金额，再提交购买。每笔交易单独确认；待领取不是已到账。</p>
+<!-- Load a quote, approve its exact ERC20 amount, then submit the real purchase transaction. -->
+<button id="primary">载入首购报价</button><button id="approve">授权当前报价金额</button><button id="buy">执行购买</button>
+<!-- Choose the license token for the resale demo; this field does not prove ownership. -->
+<label>转售许可编号 <input id="token" value="2" inputmode="numeric"></label>
+<!-- Use an explicit buyer and an integer test-asset price for the signed resale order. -->
+<label>指定买方钱包 <input id="buyer" autocomplete="off"></label><label>转售价款（测试最小单位） <input id="price" value="80" inputmode="numeric"></label>
+<!-- Let the seller copy the signed order and the named buyer paste it without a marketplace server. -->
+<button id="order">生成并签署转售订单</button><label>将签署订单交给指定买方；买方在此粘贴后载入<textarea id="bundle" rows="7"></textarea></label><button id="load">载入转售订单</button>
+<!-- Expose separate controls for retiring device grants and cancelling unfinished sale orders. -->
+<button id="revoke">撤销该许可全部设备授权</button><button id="cancelOrders">取消该许可未成交订单</button>
+<!-- Claim allocated proceeds to the chosen recipient; only the issuer may stop new sales. -->
+<label>领取收款地址 <input id="recipient" autocomplete="off"></label><button id="claim">领取当前钱包的已分配分成</button><button id="stop">发行方停止新销售</button>
+<!-- Display public state and plain-text progress, with an accessible live status message. -->
+</section><section><h2>状态与记录</h2><pre id="state"></pre><pre id="status" role="status" aria-live="polite">等待操作</pre></section>
+<!-- Load the wallet-controller module after its controls exist in the document. -->
+</main><script type="module" src="/page.mjs"></script></body></html>

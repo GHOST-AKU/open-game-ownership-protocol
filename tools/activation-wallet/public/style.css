@@ -1,0 +1,78 @@
+/* Presentation only: these styles never grant a license or submit a transaction. */
+
+/* Set the readable base font and dark green page palette. */
+body {
+    font:16px/1.6 system-ui,sans-serif;
+    background:#101b18;
+    color:#e1ede7;
+    margin:0
+}
+
+/* Keep the confirmation panel centered and comfortable to read. */
+main {
+    max-width:880px;
+    margin:auto;
+    padding:24px
+}
+
+/* Give each group of wallet actions its own framed section. */
+section {
+    border:1px solid #476252;
+    border-radius:8px;
+    padding:20px;
+    margin:20px 0
+}
+
+/* Keep headings compact enough for narrow windows. */
+h1,h2 {
+    line-height:1.3
+}
+
+/* Place labels on separate lines so their fields are easy to follow. */
+label {
+    display:block;
+    margin:12px 0
+}
+
+/* Make inputs fill their row and share the same readable style. */
+input,select,textarea {
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    font:inherit;
+    color:inherit;
+    background:#172923;
+    border:1px solid #648571;
+    padding:8px
+}
+
+/* Give clickable actions a bright, consistent appearance. */
+button {
+    font:inherit;
+    padding:9px 14px;
+    margin:6px 6px 6px 0;
+    cursor:pointer;
+    background:#b7dd88;
+    color:#132019;
+    border:0;
+    border-radius:4px
+}
+
+/* Show unavailable actions as disabled; native verification still decides permission. */
+button:disabled {
+    opacity:.45;
+    cursor:default
+}
+
+/* Wrap long hashes and JSON instead of stretching the page sideways. */
+pre {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    font-size:13px
+}
+
+/* Show keyboard focus clearly on all interactive controls. */
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+    outline:3px solid #fae394;
+    outline-offset:3px
+}

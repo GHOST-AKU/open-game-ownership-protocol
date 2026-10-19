@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "game_version": "0.1.0",
+  "implementation": "Native offline Godot desktop source project",
+  "godot_version": "4.6.3.stable.official.7d41c59c4",
+  "verified_at": "2026-10-18T10:19:54.771641+00:00",
+  "repository_head": "f1a924078d988309f4f74734bf5868e7fd4b7b6c",
+  "working_tree": "Uncommitted native game and supporting documentation. Earlier two-track roadmap retained.",
+  "checks": [
+    {
+      "command": "godot --headless --path games/tetris --script tests/test_core.gd",
+      "result": "PASS",
+      "cases": 17,
+      "assertions": 167648,
+      "failures": 0
+    },
+    {
+      "command": "godot --headless --path games/tetris --script tests/test_scene.gd",
+      "result": "PASS",
+      "assertions": 30,
+      "failures": 0,
+      "scope": "Native input, held keys, rotation, hold, menus, pause, window focus, restart, language and local storage."
+    },
+    {
+      "command": "godot --headless --path games/tetris --quit-after 4",
+      "result": "PASS",
+      "scope": "Source project boot; the final scene/input check also loaded the updated scene."
+    },
+    {
+      "command": "python tools/check_docs.py",
+      "result": "PASS",
+      "markdown_files": 35,
+      "local_links_and_images": 317,
+      "errors": 0
+    },
+    {
+      "command": "git diff --check; git diff --no-index --check /dev/null <new source file>",
+      "result": "No whitespace diagnostics"
+    }
+  ],
+  "web_implementation_removed": true,
+  "old_web_archive_removed": true,
+  "executable_generated": false,
+  "export_commands_run": false,
+  "visual_inspection": false,
+  "windows_runtime_verified": false,
+  "scope": "Standalone game source only; OGOP License, wallet and settlement integration remain unimplemented.",
+  "sha256": {
+    ".gitignore": "531d0d253cec1addb97b2cb2d144b6589ff934513eb9c9b8cf882cb49e4c0c32",
+    "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "README.md": "b5121f4a98924b630b13cd55fb46838812a707aca0d840a947a15352119697f2",
+    "board_view.gd": "4b3c39830bd662d6a87efb8a5939489591b223d6a727499a0d7682962a919366",
+    "core.gd": "46f7873444bc9adaf7357b237476571b91b1207c701f61564a0d43015eeec348",
+    "game.gd": "77447303c15998e071fb9d5138945cb960881dce765c8d683249d9f7aa21bb6c",
+    "main.tscn": "bbb053ef1066765271602903ae60c564297a62ab87a14d5f94cec1d68f21bc1b",
+    "project.godot": "bf2a3a2c26b6d70132cf54849f6bf325163196aca85079e90ca5d5c540a9c07b",
+    "tests/test_core.gd": "42a7f270cf69de7f459d5f26cb998e4dce19927b3a929e16cb02234e51d312dc",
+    "tests/test_scene.gd": "02189a9ab0d2ed301858fc98e44e1f3b6150878509300255e101abb69c231bfc"
+  }
+}

@@ -6,3 +6,10 @@ whitepaper/*.log
 whitepaper/*.out
 whitepaper/*.synctex.gz
 whitepaper/*.toc
+.superpowers/
+node_modules/
+native/**/build/
+prototype/activation/artifacts/
+prototype/activation/runtime/
+games/tetris/bin/
+games/tetris/deployment.json
