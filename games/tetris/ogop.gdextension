@@ -1,0 +1,20 @@
+; Build and project wiring: settings here connect source files to the native desktop app.
+; Tell Godot how to call into the compiled native library.
+[configuration]
+; This must match the C entry function in native/register_types.cpp.
+entry_symbol = "ogop_library_init"
+; Require the supported Godot runtime version.
+compatibility_minimum = "4.6"
+; Do not hot-reload a library that owns live workers and secret state.
+reloadable = false
+
+; Pick the compiled library for this operating system and CPU architecture.
+[libraries]
+; Use the same local DLL filename for editor/debug runs.
+windows.debug.x86_64 = "res://bin/ogop_blocks.dll"
+; Use this DLL filename in an exported Windows build.
+windows.release.x86_64 = "res://bin/ogop_blocks.dll"
+; Use the local Linux shared object for editor/debug runs.
+linux.debug.x86_64 = "res://bin/ogop_blocks.so"
+; Use this shared object in an exported Linux build.
+linux.release.x86_64 = "res://bin/ogop_blocks.so"

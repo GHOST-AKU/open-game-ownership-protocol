@@ -27,6 +27,10 @@ OGOP 仍处于规范与验证阶段，不是生产就绪的游戏平台。
 | 白皮书 v0.3 | 审阅稿 |
 | 验证型 MVP | 尚未完成 |
 
+本地 MVP 已开始实现，0.2.0-dev 源码包含设备授权、原生游戏验权及首购／转售结算；已完成本地合约编译部署与 Linux 构建启动，Windows 已交叉编译并导出 EXE；完整业务运行尚未验收。入口见[本地 MVP](prototype/activation/README.md)与[开发状态](implementation/mvp-development-status.md)。
+
+2026-10-19 已补充 [Block Garden 测试 NFT](prototype/activation/NFT-MVP.md)：静态收藏封面、链上 metadata 与本地展示服务。新 NFT 对应新部署，旧游戏包需要重编译后才能识别；仍采用已披露的 sale-only 开发规则。
+
 当前优先事项是 [Issue #3](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3) 的 demo-first MVP：在本地开发链上，用两个真实密钥钱包、一个测试资产和一款可操作的小游戏，跑通首购、License 发行、游戏验证、原子二级销售、开发者分配、失败回滚和新旧持有者状态变化。测试资产不代表真实销售或生产安全。
 
 在这个闭环完成并获得外部反馈之前，项目不以继续扩展协议表面为默认目标。
@@ -36,6 +40,9 @@ OGOP 仍处于规范与验证阶段，不是生产就绪的游戏平台。
 - 想先理解项目：阅读[白皮书](whitepaper/open-game-ownership-protocol-whitepaper.md)。
 - 想核对协议规则：阅读 [Core](specification/core.md)、[Commerce](specification/commerce.md)、[Marketplace](specification/marketplace.md) 和 [Naming](specification/naming.md)。
 - 想了解当前实施目标：阅读 [MVP 范围](implementation/mvp.md)和[实施验收计划](implementation/commerce-marketplace-plan.md)。
+- 想安排开发、对外发布与早期采用：阅读[双路线图建议稿](implementation/development-release-roadmap.md)。
+- 想推进当前游戏验权：阅读[原生激活设计](implementation/game-activation-design.md)与[实施任务](implementation/game-activation-plan.md)；先完成已有 NFT 激活、离线重启和到期，再接交易。
+- 想推进本地原型：查看 [MVP 开发入口](prototype/activation/README.md)与 [OGOP Blocks 工程](games/tetris/README.md)；原生授权源码已接入，Linux 已构建并启动，Windows 已导出 EXE，完整流程仍待验收。
 - 想查看验证证据：阅读 [Core v0.2 验证范围](validation/core-v0.2/scope.md)与[运行报告](validation/core-v0.2/report.md)。
 - 想追踪未来设计和研究依据：阅读 [Core-next 提案](proposals/core-next.md)与[研究入口](research/README.md)。
 - 遇到文件冲突或版本疑问：以[文档地图](DOCUMENTATION_MAP.md)规定的职责和判定顺序为准；已批准决定及取代关系保存在 [DECISIONS](DECISIONS.md)。
@@ -47,6 +54,7 @@ OGOP 仍处于规范与验证阶段，不是生产就绪的游戏平台。
 | `specification/` | 当前正式规范正文 |
 | `whitepaper/` | 解释性白皮书及发布产物 |
 | `implementation/` | MVP 范围和待执行验收计划 |
+| `prototype/`、`native/`、`games/` | 本地 MVP 合约与工具、原生验证库、Godot 游戏源码 |
 | `validation/` | 语义模型、向量、运行方法和报告 |
 | `proposals/` | 尚未进入当前规范的设计 |
 | `research/` | 法律、经济、先例和来源研究 |
@@ -90,6 +98,10 @@ OGOP remains in the specification and validation stage. It is not a production-r
 | Whitepaper v0.3 | Review draft |
 | Validation MVP | Not yet complete |
 
+Local MVP implementation has started. The 0.2.0-dev source covers device authorization, native game verification, and primary/secondary settlement. Contracts have been built and deployed locally, and the Linux game has been built and started. Windows EXE has been cross-compiled and exported; full workflow acceptance is pending. See the [local MVP entry](prototype/activation/README.md) and [development status](implementation/mvp-development-status.md) (maintained in Chinese).
+
+2026-10-19: the [Block Garden test NFT](prototype/activation/NFT-MVP.md) adds collectible artwork, on-chain metadata, and a local display-resource service. It uses a new deployment, so previous game binaries need rebuilding to recognize it. The disclosed sale-only development restriction remains.
+
 The current priority is the demo-first MVP tracked in [Issue #3](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3): on a local development chain, use two real-key wallets, one test asset, and one playable mini-game to complete primary purchase, License issuance, game verification, atomic secondary sale, developer allocation, failure rollback, and the state changes of the old and new holders. The test asset does not represent a real sale or production security.
 
 Until that closed loop is complete and has received external feedback, the project does not treat further expansion of the protocol surface as its default objective.
@@ -99,6 +111,9 @@ Until that closed loop is complete and has received external feedback, the proje
 - To understand the project first, read the [whitepaper](whitepaper/open-game-ownership-protocol-whitepaper.md).
 - To check protocol rules, read [Core](specification/core.md#english), [Commerce](specification/commerce.md#english), [Marketplace](specification/marketplace.md#english), and [Naming](specification/naming.md#english).
 - To understand the current implementation objective, read the [MVP scope](implementation/mvp.md) and [implementation acceptance plan](implementation/commerce-marketplace-plan.md).
+- To plan development, public releases, and early adoption, read the [proposed two-track roadmap](implementation/development-release-roadmap.md) (currently maintained in Chinese).
+- To advance the current game authorization work, read the [native activation design](implementation/game-activation-design.md) and [implementation tasks](implementation/game-activation-plan.md) (currently maintained in Chinese); existing-NFT activation, offline restart, and expiry come before commerce integration.
+- To work on the local prototype, see the [MVP development entry](prototype/activation/README.md) and [OGOP Blocks project](games/tetris/README.md); native authorization is integrated, the Linux game has been built and started, and Windows EXE has been exported. Full workflow acceptance is pending.
 - To inspect validation evidence, read the [Core v0.2 validation scope](validation/core-v0.2/scope.md) and [run report](validation/core-v0.2/report.md) (currently maintained in Chinese).
 - To track future designs and the research basis, read the [Core-next proposal](proposals/core-next.md) and [research entry point](research/README.md) (currently maintained in Chinese).
 - For file conflicts or version questions, follow the responsibilities and adjudication order in the [Documentation Map](DOCUMENTATION_MAP.md#english); approved decisions and supersession relationships are preserved in [DECISIONS](DECISIONS.md#english).
@@ -110,6 +125,7 @@ Until that closed loop is complete and has received external feedback, the proje
 | `specification/` | Current formal specification text |
 | `whitepaper/` | Explanatory whitepaper and publication artifacts |
 | `implementation/` | MVP scope and pending execution acceptance plan |
+| `prototype/`, `native/`, `games/` | Local MVP contracts and tools, native verification library, and Godot game source |
 | `validation/` | Semantic models, vectors, execution method, and reports |
 | `proposals/` | Designs not yet incorporated into the current specification |
 | `research/` | Research on law, economics, precedents, and sources |

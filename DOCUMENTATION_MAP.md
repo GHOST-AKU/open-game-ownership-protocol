@@ -43,7 +43,9 @@
 |---|---|---|
 | [whitepaper/](whitepaper/open-game-ownership-protocol-whitepaper.md) | 解释性 | 面向读者说明目标、理由和边界 |
 | [proposals/](proposals/core-next.md) | 提案 | 保存尚未进入正式规范的设计 |
-| [implementation/](implementation/mvp.md) | 实施 | 保存 MVP 范围和待执行验收计划 |
+| [implementation/](implementation/mvp.md) | 实施 | 保存 MVP 范围、待执行验收计划、[开发与发布路线建议](implementation/development-release-roadmap.md)及[原生游戏激活设计](implementation/game-activation-design.md)与[实施任务](implementation/game-activation-plan.md) |
+| [games/](games/tetris/README.md) | 本地离线游戏 | 保存 Godot 游戏及原生规则适配源码；Linux 已构建并启动，Windows 已导出 EXE，完整流程待验收 |
+| [prototype/](prototype/activation/README.md)、[native/](native/activation-core/README.md) | 开发实现 | 保存本地合约、[测试 NFT](prototype/activation/NFT-MVP.md)、钱包工具入口和进程内验证库；[开发状态](implementation/mvp-development-status.md)不等于验收报告 |
 | [validation/](validation/core-v0.2/scope.md) | 验证证据 | 保存模型、向量、运行方法和实际报告 |
 | [research/](research/README.md) | 研究 | 保存法源、经济分析、先例与不确定性 |
 
@@ -88,7 +90,9 @@ The following files use English as their maintenance source: `CONTRIBUTING.md`, 
 |---|---|---|
 | [whitepaper/](whitepaper/open-game-ownership-protocol-whitepaper.md) | Explanatory | Explains goals, rationale, and boundaries for readers |
 | [proposals/](proposals/core-next.md) | Proposal | Preserves designs that have not entered a formal specification |
-| [implementation/](implementation/mvp.md) | Implementation | Preserves the MVP scope and pending acceptance plan |
+| [implementation/](implementation/mvp.md) | Implementation | Preserves the MVP scope, pending acceptance plan, [proposed development and release roadmap](implementation/development-release-roadmap.md), [native game activation design](implementation/game-activation-design.md), and [implementation tasks](implementation/game-activation-plan.md) |
+| [games/](games/tetris/README.md) | Native offline game | Preserves Godot game and native rules adapter source; the Linux game has been built and started, Windows EXE has been exported, and full workflow acceptance is pending |
+| [prototype/](prototype/activation/README.md), [native/](native/activation-core/README.md) | Development implementation | Preserves local contracts, the [test NFT](prototype/activation/NFT-MVP.md), wallet-tool entry, and in-process verification source; [development status](implementation/mvp-development-status.md) is not an acceptance report |
 | [validation/](validation/core-v0.2/scope.md) | Validation evidence | Preserves models, vectors, execution methods, and actual reports |
 | [research/](research/README.md) | Research | Preserves legal sources, economic analysis, precedent, and uncertainty |
 

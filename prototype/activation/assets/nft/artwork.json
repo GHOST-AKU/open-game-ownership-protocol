@@ -1,0 +1,10 @@
+{
+  "format": "ogop-local-artwork-0.1",
+  "title": "Block Garden",
+  "file": "block-garden.png",
+  "media_type": "image/png",
+  "width": 1024,
+  "height": 1536,
+  "sha256": "b51afa788694d976ea6530db521b4b5f9bcfcc487f9bf71075a3f95d2b22ad1d",
+  "provenance": "Generated for the OGOP Blocks local MVP; serial-free cover shared by its test licenses."
+}

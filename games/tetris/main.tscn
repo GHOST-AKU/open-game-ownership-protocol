@@ -1,0 +1,23 @@
+; Build and project wiring: settings here connect source files to the native desktop app.
+; Describe one scene with one external script resource.
+[gd_scene load_steps=2 format=3]
+
+; Load the script that creates the rest of the interface at runtime.
+[ext_resource type="Script" path="res://game.gd" id="1_game"]
+
+; Create the full-window Control node that owns the UI script.
+[node name="OGOPBlocks" type="Control"]
+; Use anchor-based placement for this root Control.
+layout_mode = 3
+; Stretch the root to its parent viewport.
+anchors_preset = 15
+; Reach the right edge of the available viewport.
+anchor_right = 1.0
+; Reach the bottom edge of the available viewport.
+anchor_bottom = 1.0
+; Grow on both horizontal sides if minimum sizes require it.
+grow_horizontal = 2
+; Grow on both vertical sides if minimum sizes require it.
+grow_vertical = 2
+; Attach the external game.gd resource to this root node.
+script = ExtResource("1_game")
