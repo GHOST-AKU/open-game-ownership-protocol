@@ -158,7 +158,7 @@ async function handle(req, res)
             return respond(200, shop.artwork.bytes, 'image/png');
         // Route only the supported HTTP method for this endpoint.
         if (req.method === 'GET' && [ '/', '/page.mjs', '/style.css',
-            ...(shop ? ['/shop', '/shop-page.mjs', '/shop.css'] : []) ].includes(url.pathname))
+            ...(shop ? ['/shop', '/shop-page.mjs', '/shop-i18n.mjs', '/shop.css'] : []) ].includes(url.pathname))
         {
             // Match an explicit route; arbitrary filesystem paths are not accepted.
             const name = url.pathname === '/shop' || (shop && url.pathname === '/') ? 'shop.html' :
