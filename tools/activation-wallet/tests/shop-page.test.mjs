@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {translate, messages} from '../public/shop-i18n.mjs';
 
 const source = await readFile(new URL('../public/shop-page.mjs', import.meta.url), 'utf8');
 const html = await readFile(new URL('../public/shop.html', import.meta.url), 'utf8');
@@ -20,12 +21,25 @@ function element() {
         replaceChildren(...items) { this.children = items; }};
 }
 
-async function page({balance = 900, pending = false, mintingOpen = true} = {}) {
+async function page({balance = 900, pending = false, mintingOpen = true, locale, blockedStorage = false,
+    hasWallet = true, requestError, hash = '#' + 'f'.repeat(64), savedSession} = {}) {
     const elements = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match => [match[1], element()]));
+    const localized = [...html.matchAll(/<[^>]+\bdata-i18n(?:-aria|-alt)?="[^"]+"[^>]*>/g)].map(([tag]) => {
+        const id = tag.match(/\bid="([^"]+)"/)?.[1];
+        const node = elements.get(id) ?? element();
+        node.dataset = {};
+        for (const [, suffix, key] of tag.matchAll(/data-i18n(-aria|-alt)?="([^"]+)"/g))
+            node.dataset[suffix === '-aria' ? 'i18nAria' : suffix === '-alt' ? 'i18nAlt' : 'i18n'] = key;
+        node.setAttribute = (name, value) => { node[name] = value; };
+        return node;
+    });
+    const preferences = new Map(locale ? [['ogop.shop.language', locale]] : []);
     const storage = new Map();
+    if (savedSession) storage.set('ogop.shop.session', savedSession);
     const receipts = new Map();
     const requests = [];
     const walletRequests = [];
+    const discoveryTimers = [];
     const state = {balance, allowance: 0, licenses: [{token_id: '3', fixture: false}], next: 4};
     const key = `ogop.shop.purchase:${deployment.genesis_hash}:${registry}:${owner}`;
     if (pending) storage.set(key, JSON.stringify({owner, hash: '0xpending', token_id: '4'}));
@@ -53,21 +67,27 @@ async function page({balance = 900, pending = false, mintingOpen = true} = {}) {
         return hash;
     }};
     const events = new Map();
-    const sandbox = {document: {getElementById: id => elements.get(id), createElement: element},
+    const document = {getElementById: id => elements.get(id), createElement: element, documentElement: {},
+        querySelectorAll: selector => localized.filter(node => Object.hasOwn(node.dataset,
+            selector === '[data-i18n]' ? 'i18n' : selector === '[data-i18n-aria]' ? 'i18nAria' : 'i18nAlt'))};
+    const sandbox = {document, translate, messages,
+        localStorage: {getItem(key) { if (blockedStorage) throw new Error('Storage denied'); return preferences.get(key); },
+            setItem(key, value) { if (blockedStorage) throw new Error('Storage denied'); preferences.set(key, value); }},
         sessionStorage: {getItem: key => storage.get(key), setItem: (key, value) => storage.set(key, value),
             removeItem: key => storage.delete(key)},
-        location: {hash: '#test-session', pathname: '/shop'}, history: {replaceState() {}},
+        location: {hash, pathname: '/shop'}, history: {replaceState() {}},
         Event: class {constructor(type) { this.type = type; }},
-        setTimeout(callback, delay) { if (delay !== 600) queueMicrotask(callback); },
+        setTimeout(callback, delay) { if (delay === 600) discoveryTimers.push(callback); else queueMicrotask(callback); },
         window: {addEventListener: (type, handler) => events.set(type, handler),
             dispatchEvent(event) {
-                if (event.type === 'eip6963:requestProvider') events.get('eip6963:announceProvider')({
+                if (hasWallet && event.type === 'eip6963:requestProvider') events.get('eip6963:announceProvider')({
                     detail: {info: {uuid: 'test-wallet', name: 'Test wallet'}, provider}});
             }},
         async fetch(route, options) {
             const url = new URL(route, 'http://shop.local');
             const body = options.body ? JSON.parse(options.body) : undefined;
-            requests.push({route: url.pathname, body});
+            requests.push({route: url.pathname, body, session: options.headers['x-ogop-session']});
+            if (requestError) return {ok: false, json: async () => ({error: requestError})};
             let result;
             if (url.pathname === '/v1/request') result = {deployment};
             else if (url.pathname === '/v1/shop') result = catalog();
@@ -81,11 +101,14 @@ async function page({balance = 900, pending = false, mintingOpen = true} = {}) {
             return {ok: true, json: async () => structuredClone(result)};
         }};
     vm.createContext(sandbox);
-    await vm.runInContext(`(async () => { ${source}\n })()`, sandbox);
+    const importLine = "import {translate, messages} from './shop-i18n.mjs';";
+    assert.ok(source.includes(importLine), 'use the real translator in the page and test');
+    await vm.runInContext(`(async () => { ${source.replace(importLine, '')}\n })()`, sandbox);
     elements.get('wallet').value = 'test-wallet';
     const click = id => elements.get(id).handlers.click();
-    await click('connect');
-    return {elements, state, storage, key, receipts, requests, walletRequests, click};
+    if (hasWallet && !requestError) await click('connect');
+    return {elements, state, storage, key, receipts, requests, walletRequests, click, document, preferences, localized,
+        finishDiscovery: () => discoveryTimers.forEach(callback => callback())};
 }
 
 test('one wallet can buy two more licenses after its first purchase', async () => {
@@ -131,4 +154,84 @@ test('owning a license does not bypass the balance check or allow duplicate clic
     assert.equal(funded.state.balance, 800);
     assert.deepEqual(funded.state.licenses.map(item => item.token_id), ['3', '4']);
     assert.equal(funded.requests.filter(item => item.route === '/v1/shop/quote').length, 1);
+});
+
+test('language switching translates checkout without changing the wallet or sending a payment', async () => {
+    const p = await page();
+    const language = p.elements.get('language');
+    assert.ok(language, 'the storefront needs a language selector');
+    const before = p.walletRequests.length;
+    language.value = 'en';
+    await language.handlers.change();
+    assert.match(p.elements.get('buy').textContent, /Approve.*buy again/);
+    assert.match(p.elements.get('status').textContent, /Wallet connected/);
+    assert.equal(p.elements.get('account').textContent, owner);
+    assert.equal(p.walletRequests.length, before);
+    await p.click('buy');
+    assert.match(p.elements.get('status').textContent, /Purchase confirmed/);
+    assert.match(p.elements.get('collection-heading').textContent, /2 licenses/);
+    language.value = 'zh'; await language.handlers.change();
+    assert.match(p.elements.get('status').textContent, /购买已确认/);
+    assert.match(p.elements.get('activity').children[0].textContent, /购买已确认/);
+    assert.equal(p.state.balance, 800);
+});
+
+test('switching language keeps unresolved payments blocked and translates errors', async () => {
+    const p = await page({pending: true});
+    assert.ok(p.elements.get('language'), 'the storefront needs a language selector');
+    p.elements.get('language').value = 'en'; await p.elements.get('language').handlers.change();
+    assert.equal(p.elements.get('buy').disabled, true);
+    assert.match(p.elements.get('buy').textContent, /pending/);
+    assert.equal(p.storage.has(p.key), true);
+    const poor = await page({balance: 99});
+    await poor.click('buy');
+    poor.elements.get('language').value = 'en'; await poor.elements.get('language').handlers.change();
+    assert.match(poor.elements.get('status').textContent, /Not enough DEV/);
+});
+
+test('translations cover static markup and matching parameters in both languages', () => {
+    for (const [key, pair] of Object.entries(messages)) {
+        assert.equal(pair.length, 2, key);
+        assert.ok(pair.every(text => typeof text === 'string' && text.length > 0), key);
+        const parameters = text => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort();
+        assert.deepEqual(parameters(pair[0]), parameters(pair[1]), key);
+    }
+    for (const [, key] of html.matchAll(/data-i18n(?:-aria|-alt)?="([^"]+)"/g)) {
+        assert.ok(messages[key], key);
+        assert.equal(translate('en', key), messages[key][1]);
+    }
+    assert.equal(translate('en', 'copyFallback', {registry: '<wallet>', tokenId: 7}),
+        'License contract: <wallet>, Token ID: 7');
+});
+
+test('saved language is restored and denied preference storage still allows switching', async () => {
+    const p = await page({locale: 'en'});
+    assert.equal(p.document.documentElement.lang, 'en');
+    assert.equal(p.document.title, 'OGOP Blocks · OGOP Store');
+    assert.ok(p.localized.every(node => !node.dataset.i18n || node.textContent === translate('en', node.dataset.i18n)));
+    const denied = await page({blockedStorage: true});
+    denied.elements.get('language').value = 'en'; await denied.elements.get('language').handlers.change();
+    assert.equal(denied.document.documentElement.lang, 'en');
+    assert.match(denied.elements.get('buy').textContent, /Approve/);
+});
+
+test('wallet discovery does not overwrite a deployment mismatch error', async () => {
+    const p = await page({hasWallet: false, requestError: 'CHAIN_OR_DEPLOYMENT_CHANGED', locale: 'en'});
+    assert.match(p.elements.get('status').textContent, /does not match this game/);
+    p.finishDiscovery();
+    assert.match(p.elements.get('status').textContent, /does not match this game/);
+    p.elements.get('language').value = 'zh'; await p.elements.get('language').handlers.change();
+    assert.match(p.elements.get('status').textContent, /本地链与这份游戏配置不一致/);
+    assert.equal(p.elements.get('connect').disabled, true);
+    assert.match(p.elements.get('wallet').options[0].textContent, /未发现/);
+});
+
+test('reloading a navigation anchor keeps the saved shop session and pending recovery', async () => {
+    for (const hash of ['#overview', '#library', '#how-to-play', '']) {
+        const p = await page({hash, savedSession: 'original-secret', pending: true});
+        assert.ok(p.requests.every(request => request.session === 'original-secret'), hash);
+        assert.equal(p.storage.get('ogop.shop.session'), 'original-secret');
+        assert.equal(p.storage.has(p.key), true);
+        assert.equal(p.elements.get('buy').disabled, true);
+    }
 });
