@@ -93,14 +93,18 @@ function render() {
     $('watch-asset').disabled = busy || !account || !catalog?.asset || !deployment;
     $('faucet').disabled = busy || !account || !state || Boolean(state?.faucet_complete);
     $('faucet').textContent = state?.faucet_complete ? '本次测试币已领取' : '领取 1,000 DEV + 0.01 测试 ETH';
-    $('buy').disabled = busy || !account || !state || !catalog?.minting_open || ownsPurchase || Boolean(pending);
-    $('buy').textContent = pending ? '购买结果待确认，请刷新' : ownsPurchase ? '已拥有游戏许可' :
+    // Each confirmed checkout buys one more license; existing NFTs do not close the counter.
+    $('buy').disabled = busy || !account || !state || !catalog?.minting_open || Boolean(pending);
+    $('buy').textContent = pending ? '购买结果待确认，请刷新' :
         !catalog ? '连接钱包后购买 · 100 DEV' : !catalog.minting_open ? '新销售已停止' :
-        BigInt(state?.allowance ?? '0') >= 100n ? '购买游戏许可 · 100 DEV' : '授权并购买 · 100 DEV';
+        BigInt(state?.allowance ?? '0') >= 100n ?
+            (ownsPurchase ? '再购买一份 · 100 DEV' : '购买游戏许可 · 100 DEV') :
+            (ownsPurchase ? '授权并再购买 · 100 DEV' : '授权并购买 · 100 DEV');
     $('play').disabled = busy || licenses.length === 0;
     $('account').textContent = account ?? '支持 MetaMask、Rabby 等浏览器钱包的普通账户。';
     $('balance').textContent = state ? `${state.balance} DEV` : '— DEV';
     $('gas').textContent = state ? `${(Number(BigInt(state.gas_balance)) / 1e18).toFixed(6)} ETH` : '— ETH';
+    $('collection-heading').textContent = `3. 我的游戏许可 · ${licenses.length} 份`;
     $('empty').hidden = licenses.length > 0;
     $('empty').textContent = account ? '这个钱包还没有游戏许可。领取测试币后即可购买。' : '连接钱包后，在这里查看你的 License NFT。';
     $('licenses').replaceChildren();
@@ -157,7 +161,7 @@ async function sync() {
         if (receipt?.status === '0x0') { rememberPending(null); note('上一笔购买已回滚，可核对余额后重新购买。'); }
         else if (receipt?.status === '0x1' && next.wallet.licenses.some(item => item.token_id === pending.token_id)) {
             const hash = pending.hash; rememberPending(null);
-            note('购买已确认，License NFT 已在当前钱包。现在可以打开游戏验证。', hash);
+            note(`购买已确认，当前钱包共持有 ${next.wallet.licenses.length} 份游戏许可。可以继续购买或打开游戏验证。`, hash);
         }
     }
     render();
@@ -260,7 +264,6 @@ action('buy', async () => {
     const current = await context();
     await sync();
     if (pending) throw new Error('上一笔购买尚待确认，请先刷新核对。');
-    if (catalog.wallet.licenses.some(item => !item.fixture)) throw new Error('当前钱包已经拥有游戏许可。');
     if (BigInt(catalog.wallet.balance) < 100n) throw new Error('DEV 不足，请先领取测试币。');
     if (BigInt(catalog.wallet.gas_balance) === 0n) throw new Error('缺少本地手续费，请先领取测试 ETH。');
     const prepared = await api('shop/quote', {owner: current.account});
