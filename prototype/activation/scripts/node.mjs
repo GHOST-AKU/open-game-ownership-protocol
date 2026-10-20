@@ -21,6 +21,8 @@ const exists = async filename => {
 };
 const deploymentPath = directory + 'deployment.json';
 const deployment = await exists(deploymentPath) ? JSON.parse(await readFile(deploymentPath, 'utf8')) : null;
+// A shop bundle must never start a writable node without the game's pinned identity.
+if (has('--shop') && !deployment) throw new Error('缺少配套 deployment.json，已停止启动以保留现有链状态。');
 
 // The Windows launcher waits for identity, rather than guessing that three seconds is enough.
 if (has('--verify')) {
@@ -48,6 +50,10 @@ if (has('--verify')) {
     console.log('本地链身份匹配，商店可以启动。');
     process.exit(0);
 }
+// Check required shop inputs before looking for or starting any local node.
+const shopState = directory + 'shop-chain-state.json';
+const snapshot = has('--shop') || await exists(shopState) ? shopState : directory + 'anvil-state.json';
+if (has('--shop') && !await exists(snapshot)) throw new Error('缺少配套 shop-chain-state.json，已停止启动以避免创建空链。');
 // Create the output directory if this is the first run.
 await mkdir(directory, {recursive : true});
 const occupied = await new Promise(resolve => {
@@ -62,9 +68,6 @@ const occupied = await new Promise(resolve => {
 if (occupied)
     throw new Error('8545 端口已有程序运行。请关闭之前启动的开发链窗口，再重试；现有程序和链状态均已保留。');
 // Prefer the shop snapshot when it exists; it contains the licenses purchased in the Windows demo.
-const shopState = directory + 'shop-chain-state.json';
-const snapshot = has('--shop') || await exists(shopState) ? shopState : directory + 'anvil-state.json';
-if (has('--shop') && !await exists(snapshot)) throw new Error('缺少配套 shop-chain-state.json，已停止启动以避免创建空链。');
 let timestamp = [];
 if (deployment && await exists(snapshot)) {
     const prepared = await prepareChainState(snapshot, deployment);

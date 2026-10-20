@@ -62,6 +62,8 @@ Windows 更新包提供 `start-shop.cmd`、`start-nft.cmd` 和新的 `start.cmd`
 `shop-chain-state.json.before-genesis-repair-<随机编号>.json`。
 账户、余额、合约存储、已有许可、交易与非零区块均保留；不会恢复初始快照或重新部署。
 快照缺少原始创世块或许可合约不匹配时会停止，保留原文件。
+商店启动前也必须存在配套 `deployment.json` 和 `shop-chain-state.json`；
+缺少任一文件会立即停止，不启动可写节点。
 
 更新时先关闭原开发链与商店窗口，覆盖修复文件，然后运行 `start.cmd`。
 启动器会等待并核对 chain ID、创世块和许可合约代码后再打开商店。
