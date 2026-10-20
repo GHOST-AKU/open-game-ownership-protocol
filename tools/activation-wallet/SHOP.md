@@ -52,6 +52,27 @@ Windows 更新包提供 `start-shop.cmd`、`start-nft.cmd` 和新的 `start.cmd`
 `start-shop.cmd` 使用随包 Node，自动打开浏览器；“打开本地游戏”使用运行包里的固定 EXE 路径。
 源码目录没有导出的 EXE 时，请使用 Godot 启动工程。
 
+### 重启后提示链不匹配
+
+早期 Windows 包的 Anvil 快照会混入多个第 0 块；恢复时可能选择错误的创世块，
+导致首次可用、重启后报“本地链与这份游戏配置不一致”。这不代表 DEV 已经消失。
+
+修复版 `start-chain.cmd` 使用 `scripts/node.mjs --shop`：先按游戏绑定的创世块哈希
+筛选快照里的第 0 块，并固定 Anvil 的创世时间戳。修复前保留原文件的唯一备份
+`shop-chain-state.json.before-genesis-repair-<随机编号>.json`。
+账户、余额、合约存储、已有许可、交易与非零区块均保留；不会恢复初始快照或重新部署。
+快照缺少原始创世块或许可合约不匹配时会停止，保留原文件。
+
+更新时先关闭原开发链与商店窗口，覆盖修复文件，然后运行 `start.cmd`。
+启动器会等待并核对 chain ID、创世块和许可合约代码后再打开商店。
+若仍失败，双击 `diagnose-chain.cmd`，查看期望与实际链身份；该入口仅作只读检查。
+端口 8545 已被占用时不会替换或结束现有程序。
+
+针对这个故障，已在隔离的 Linux Anvil 1.7.1 上复现旧启动方式导致的创世块错配；
+修复后完成本地转入 DEV、支付购买 License NFT，再连续重启两次，核对创世块、
+合约代码、NFT 持有人、900 DEV 余额、报价 nonce 和购买回执均保留。
+另有快照备份、数据保留与拒绝不匹配快照的回归检查。Windows 启动与浏览器钱包仍需实机确认。
+
 ## 代币和报价
 
 - 复用已有 `TestAsset.sol`：符号 **DEV**，小数位 **0**。没有新增第二种支付币或修改合约。
@@ -85,6 +106,8 @@ Windows 更新包提供 `start-shop.cmd`、`start-nft.cmd` 和新的 `start.cmd`
 | [shop.html](public/shop.html) | 单商品、连接钱包、领取、购买、已持有许可 |
 | [shop-page.mjs](public/shop-page.mjs) | 钱包发现、网络检查、支付确认、回执和持有状态 |
 | [shop.css](public/shop.css) | 沿用已有深绿色钱包界面与 Block Garden 封面 |
+| [chain-state.mjs](../../prototype/activation/scripts/chain-state.mjs) | 按绑定哈希修复重复创世块，备份并保留玩家链状态 |
+| [node.mjs](../../prototype/activation/scripts/node.mjs) | 固定创世时间戳启动配套链，或只读核对实际链身份 |
 
 新代码继续采用英文注释。没有引入前端框架、打包器、外部数据库或新的产品依赖。
 普通游戏钱包进程不启用发币／报价接口。开发发行方使用公开 Anvil 测试账户，

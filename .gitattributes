@@ -4,6 +4,8 @@ validation/core-v0.2/** text eol=lf
 # Publication input hashes refer to committed bytes on every checkout.
 *.md text eol=lf
 *.ps1 text eol=lf
+# Windows launchers keep native line endings when checked out or packaged.
+*.cmd text eol=crlf
 *.py text eol=lf
 *.lua text eol=lf
 *.tex text eol=lf
