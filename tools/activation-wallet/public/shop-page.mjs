@@ -90,6 +90,7 @@ function render() {
     $('connect').disabled = busy || providers.size === 0 || !deployment;
     $('wallet').disabled = busy;
     $('refresh').disabled = busy || !account;
+    $('watch-asset').disabled = busy || !account || !catalog?.asset || !deployment;
     $('faucet').disabled = busy || !account || !state || Boolean(state?.faucet_complete);
     $('faucet').textContent = state?.faucet_complete ? '本次测试币已领取' : '领取 1,000 DEV + 0.01 测试 ETH';
     $('buy').disabled = busy || !account || !state || !catalog?.minting_open || ownsPurchase || Boolean(pending);
@@ -221,6 +222,32 @@ action('connect', async () => {
     } finally { connecting = false; }
 });
 action('refresh', sync);
+action('watch-asset', async () => {
+    // Borrow the same account, chain, and genesis checks used before checkout.
+    const current = await context();
+    if (catalog?.asset !== deployment.asset) throw new Error('SHOP_CONTRACT_IDENTITY_MISMATCH');
+    // Read the deployed address; a new local deployment must never suggest an old token.
+    const manual = `请在本地 Anvil 网络手动导入：合约 ${deployment.asset}，符号 DEV，小数位 0。`;
+    let accepted;
+    try {
+        // This edits the wallet's display list. No transaction or spending approval takes place.
+        accepted = await current.provider.request({method: 'wallet_watchAsset', params: {
+            type: 'ERC20', options: {address: deployment.asset, symbol: 'DEV', decimals: 0},
+        }});
+    } catch (error) {
+        // A missing wallet feature should leave a friendly route to the very same DEV balance.
+        await context(current);
+        if (error.code === 4001) { note(`已取消添加 DEV。${manual}`); return; }
+        if (error.code === 4200 || error.code === -32601) {
+            note(`这个钱包不支持自动添加代币。${manual}`); return;
+        }
+        note(`钱包未完成添加 DEV：${explain(error)} ${manual}`); return;
+    }
+    // An account or network switch invalidates the result just like it does during checkout.
+    await context(current);
+    note(accepted === true ? '钱包已接受添加 DEV 的请求，请打开钱包查看代币列表。' :
+        `钱包未确认添加 DEV。${manual}`);
+});
 action('faucet', async () => {
     const current = await context();
     note('正在发放测试币和本地手续费，请等待回执确认。');

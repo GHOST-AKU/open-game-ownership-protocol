@@ -37,6 +37,9 @@
           <p id="account" class="account">支持 MetaMask、Rabby 等浏览器钱包的普通账户。</p>
           <div class="balance-row"><span>测试币余额</span><strong id="balance">— DEV</strong></div>
           <div class="balance-row"><span>手续费余额</span><span id="gas">— ETH</span></div>
+          <!-- The wallet owns its token list; let the player invite DEV into it. -->
+          <button id="watch-asset" class="secondary full" type="button" disabled>添加 DEV 到钱包</button>
+          <p class="hint">连接后可让钱包显示 DEV 余额；此操作无需支付手续费。不支持自动添加时，可按下方合约信息手动导入。</p>
         </section>
 
         <section class="checkout" aria-labelledby="checkout-heading">
@@ -70,6 +73,7 @@
         <dt>License 合约</dt><dd id="registry">—</dd><dt>DEV 合约</dt><dd id="asset">—</dd>
         <dt>本次部署指纹</dt><dd id="deployment">—</dd></dl>
       <p class="hint">钱包导入 NFT 时，填写这里的 License 合约和“我的游戏许可”中的 Token ID。</p>
+      <p class="hint">手动导入 DEV：选择本地 Anvil 网络，填写 DEV 合约地址、符号 DEV、小数位 0。</p>
     </details>
   </main>
   <footer>OGOP 本地 MVP · 购买记录写入本机开发链，游戏验证由原生程序完成。</footer>
