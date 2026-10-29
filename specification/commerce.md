@@ -65,7 +65,7 @@ AND 不存在有效的 Owner 退款处理中限制
 
 #### 2.4 转售、赠与、恢复与迁移
 
-所有普通转让入口使用同一资格判定，并按销售、赠与或豁免赠与完成。原生转让、operator、批量调用和 self-transfer 不成为绕过入口；恢复与迁移采用明确定义的例外映射。适配器的可变订单回复不足以实现全局约束，因此这些资格事实须纳入后续版本可验证状态。现有 v0.2 的固定字段和 107 个案例均未覆盖它们，不向已发行许可追加强制新政策。
+所有普通转让入口使用同一资格判定，并按销售、赠与或豁免赠与完成。原生转让、operator、批量调用和 self-transfer 不成为绕过入口；恢复与迁移采用明确定义的例外映射。适配器的可变订单回复不足以实现全局约束，因此这些资格事实须纳入后续版本可验证状态。现有 v0.2 的固定字段和 [112 个模型案例](../validation/core-v0.2/scope.md)均未覆盖它们，不向已发行许可追加强制新政策。
 
 普通转让以后，原订单路径保持关闭；A→B→A、二级退货、重新上架均不恢复。礼物可以没有二级销售订单，但不是绕过转让资格的入口。免费发行且没有普通首购退款承诺的 License 须在发行记录中明确该事实，仍遵守已承诺的产品转售时间。
 
@@ -343,7 +343,7 @@ In a non-atomic refund, withdrawal of the protocol application by the Owner or e
 
 #### 2.4 Resale, Gifts, Recovery, and Migration
 
-All ordinary transfer entry points use the same eligibility test and complete as a sale, gift, or allowance-exempt gift. Native transfer, operator, batched calls, and self-transfer do not become bypasses; recovery and migration use explicitly defined exception mappings. A mutable order response from an adapter is insufficient to enforce a global constraint, so these eligibility facts MUST be incorporated into verifiable state in a later version. The fixed fields and 107 cases of existing v0.2 do not cover them, and mandatory new policy is not imposed retroactively on issued Licenses.
+All ordinary transfer entry points use the same eligibility test and complete as a sale, gift, or allowance-exempt gift. Native transfer, operator, batched calls, and self-transfer do not become bypasses; recovery and migration use explicitly defined exception mappings. A mutable order response from an adapter is insufficient to enforce a global constraint, so these eligibility facts MUST be incorporated into verifiable state in a later version. The fixed fields and [112 model cases](../validation/core-v0.2/scope.md) of existing v0.2 do not cover them, and mandatory new policy is not imposed retroactively on issued Licenses.
 
 After an ordinary transfer, the original-order path remains closed; A→B→A, a secondary return, or relisting does not restore it. A gift MAY have no secondary-sale order, but it is not an entry point for bypassing transfer eligibility. A License issued for free with no ordinary primary-purchase refund commitment MUST explicitly record that fact in its issuance record and still comply with the committed product resale time.
 

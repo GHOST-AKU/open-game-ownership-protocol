@@ -2,7 +2,7 @@
 
 版本：0.2.0-dev 源码。运行目标：Godot 4.6.x 标准版与 C++ 原生扩展。**Linux 版本已构建、导出并完成无界面启动检查；Windows 已交叉编译并导出 EXE。完整钱包授权流程未验收。若没有对应平台原生模块，游戏保持锁定。**
 
-完整环境、部署、后续构建及操作说明见[本地 MVP 开发入口](../../prototype/activation/README.md)。原生库构建说明见[授权内核](../../native/activation-core/README.md)。用户当前要求先不编译，下面不包含已经执行过构建的声明。
+完整环境、部署、后续构建及操作说明见[本地 MVP 开发入口](../../prototype/activation/README.md)。原生库构建说明见[授权内核](../../native/activation-core/README.md)。构建与业务验收分别记录，最新发行见[当前实施状态](../../implementation/current-status.md)。
 
 ## 玩家流程
 
@@ -45,9 +45,9 @@
 
 ## 既有验证记录的边界
 
-[verification.json](verification.json)和 `tests/` 保存 0.1.0 独立游戏的历史材料，不覆盖当前授权版、C++ 规则迁移、链上合约或钱包联调。旧场景检查针对旧的无授权入口，不能直接当作 0.2.0 的通过结果。本次没有新增或运行测试，也没有视觉验收。
+[verification.json](verification.json)和 `tests/` 保存 0.1.0 独立游戏的历史材料，不覆盖当前授权版、C++ 规则迁移、链上合约或钱包联调。旧场景检查针对旧的无授权入口，不能直接当作 0.2.0 的通过结果。这些历史材料不能作为当前集成版的测试或视觉验收记录。
 
-当前完成度见[开发状态](../../implementation/mvp-development-status.md)。尚未交付可直接运行的原生库或 EXE，未声明授权版已通过验收。
+当前完成度见[当前实施状态](../../implementation/current-status.md)。原生库和 EXE 不随源码提交；Windows 运行包通过 [alpha.2 预发布](../../implementation/releases/ogop-blocks-v0.2.0-alpha.2.md)提供。Windows 实机和真实钱包完整流程尚未验收。
 
 ## 许可
 
@@ -59,4 +59,4 @@ For the annotated source, start with the [friendly source tour](../../implementa
 
 OGOP Blocks 0.2.0-dev is a native Godot 4.6.x source project with an in-process C++ authorization and game-rules module. The source covers wallet activation, device grants, evidence verification, fixed offline expiry, restart, and revalidation. The browser page handles wallet and commerce confirmations only.
 
-No native library or executable has been compiled or exported. Without the native module and embedded local deployment, the game remains locked. See the [local MVP entry](../../prototype/activation/README.md) for the future deployment/build sequence. The 0.1.0 verification files are historical evidence for the standalone version and do not verify this integration.
+The Linux native module and game have been built and exported, with headless startup checks recorded. Windows DLL/EXE have been cross-compiled and exported. These binaries are not committed with the source; a Windows package is available in the [alpha.2 prerelease](../../implementation/releases/ogop-blocks-v0.2.0-alpha.2.md#english). Windows hardware and the full real-wallet workflow have not been accepted. Without the matching native module and embedded local deployment, the game remains locked. See [current implementation status](../../implementation/current-status.md#english) and the [local MVP entry](../../prototype/activation/README.md) for status and build instructions. The 0.1.0 verification files are historical evidence for the standalone version and do not verify this integration.

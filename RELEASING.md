@@ -10,6 +10,12 @@
 
 状态：Operational，2026-09-19。事实来源规则见[文档地图](DOCUMENTATION_MAP.md)。本流程准备公开分发材料，不改变仓库可见性、不宣布技术草案冻结，也不创建实现发行版。
 
+### 当前分发状态
+
+白皮书 PDF／DOCX／TeX 保留为 2026-09-19 的[冻结发布快照](whitepaper/README.md)，来源提交及原始输入／产物哈希保持不变。`python tools/release_manifest.py verify` 按清单声明的 `frozen-snapshot` 校验该提交的输入与现存产物，并明确报告当前输入差异；它不声称产物对应当前编辑稿。要要求当前输入完全一致，运行 `python tools/release_manifest.py verify --current-inputs`；在重建之前，当前编辑稿和构建脚本的差异会使此严格检查失败。
+
+Windows 运行包另见 [alpha.2 发行记录](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md)，当前进度见[实施状态](implementation/current-status.md)。本文件仅负责文书构建。
+
 ### 发布什么
 
 - 白皮书 v0.3 审阅稿：从 Markdown 生成 PDF、DOCX 和中间 TeX，保留相同版本、编辑日期和引用来源。
@@ -45,7 +51,7 @@ python tools/release_manifest.py verify
 git diff --check
 ```
 
-`build_release.ps1` 依次检查来源提交、生成 TeX／PDF、生成并整理 DOCX、写入 `whitepaper/release-manifest.json`。清单记录全部直接构建输入和产物 SHA-256、工具／字体环境、来源文件和提交。任一阶段失败即停止；旧产物不能通过来源／哈希检查冒充本次结果。单独调用 `build_pdf.ps1` 或 `build_docx.ps1` 可做草稿预览，但只有完整构建和验证后才更新发布清单。
+`build_release.ps1` 依次检查来源提交、生成 TeX／PDF、生成并整理 DOCX、写入 `whitepaper/release-manifest.json`，将新清单的校验范围设为 `current-inputs`。清单记录全部直接构建输入和产物 SHA-256、工具／字体环境、来源文件和提交。任一阶段失败即停止；旧产物不能通过来源／哈希检查冒充本次结果。单独调用 `build_pdf.ps1` 或 `build_docx.ps1` 可做草稿预览，但只有完整构建和验证后才更新发布清单。
 
 发布产物和本轮检查报告另作提交。来源提交在前，产物提交在后，避免把尚不存在的产物提交写回 PDF 自身。重建后文件元数据、压缩库或字体版本可能改变输出字节；内容重现与字节哈希一致是两项检查，清单哈希标识当前分发的具体文件。
 
@@ -62,6 +68,12 @@ git diff --check
 The Chinese section is the maintenance source for this file; the English section is its corresponding translation. Both sections must be updated together, and translation does not change release status or acceptance scope.
 
 Status: Operational, 2026-09-19. See the [documentation map](DOCUMENTATION_MAP.md#english) for rules governing sources of truth. This process prepares materials for public distribution. It does not change repository visibility, declare a technical draft frozen, or create an implementation release.
+
+### Current distribution status
+
+Whitepaper PDF/DOCX/TeX artifacts remain a [frozen publication snapshot](whitepaper/README.md#english) of 2026-09-19, with the original source commit and input/output hashes preserved. `python tools/release_manifest.py verify` follows the manifest’s `frozen-snapshot` scope, checking committed inputs and existing artifacts and explicitly reporting current input differences. It does not claim that artifacts match the current editorial draft. Use `python tools/release_manifest.py verify --current-inputs` to require current input equality; changes to the editorial draft and build script make that strict check fail until rebuilding.
+
+Windows runtime packages are documented separately in the [alpha.2 release record](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md#english); see [implementation status](implementation/current-status.md#english) for progress. This file covers document publication only.
 
 ### What is released
 
@@ -98,7 +110,7 @@ python tools/release_manifest.py verify
 git diff --check
 ```
 
-`build_release.ps1` checks the source commit, generates TeX and PDF, generates and styles the DOCX, and writes `whitepaper/release-manifest.json`, in that order. The manifest records SHA-256 values for all direct build inputs and artifacts, the tool and font environment, source files, and commit. Any failed stage stops the process; old artifacts cannot pass source or hash checks and masquerade as current output. Calling `build_pdf.ps1` or `build_docx.ps1` separately may provide a draft preview, but the release manifest is updated only after the complete build and verification.
+`build_release.ps1` checks the source commit, generates TeX and PDF, generates and styles the DOCX, and writes `whitepaper/release-manifest.json` with verification scope `current-inputs`, in that order. The manifest records SHA-256 values for all direct build inputs and artifacts, the tool and font environment, source files, and commit. Any failed stage stops the process; old artifacts cannot pass source or hash checks and masquerade as current output. Calling `build_pdf.ps1` or `build_docx.ps1` separately may provide a draft preview, but the release manifest is updated only after the complete build and verification.
 
 Release artifacts and the checks for that release are committed separately. The source commit comes first and the artifact commit second, avoiding a reference to an artifact commit that does not yet exist being written back into the PDF itself. After rebuilding, file metadata, compression libraries, or font versions may change output bytes. Content reproducibility and byte-hash equality are separate checks; manifest hashes identify the exact files in the current distribution.
 

@@ -37,6 +37,8 @@
 
 `specification/` 不保存 README、评审记录、测试代码、生成文件、清单或内部计划。
 
+当前实施事实统一见[当前实施状态](implementation/current-status.md)，Windows 下载与出处见 [alpha.2 发行记录](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md)。历史构建／阶段记录保留原日期与基线，不充当当前状态。白皮书编辑稿与[冻结发布快照](whitepaper/README.md)分别维护。
+
 ### 支持材料
 
 | 位置 | 性质 | 用途 |
@@ -45,7 +47,8 @@
 | [proposals/](proposals/core-next.md) | 提案 | 保存尚未进入正式规范的设计 |
 | [implementation/](implementation/mvp.md) | 实施 | 保存 MVP 范围、待执行验收计划、[开发与发布路线建议](implementation/development-release-roadmap.md)及[原生游戏激活设计](implementation/game-activation-design.md)与[实施任务](implementation/game-activation-plan.md) |
 | [games/](games/tetris/README.md) | 本地离线游戏 | 保存 Godot 游戏及原生规则适配源码；Linux 已构建并启动，Windows 已导出 EXE，完整流程待验收 |
-| [prototype/](prototype/activation/README.md)、[native/](native/activation-core/README.md) | 开发实现 | 保存本地合约、[测试 NFT](prototype/activation/NFT-MVP.md)、钱包工具入口和进程内验证库；[开发状态](implementation/mvp-development-status.md)不等于验收报告 |
+| [prototype/](prototype/activation/README.md)、[native/](native/activation-core/README.md) | 开发实现 | 保存本地合约、[测试 NFT](prototype/activation/NFT-MVP.md)、钱包工具入口和进程内验证库；[开发状态](implementation/current-status.md)不等于验收报告 |
+| [docs/superpowers/](docs/superpowers/specs/2026-10-19-game-runtime-reference-design.md) | 待审阅设计 | 运行库参考接口与接入范例重构方案，尚未实施；不替代当前原生内核接口或正式规范 |
 | [validation/](validation/core-v0.2/scope.md) | 验证证据 | 保存模型、向量、运行方法和实际报告 |
 | [research/](research/README.md) | 研究 | 保存法源、经济分析、先例与不确定性 |
 
@@ -84,6 +87,8 @@ The following files use English as their maintenance source: `CONTRIBUTING.md`, 
 
 `specification/` does not contain a README, review records, test code, generated files, manifests, or internal plans.
 
+Current implementation facts are maintained in [current status](implementation/current-status.md#english); Windows downloads and provenance are in the [alpha.2 release record](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md#english). Historical build and stage records retain their dates and baselines. The whitepaper editorial draft is distinct from its [frozen publication snapshot](whitepaper/README.md#english).
+
 ### Supporting material
 
 | Location | Nature | Purpose |
@@ -92,7 +97,8 @@ The following files use English as their maintenance source: `CONTRIBUTING.md`, 
 | [proposals/](proposals/core-next.md) | Proposal | Preserves designs that have not entered a formal specification |
 | [implementation/](implementation/mvp.md) | Implementation | Preserves the MVP scope, pending acceptance plan, [proposed development and release roadmap](implementation/development-release-roadmap.md), [native game activation design](implementation/game-activation-design.md), and [implementation tasks](implementation/game-activation-plan.md) |
 | [games/](games/tetris/README.md) | Native offline game | Preserves Godot game and native rules adapter source; the Linux game has been built and started, Windows EXE has been exported, and full workflow acceptance is pending |
-| [prototype/](prototype/activation/README.md), [native/](native/activation-core/README.md) | Development implementation | Preserves local contracts, the [test NFT](prototype/activation/NFT-MVP.md), wallet-tool entry, and in-process verification source; [development status](implementation/mvp-development-status.md) is not an acceptance report |
+| [prototype/](prototype/activation/README.md), [native/](native/activation-core/README.md) | Development implementation | Preserves local contracts, the [test NFT](prototype/activation/NFT-MVP.md), wallet-tool entry, and in-process verification source; [development status](implementation/current-status.md) is not an acceptance report |
+| [docs/superpowers/](docs/superpowers/specs/2026-10-19-game-runtime-reference-design.md) | Design awaiting review | Proposed runtime API and integration refactor; not implemented and not a replacement for the current native API or formal specifications |
 | [validation/](validation/core-v0.2/scope.md) | Validation evidence | Preserves models, vectors, execution methods, and actual reports |
 | [research/](research/README.md) | Research | Preserves legal sources, economic analysis, precedent, and uncertainty |
 

@@ -45,20 +45,44 @@ def verify_source(commit, hashes):
         if hashlib.sha256(committed).hexdigest() != value:
             raise ValueError(f'Uncommitted or altered build input: {path}')
 
+def verify_manifest(data, current_inputs=False):
+    # A frozen publication is checked against its recorded source, never
+    # silently relabelled as a build of the evolving editorial working tree.
+    scope = data.get('verification_scope', 'current-inputs')
+    if scope not in {'current-inputs', 'frozen-snapshot'}:
+        raise ValueError('Unknown manifest verification scope: ' + scope)
+    if set(data['inputs_sha256']) != set(INPUTS):
+        raise ValueError('Incomplete build input inventory')
+    if set(data['outputs_sha256']) != set(OUTPUTS):
+        raise ValueError('Incomplete artifact inventory')
+    verify_source(data['source_commit'], data['inputs_sha256'])
+    for path, value in data['outputs_sha256'].items():
+        if digest(path) != value:
+            raise ValueError(f'Artifact drift: {path}')
+    drift = [path for path, value in data['inputs_sha256'].items()
+             if digest(path) != value]
+    if drift and (current_inputs or scope == 'current-inputs'):
+        raise ValueError('Build input drift: ' + ', '.join(drift))
+    if scope == 'frozen-snapshot' and not current_inputs:
+        print('PASS: frozen publication source and artifact hashes match; source ' + data['source_commit'])
+        if drift:
+            print('NOTICE: current editorial/build inputs differ from this snapshot: ' + ', '.join(drift))
+        print('This does not verify a build of the current working tree.')
+    else:
+        print('PASS: committed source, all current build input hashes and artifact hashes match')
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=['prepare', 'finish', 'verify'])
     parser.add_argument('--commit')
     parser.add_argument('--pandoc', default='pandoc')
     parser.add_argument('--tectonic', default='tectonic')
+    parser.add_argument('--current-inputs', action='store_true',
+                        help='Require working-tree inputs to match, even for a frozen snapshot')
     args = parser.parse_args()
     if args.mode == 'verify':
         data = json.loads(MANIFEST.read_text(encoding='utf-8'))
-        assert inputs() == data['inputs_sha256'], 'Build input drift'
-        verify_source(data['source_commit'], data['inputs_sha256'])
-        for path, value in data['outputs_sha256'].items():
-            assert digest(path) == value, f'Artifact drift: {path}'
-        print('PASS: committed source, all build input hashes and artifact hashes match')
+        verify_manifest(data, current_inputs=args.current_inputs)
         return
     commit = git('rev-parse', '--verify', args.commit + '^{commit}').decode().strip()
     hashes = inputs()
@@ -73,6 +97,7 @@ def main():
     metadata=source_metadata()
     data = {
         'document': 'OGOP whitepaper', 'version': 'v0.3', 'status': 'review draft',
+        'verification_scope': 'current-inputs',
         'editorial_date': metadata['editorial_date'], 'source_commit': commit,
         'source_path': STEM + '.md',
         'source_url': f'https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/{commit}/{STEM}.md',
