@@ -130,8 +130,10 @@ consensus or finality. Ordinary players are not being asked to mine blocks.
 
 Fixture Token 1 is issued for development without a purchase. A quote for Token 2
 does not mint it; a successful primary purchase does. ERC20 payment allowance,
-NFT approval, and a DeviceGrant are separate permissions. Developer/seller proceeds
-are allocated for later `claim()`; allocation is not an immediate wallet payout.
+NFT approval, and a DeviceGrant are separate permissions. The seller receives net proceeds directly in the sale transaction. The developer
+share is fully funded in the contract and credited as a protected claimable
+balance in that same transaction; the developer later withdraws it with `claim()`.
+Developer allocation and later withdrawal are distinct from the seller payout.
 
 ## Why some files have no inline comments
 

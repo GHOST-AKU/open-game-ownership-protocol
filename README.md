@@ -27,7 +27,9 @@ OGOP 仍处于规范与验证阶段，不是生产就绪的游戏平台。
 | 白皮书 v0.3 | 审阅稿 |
 | 验证型 MVP | 尚未完成 |
 
-本地 MVP 已开始实现，0.2.0-dev 源码包含设备授权、原生游戏验权及首购／转售结算；已完成本地合约编译部署与 Linux 构建启动，Windows 已交叉编译并导出 EXE；完整业务运行尚未验收。入口见[本地 MVP](prototype/activation/README.md)与[开发状态](implementation/mvp-development-status.md)。
+Windows 下载：[OGOP Blocks v0.2.0-alpha.2 预发布](https://github.com/GHOST-AKU/open-game-ownership-protocol/releases/tag/ogop-blocks-v0.2.0-alpha.2)；附件、校验值和来源见[发行记录](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md)。
+
+本地 MVP 已开始实现，0.2.0-dev 源码包含设备授权、原生游戏验权及首购／转售结算；已完成本地合约编译部署与 Linux 构建启动，Windows 已交叉编译并导出 EXE；完整业务运行尚未验收。入口见[本地 MVP](prototype/activation/README.md)与[开发状态](implementation/current-status.md)。
 
 2026-10-19 已补充 [Block Garden 测试 NFT](prototype/activation/NFT-MVP.md)：静态收藏封面、链上 metadata 与本地展示服务。新 NFT 对应新部署，旧游戏包需要重编译后才能识别；仍采用已披露的 sale-only 开发规则。
 
@@ -37,7 +39,7 @@ OGOP 仍处于规范与验证阶段，不是生产就绪的游戏平台。
 
 ### 从哪里开始
 
-- 想先理解项目：阅读[白皮书](whitepaper/open-game-ownership-protocol-whitepaper.md)。
+- 想先理解项目：阅读[白皮书编辑稿](whitepaper/open-game-ownership-protocol-whitepaper.md)；下载文件属于[冻结发布快照](whitepaper/README.md)。
 - 想核对协议规则：阅读 [Core](specification/core.md)、[Commerce](specification/commerce.md)、[Marketplace](specification/marketplace.md) 和 [Naming](specification/naming.md)。
 - 想了解当前实施目标：阅读 [MVP 范围](implementation/mvp.md)和[实施验收计划](implementation/commerce-marketplace-plan.md)。
 - 想安排开发、对外发布与早期采用：阅读[双路线图建议稿](implementation/development-release-roadmap.md)。
@@ -98,7 +100,9 @@ OGOP remains in the specification and validation stage. It is not a production-r
 | Whitepaper v0.3 | Review draft |
 | Validation MVP | Not yet complete |
 
-Local MVP implementation has started. The 0.2.0-dev source covers device authorization, native game verification, and primary/secondary settlement. Contracts have been built and deployed locally, and the Linux game has been built and started. Windows EXE has been cross-compiled and exported; full workflow acceptance is pending. See the [local MVP entry](prototype/activation/README.md) and [development status](implementation/mvp-development-status.md) (maintained in Chinese).
+Windows download: [OGOP Blocks v0.2.0-alpha.2 prerelease](https://github.com/GHOST-AKU/open-game-ownership-protocol/releases/tag/ogop-blocks-v0.2.0-alpha.2). See the [release record](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md#english) for assets, checksums, and provenance.
+
+Local MVP implementation has started. The 0.2.0-dev source covers device authorization, native game verification, and primary/secondary settlement. Contracts have been built and deployed locally, and the Linux game has been built and started. Windows EXE has been cross-compiled and exported; full workflow acceptance is pending. See the [local MVP entry](prototype/activation/README.md) and [development status](implementation/current-status.md#english).
 
 2026-10-19: the [Block Garden test NFT](prototype/activation/NFT-MVP.md) adds collectible artwork, on-chain metadata, and a local display-resource service. It uses a new deployment, so previous game binaries need rebuilding to recognize it. The disclosed sale-only development restriction remains.
 
@@ -108,7 +112,7 @@ Until that closed loop is complete and has received external feedback, the proje
 
 ### Where to Start
 
-- To understand the project first, read the [whitepaper](whitepaper/open-game-ownership-protocol-whitepaper.md).
+- To understand the project first, read the [whitepaper editorial draft](whitepaper/open-game-ownership-protocol-whitepaper.md); downloadable artifacts are a [frozen publication snapshot](whitepaper/README.md#english).
 - To check protocol rules, read [Core](specification/core.md#english), [Commerce](specification/commerce.md#english), [Marketplace](specification/marketplace.md#english), and [Naming](specification/naming.md#english).
 - To understand the current implementation objective, read the [MVP scope](implementation/mvp.md) and [implementation acceptance plan](implementation/commerce-marketplace-plan.md).
 - To plan development, public releases, and early adoption, read the [proposed two-track roadmap](implementation/development-release-roadmap.md) (currently maintained in Chinese).

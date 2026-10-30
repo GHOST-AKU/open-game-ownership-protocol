@@ -6,7 +6,7 @@
 
 产品体验、演示脚本与分阶段交付建议见 [MVP 产品策划草案](mvp-product-plan.md)。该草案供讨论，不替代本文已批准范围，也不代表新增技术选型或参数已经获批。
 
-2026-10-18 提供本地离线小游戏 [OGOP Blocks／俄罗斯方块 Godot 工程](../games/tetris/README.md)，源码、运行方式与规则测试随仓库提供；按用户要求暂不编译或导出 EXE。独立版的历史检查不覆盖后续授权集成。当前已写入原生授权与交易源码，尚未编译、部署或运行验收；见[本地 MVP 入口](../prototype/activation/README.md)及[开发状态](mvp-development-status.md)，完整验收要求不变。
+实施进度以[当前实施状态](current-status.md)为准：本地合约已编译部署，Linux 已构建启动，Windows 已导出 EXE 并发布 alpha.2 预发布包。源码标识仍为 0.2.0-dev；完整业务与 Windows 实机／真实钱包流程仍待验收。独立小游戏的历史检查不覆盖授权集成，本文完整验收要求不变。
 
 当前开发顺序建议先完成“已有本游戏 License → 原生设备授权与验证 → 固定期限离线运行 → 重启与到期”，再接首购和转售；见[激活设计](game-activation-design.md)与[实施任务](game-activation-plan.md)。验证、计时和规则更新拟由游戏内原生模块控制。此拆分不减少本文完整验收范围，也不代表新设计已实现。
 

@@ -42,5 +42,7 @@
     "Microsoft YaHei"
   ],
   "reproducibility": "Same source and toolchain reproduce content; PDF/DOCX metadata and font/runtime versions can change output bytes. Hashes identify this build.",
-  "visual_qa": "Build and hash verification are not visual acceptance; record the latest visual review separately."
+  "visual_qa": "Build and hash verification are not visual acceptance; record the latest visual review separately.",
+  "verification_scope": "frozen-snapshot",
+  "snapshot_note": "Frozen 2026-09-19 v0.3 publication from source_commit; current editorial/build inputs may differ. See whitepaper/README.md. Original input and output hashes are preserved."
 }
