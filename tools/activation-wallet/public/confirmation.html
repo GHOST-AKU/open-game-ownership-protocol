@@ -8,6 +8,8 @@
 <h1>OGOP 本机钱包确认</h1>
 <!-- Explain the development assets and the page's limited role before asking for wallet actions. -->
 <p>这是本地开发链工具，测试资产没有现实价值。游戏在 Godot 原生窗口运行。本页没有运行许可签发权。</p>
+<details><summary>使用手机签署设备授权</summary><p>电脑将本页会话地址粘贴到手机配对终端。在 MetaMask 或 Rabby 的内置浏览器打开新的配对链接，连接购买许可时的账户，选择 Token ID 并确认设备授权。</p>
+<label id="pair-label">电脑会话地址（仅复制到自己的配对终端）<input id="pair-link" readonly></label><p>钱包网络 RPC <code id="wallet-rpc"></code></p></details>
 <!-- Wallet discovery fills this select; connecting alone does not activate the game. -->
 <section><h2>钱包与游戏激活</h2><label>选择钱包 <select id="wallet"></select></label><button id="connect">连接钱包</button>
 <!-- Show the connected account and let the player read fresh public license/payment state. -->

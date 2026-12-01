@@ -50,6 +50,12 @@
           <p class="practice" data-i18n="practice">DEV 是本地测试币，无需购买，没有现实价值。</p>
           <section class="wallet" aria-labelledby="wallet-heading">
             <h3 id="wallet-heading" data-i18n="walletHeading">连接你的钱包</h3>
+            <details class="mobile-guide"><summary data-i18n="phoneHeading">使用手机钱包</summary>
+              <ol><li data-i18n="phoneSetup">电脑启动手机入口，将本页会话地址粘贴到配对终端。</li>
+              <li data-i18n="phoneOpen">在 MetaMask 的浏览器或 Rabby 的 DApp 浏览器中打开终端给出的配对链接。</li>
+              <li data-i18n="phonePay">连接测试账户，确认网络后领取 DEV、购买许可。桌面游戏提示激活时，配对新页面并用同一账户签名。</li></ol>
+              <label id="pair-label" for="pair-link" data-i18n="pairLabel">电脑会话地址（仅复制到自己的配对终端）</label><input id="pair-link" readonly>
+            </details>
             <label for="wallet" data-i18n="browserWallet">浏览器钱包</label>
             <div class="wallet-controls"><select id="wallet"><option value="" data-i18n="findingWallet">正在寻找钱包…</option></select><button id="connect" type="button">连接钱包</button></div>
             <p id="account" class="account">支持 MetaMask、Rabby 等浏览器钱包的普通账户。</p>
@@ -79,7 +85,7 @@
       <p class="eyebrow" data-i18n="gettingStarted">GETTING STARTED</p><h2 id="how-heading" data-i18n="howHeading">从钱包到第一局，只需四步。</h2>
       <ol class="steps"><li><span class="step-number">01</span><h3 data-i18n="stepConnect">连接钱包</h3><p data-i18n="stepConnectText">连接浏览器钱包，切换至运行包配套的本地 Anvil 网络。</p></li><li><span class="step-number">02</span><h3 data-i18n="stepClaim">领取测试币</h3><p data-i18n="stepClaimText">免费领取 DEV 和测试 ETH，准备好购买和手续费。</p></li><li><span class="step-number">03</span><h3 data-i18n="stepBuy">购买许可</h3><p data-i18n="stepBuyText">确认钱包交易，License NFT 将直接发到当前钱包。</p></li><li><span class="step-number">04</span><h3 data-i18n="stepPlay">启动游戏</h3><p data-i18n="stepPlayText">打开本地游戏，用同一钱包验证许可，即可游玩。</p></li></ol>
     </section>
-    <details class="network"><summary data-i18n="networkHeading">本地网络与许可信息</summary><dl><dt data-i18n="network">网络</dt><dd>Anvil · chain ID 31337</dd><dt>RPC</dt><dd>http://127.0.0.1:8545</dd><dt data-i18n="registryLabel">License 合约</dt><dd id="registry">—</dd><dt data-i18n="assetLabel">DEV 合约</dt><dd id="asset">—</dd><dt data-i18n="fingerprint">本次部署指纹</dt><dd id="deployment">—</dd></dl><p class="hint" data-i18n="nftImport">导入 NFT 时，填写这里的 License 合约和“我的游戏许可”中的 Token ID。</p><p class="hint" data-i18n="devImport">手动导入 DEV：选择本地 Anvil 网络，填写 DEV 合约地址、符号 DEV、小数位 0。</p></details>
+    <details class="network"><summary data-i18n="networkHeading">本地网络与许可信息</summary><dl><dt data-i18n="network">网络</dt><dd>Anvil · chain ID 31337</dd><dt>RPC</dt><dd id="wallet-rpc">—</dd><dt data-i18n="registryLabel">License 合约</dt><dd id="registry">—</dd><dt data-i18n="assetLabel">DEV 合约</dt><dd id="asset">—</dd><dt data-i18n="fingerprint">本次部署指纹</dt><dd id="deployment">—</dd></dl><p class="hint" data-i18n="nftImport">导入 NFT 时，填写这里的 License 合约和“我的游戏许可”中的 Token ID。</p><p class="hint" data-i18n="devImport">手动导入 DEV：选择本地 Anvil 网络，填写 DEV 合约地址、符号 DEV、小数位 0。</p></details>
     <details class="activity"><summary id="activity-heading" data-i18n="activityHeading">交易活动</summary><p class="hint" data-i18n="activityHint">交易提交后显示哈希；购买确认后，许可才会进入收藏。本次页面打开期间的记录如下。</p><ol id="activity" class="activity-list"></ol></details>
   </main>
   <footer><a class="brand" href="#overview">OGOP<span class="brand-store"> / STORE</span></a><p data-i18n="footer">本地 MVP · 购买记录写入本机开发链，许可验证由原生游戏完成。</p><span class="footer-note" data-i18n="footerNote">一点方块，一份属于你的游戏许可。</span></footer>

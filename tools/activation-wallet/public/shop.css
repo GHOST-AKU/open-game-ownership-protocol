@@ -162,3 +162,14 @@ footer p, .footer-note { font-size: 10px; color: var(--muted); }
   footer p { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } button { transition: none; } }
+
+.mobile-guide { margin: 10px 0 16px; line-height: 1.6; }
+.mobile-guide summary { cursor: pointer; padding: 8px 0; }
+.mobile-guide ol { padding-inline-start: 1.4rem; }
+.mobile-guide input { box-sizing: border-box; width: 100%; font: inherit; }
+#wallet-rpc { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .purchase { grid-row: 1; }
+  .wallet-controls button, .wallet-controls select { min-height: 44px; }
+  .purchase .hint { font-size: 13px; }
+}
