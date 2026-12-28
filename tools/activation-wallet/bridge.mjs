@@ -132,8 +132,10 @@ async function handle(req, res)
             'Referrer-Policy' : 'no-referrer',
             'X-Frame-Options' : 'DENY',
             // Constrain what this helper page may load, execute, or embed.
-            'Content-Security-Policy' :
-                "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+            // Only the standalone brand SVGs need embedded CSS for their keyframes.
+            'Content-Security-Policy' : type === 'image/svg+xml'
+                ? "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+                : "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
         });
         // Finish the HTTP response; HEAD requests deliberately omit the body where handled.
         res.end(type === 'application/json' ? jsonWire(body) : body);
@@ -153,9 +155,15 @@ async function handle(req, res)
         if (req.headers['sec-fetch-site'] === 'cross-site')
             throw error('CROSS_SITE', 403);
         const url = new URL(req.url, origin);
-        // A single hash-checked cover is public; requests cannot choose arbitrary local files.
+        // Only the shop serves these fixed assets. Never resolve a filename from the request.
         if (shop && req.method === 'GET' && url.pathname === '/shop-cover.png')
             return respond(200, shop.artwork.bytes, 'image/png');
+        if (shop && req.method === 'GET' && url.pathname === '/shop-logo.svg')
+            return respond(200, await readFile(new URL('../../brand/motion/SVG/02-Hard-Drop.svg', import.meta.url)),
+                           'image/svg+xml');
+        if (shop && req.method === 'GET' && url.pathname === '/shop-logo-static.svg')
+            return respond(200, await readFile(new URL('../../brand/ogop-cover-logo.svg', import.meta.url)),
+                           'image/svg+xml');
         // Route only the supported HTTP method for this endpoint.
         if (req.method === 'GET' && [ '/', '/page.mjs', '/style.css',
             ...(shop ? ['/shop', '/shop-page.mjs', '/shop-i18n.mjs', '/shop.css'] : []) ].includes(url.pathname))

@@ -40,7 +40,7 @@ CC BY 4.0 要求在适用时提供署名、许可证链接并说明修改。它�
 
 本声明不对以下材料重新许可：
 
-- `brand/` 中的美术资产、名称、Logo 和其他品牌资产，具体见 [`TRADEMARKS.md`](TRADEMARKS.md)；
+- [`brand/`](brand/README.md) 中的美术资产、名称、静态与动态 Logo 和其他品牌资产，具体见 [`TRADEMARKS.md`](TRADEMARKS.md)；
 - 第三方原创同行评审，以及任何引用或链接的第三方材料；
 - 在相关文件或上游来源中另行标明自身许可的字体、依赖、图像、数据集和其他材料；
 - 任何实现 OGOP 的游戏、游戏资产、服务或内容中的权利。
@@ -93,7 +93,7 @@ code.
 
 The following are not relicensed by this notice:
 
-- `brand/` artwork, names, logos, and other brand assets, as described in
+- [`brand/`](brand/README.md#english) artwork, names, static and animated logos, and other brand assets, as described in
   [`TRADEMARKS.md`](TRADEMARKS.md#english);
 - the original third-party peer review and any quoted or linked third-party
   material;

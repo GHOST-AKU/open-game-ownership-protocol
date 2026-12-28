@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OGOP — Motion Studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090a0e;color:#f3f4f6;font:15px Arial,"Microsoft YaHei",sans-serif}button,a{color:inherit;background:none;border:0;padding:0;font:inherit;text-decoration:none;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #6eacff;outline-offset:5px}
+main{width:min(100%,1800px);margin:auto;min-height:100svh;display:grid;grid-template-rows:auto minmax(240px,1fr) auto auto;gap:0;padding:0 clamp(16px,4.5vw,94px) 24px}header,footer,.transport,.links,.brand,.tools{display:flex;align-items:center}header,footer{justify-content:space-between}header{height:76px;border-bottom:1px solid #27292f}.brand{gap:17px}.brand b{font-size:24px;letter-spacing:-1.35px}.brand span,.mono,.index,time,.tools button,.links a,.counter{font:12px/1.4 Consolas,monospace;letter-spacing:.08em}.brand span,.counter{color:#a3a5ae}.sig{display:inline-grid;grid-template-columns:repeat(4,7px);gap:3px}.sig i{height:14px;background:red}.sig i:nth-child(2){background:#0084ff}.sig i:last-child{background:#00e600}.viewer{position:relative;min-height:240px;display:grid;place-items:center}video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;cursor:pointer}.transport{gap:20px;padding:12px 0 25px}.tools,.links{gap:19px}.tools button,.links a{white-space:nowrap}.tools button:hover,.links a:hover{color:#87bfff}.tools #toggle{min-width:40px;text-align:left}.tools .step{letter-spacing:0;font-size:15px}time{min-width:99px;text-align:center;font-variant-numeric:tabular-nums;color:#c3c6cf}
+input{min-width:40px;flex:1;accent-color:#fafafa;cursor:pointer;appearance:none;background:transparent;height:20px;margin:0}input::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,#f4f4f4 var(--pos,0%),#35373f var(--pos,0%))}input::-webkit-slider-thumb{appearance:none;width:5px;height:15px;margin-top:-6px;background:white;border:none;border-radius:0}input::-moz-range-track{height:3px;background:#33353c}input::-moz-range-thumb{width:5px;height:15px;background:white;border:0;border-radius:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vw,48px)}nav button{position:relative;border-top:1px solid #35363d;padding:17px 0 12px;color:#9b9da7;text-align:left;display:grid;gap:8px}nav button[aria-pressed=true],nav button:hover{border-color:var(--tone);color:#fff}nav button[aria-pressed=true]:before{content:'';position:absolute;top:-1px;left:0;width:44px;height:4px;background:var(--tone)}.index{font-size:11px;color:#91939f}nav button[aria-pressed=true] .index{color:var(--tone)}nav strong{font-weight:500;letter-spacing:-.045em;font-size:clamp(17px,2.25vw,38px)}nav small{font-size:12px;letter-spacing:.07em;color:#a6a8b1}footer{border-top:1px solid #27292f;margin-top:14px;padding-top:17px}footer .mono{font-size:11px;color:#979aa5}.links a{border-bottom:1px solid #60616b}.links [hidden]{display:none}
+@media(min-width:720px) and (min-height:610px){main{height:100svh}}
+@media(max-width:719px){main{padding-bottom:18px}header{height:55px}.brand{gap:10px}.brand b{font-size:19px}.brand span,.counter{font-size:10px}.sig{grid-template-columns:repeat(4,4px);gap:2px}.sig i{height:10px}.viewer{min-height:clamp(242px,77vw,440px)}.tools,.transport{gap:12px}.transport{padding:8px 0 16px}.tools button,time,.links a{font-size:11px}time{min-width:74px;letter-spacing:0}.tools #toggle{min-width:28px}.tools .step{font-size:12px}.tools #restart{display:none}nav{grid-template-columns:repeat(2,1fr);gap:12px 19px}nav button{gap:5px;padding:12px 0 4px}nav strong{font-size:20px}nav small{font-size:11px}footer{gap:12px;flex-wrap:wrap}footer .mono{font-size:10px}.links{gap:14px}}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>OGOP</b><span>MOTION STUDIES</span></div><div class="counter">1920 × 1440　/　60 FPS</div></header>
+<section class="viewer"><video id="film" playsinline muted loop preload="auto" aria-label="OGOP 动态标志"></video></section>
+<div class="transport"><div class="tools"><button id="toggle" title="空格键">暂停</button><button id="restart" title="从头重播">重播</button><button id="prev" class="step" aria-label="上一帧" title="上一帧 · ←">−1f</button><button id="next" class="step" aria-label="下一帧" title="下一帧 · →">+1f</button></div>
+<input id="seek" type="range" min="0" max="899" step="1" value="0" aria-label="播放进度"><time id="clock">00.00 / 15s</time><div class="tools"><button id="full">全屏</button></div></div>
+<div><nav aria-label="选择作品">
+<button style="--tone:#fafafa" aria-pressed="true"><span class="index">00　/　15 S</span><strong>Motion Reel</strong><small>连续短片</small></button>
+<button style="--tone:#ff4646" aria-pressed="false"><span class="index">01　/　06 S</span><strong>Key Exchange</strong><small>钥匙归位</small></button>
+<button style="--tone:#349cff" aria-pressed="false"><span class="index">02　/　06 S</span><strong>Hard Drop</strong><small>方块落位</small></button>
+<button style="--tone:#00e600" aria-pressed="false"><span class="index">03　/　06 S</span><strong>Particle Orbit</strong><small>粒子轨道</small></button>
+</nav><footer><span class="mono">OPEN GAME OWNERSHIP PROTOCOL</span><div class="links"><a id="vector" hidden target="_blank" rel="noopener">透明 SVG ↗</a><a id="movie" target="_blank" rel="noopener">MP4 ↗</a></div></footer></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),film=$('film'),range=$('seek'),buttons=[...document.querySelectorAll('nav button')],files=['OGOP-Motion-Reel','01-Key-Exchange','02-Hard-Drop','03-Particle-Orbit'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lengthSec=15,frameCount=900,scrubbing=false,wasPlaying=false;
+function play(){film.play().catch(()=>{$('toggle').textContent='播放'})}
+function select(i){
+ film.pause();lengthSec=i?6:15;frameCount=lengthSec*60;range.max=frameCount-1;range.value=0;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'));
+ $('vector').hidden=!i;$('vector').href=i?'SVG/'+files[i]+'.svg':'';
+ film.src=$('movie').href=(i?'MP4/':'')+files[i]+'.mp4';
+ film.onloadedmetadata=()=>{if(reduce){film.currentTime=3;film.pause()}else play()};film.load();
+}
+function toggle(){if(film.paused)play();else film.pause()}
+function step(dir){film.pause();const n=Math.round(film.currentTime*60);film.currentTime=((n+dir+frameCount)%frameCount)/60}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+film.onclick=$('toggle').onclick=toggle;film.onplay=()=>$('toggle').textContent='暂停';film.onpause=()=>$('toggle').textContent='播放';
+$('restart').onclick=()=>{film.currentTime=0;play()};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(film.requestFullscreen)film.requestFullscreen();else if(film.webkitEnterFullscreen)film.webkitEnterFullscreen()};
+range.onpointerdown=()=>{scrubbing=true;wasPlaying=!film.paused;film.pause()};range.oninput=()=>{film.currentTime=Number(range.value)/60};
+function release(){if(scrubbing&&wasPlaying)play();scrubbing=false}
+window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
+window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.target===range||e.target.tagName==='BUTTON'&&e.code==='Space')return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+ else if(e.code==='Space'){e.preventDefault();toggle()}else if(/^[0-3]$/.test(e.key))select(+e.key)});
+function tick(){let f=Math.min(frameCount-1,Math.round(film.currentTime*60));if(!scrubbing)range.value=f;range.style.setProperty('--pos',(100*range.value/(frameCount-1))+'%');$('clock').textContent=(f/60).toFixed(2).padStart(5,'0')+' / '+lengthSec+'s';requestAnimationFrame(tick)}
+select(0);tick();
+</script>
+</body></html>

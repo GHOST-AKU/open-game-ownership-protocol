@@ -44,6 +44,7 @@
 | 位置 | 性质 | 用途 |
 |---|---|---|
 | [whitepaper/](whitepaper/open-game-ownership-protocol-whitepaper.md) | 解释性 | 面向读者说明目标、理由和边界 |
+| [brand/](brand/README.md) | 品牌资产 | OGOP 静态、动态标志及使用场景，使用权限见[商标说明](TRADEMARKS.md) |
 | [proposals/](proposals/core-next.md) | 提案 | 保存尚未进入正式规范的设计 |
 | [implementation/](implementation/mvp.md) | 实施 | 保存 MVP 范围、待执行验收计划、[开发与发布路线建议](implementation/development-release-roadmap.md)及[原生游戏激活设计](implementation/game-activation-design.md)与[实施任务](implementation/game-activation-plan.md) |
 | [games/](games/tetris/README.md) | 本地离线游戏 | 保存 Godot 游戏及原生规则适配源码；Linux 已构建并启动，Windows 已导出 EXE，完整流程待验收 |
@@ -94,6 +95,7 @@ Current implementation facts are maintained in [current status](implementation/c
 | Location | Nature | Purpose |
 |---|---|---|
 | [whitepaper/](whitepaper/open-game-ownership-protocol-whitepaper.md) | Explanatory | Explains goals, rationale, and boundaries for readers |
+| [brand/](brand/README.md#english) | Brand assets | Static and animated OGOP logos and their uses. See the [Trademark Guide](TRADEMARKS.md#english) for permissions. |
 | [proposals/](proposals/core-next.md) | Proposal | Preserves designs that have not entered a formal specification |
 | [implementation/](implementation/mvp.md) | Implementation | Preserves the MVP scope, pending acceptance plan, [proposed development and release roadmap](implementation/development-release-roadmap.md), [native game activation design](implementation/game-activation-design.md), and [implementation tasks](implementation/game-activation-plan.md) |
 | [games/](games/tetris/README.md) | Native offline game | Preserves Godot game and native rules adapter source; the Linux game has been built and started, Windows EXE has been exported, and full workflow acceptance is pending |

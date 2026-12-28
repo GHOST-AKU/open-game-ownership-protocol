@@ -8,7 +8,7 @@
 
 英文部分是本文件的维护基准；中文部分是对应译文，并按统一阅读顺序置于前面。如两部分出现歧义，以英文部分为准，直至译文得到修正。
 
-**OGOP** 指 **Open Game Ownership Protocol**。**OGO** 指 **Open Gaming Oasis**。这些名称、Logo 和品牌美术用于识别本项目，不作为代码或文档依据 Apache-2.0 或 CC BY 4.0 获得许可。
+**OGOP** 指 **Open Game Ownership Protocol**。**OGO** 指 **Open Gaming Oasis**。这些名称、[静态与动态 Logo](brand/README.md) 和品牌美术用于识别本项目，不作为代码或文档依据 Apache-2.0 或 CC BY 4.0 获得许可。
 
 ### 允许的描述性使用
 
@@ -35,7 +35,7 @@
 The English section is the maintenance source for this file; the Chinese section is its corresponding translation and appears first to follow the repository's common reading order. If the two sections conflict, this English section controls until the translation is corrected.
 
 **OGOP** means **Open Game Ownership Protocol**. **OGO** means **Open Gaming
-Oasis**. The names, logos, and brand artwork identify the project and are not
+Oasis**. The names, [static and animated logos](brand/README.md#english), and brand artwork identify the project and are not
 licensed as code or documentation by Apache-2.0 or CC BY 4.0.
 
 ### Allowed descriptive use

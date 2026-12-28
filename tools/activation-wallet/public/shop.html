@@ -12,7 +12,13 @@
   <a class="skip-link" href="#overview" data-i18n="skip">跳至商品</a>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#overview" aria-label="OGOP Store"><span class="brand-mark" aria-hidden="true">▦</span> OGOP <span class="brand-store">STORE</span></a>
+      <a class="brand" href="#overview" aria-label="OGOP Store">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/shop-logo-static.svg">
+          <img class="brand-mark" src="/shop-logo.svg" alt="OGOP" width="112" height="84">
+        </picture>
+        <span class="brand-store">STORE</span>
+      </a>
       <nav aria-label="商店导航" data-i18n-aria="navigation">
         <a href="#overview" data-i18n="navOverview">概览</a>
         <a href="#library" data-i18n="navLibrary">我的许可</a>
@@ -82,6 +88,13 @@
     <details class="network"><summary data-i18n="networkHeading">本地网络与许可信息</summary><dl><dt data-i18n="network">网络</dt><dd>Anvil · chain ID 31337</dd><dt>RPC</dt><dd>http://127.0.0.1:8545</dd><dt data-i18n="registryLabel">License 合约</dt><dd id="registry">—</dd><dt data-i18n="assetLabel">DEV 合约</dt><dd id="asset">—</dd><dt data-i18n="fingerprint">本次部署指纹</dt><dd id="deployment">—</dd></dl><p class="hint" data-i18n="nftImport">导入 NFT 时，填写这里的 License 合约和“我的游戏许可”中的 Token ID。</p><p class="hint" data-i18n="devImport">手动导入 DEV：选择本地 Anvil 网络，填写 DEV 合约地址、符号 DEV、小数位 0。</p></details>
     <details class="activity"><summary id="activity-heading" data-i18n="activityHeading">交易活动</summary><p class="hint" data-i18n="activityHint">交易提交后显示哈希；购买确认后，许可才会进入收藏。本次页面打开期间的记录如下。</p><ol id="activity" class="activity-list"></ol></details>
   </main>
-  <footer><a class="brand" href="#overview">OGOP<span class="brand-store"> / STORE</span></a><p data-i18n="footer">本地 MVP · 购买记录写入本机开发链，许可验证由原生游戏完成。</p><span class="footer-note" data-i18n="footerNote">一点方块，一份属于你的游戏许可。</span></footer>
+  <footer>
+    <a class="brand" href="#overview" aria-label="OGOP Store">
+      <img class="brand-mark" src="/shop-logo-static.svg" alt="OGOP" width="88" height="66">
+      <span class="brand-store">STORE</span>
+    </a>
+    <p data-i18n="footer">本地 MVP · 购买记录写入本机开发链，许可验证由原生游戏完成。</p>
+    <span class="footer-note" data-i18n="footerNote">一点方块，一份属于你的游戏许可。</span>
+  </footer>
 </body>
 </html>
