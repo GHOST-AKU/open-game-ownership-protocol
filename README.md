@@ -2,6 +2,10 @@
 
 [中文](#中文) | [English](#english)
 
+<p align="center">
+  <a href="brand/README.md"><img src="brand/motion/SVG/01-Key-Exchange.svg" width="360" alt="OGOP — Open Game Ownership Protocol · Key Exchange"></a>
+</p>
+
 ## 中文
 
 > 中文部分是本文件的现有维护基准；英文部分是对应译文。本次双语化仅增加翻译，不改变项目版本或状态。
@@ -60,7 +64,7 @@ Windows 下载：[OGOP Blocks v0.2.0-alpha.2 预发布](https://github.com/GHOST
 | `validation/` | 语义模型、向量、运行方法和报告 |
 | `proposals/` | 尚未进入当前规范的设计 |
 | `research/` | 法律、经济、先例和来源研究 |
-| `brand/` | OGO／OGOP 品牌资产及使用说明 |
+| [brand/](brand/README.md) | 静态标志与三套动态标志（Key Exchange、Hard Drop、Particle Orbit）· [15 秒合辑](brand/motion/OGOP-Motion-Reel.mp4) |
 | `tools/` | 文档构建与仓库检查工具 |
 
 ### 验证边界
@@ -133,7 +137,7 @@ Until that closed loop is complete and has received external feedback, the proje
 | `validation/` | Semantic models, vectors, execution method, and reports |
 | `proposals/` | Designs not yet incorporated into the current specification |
 | `research/` | Research on law, economics, precedents, and sources |
-| `brand/` | OGO/OGOP brand assets and usage guidance |
+| [brand/](brand/README.md#english) | Static logos and three motion identities (Key Exchange, Hard Drop, Particle Orbit) · [15-second reel](brand/motion/OGOP-Motion-Reel.mp4) |
 | `tools/` | Document-build and repository-checking tools |
 
 ### Validation Boundaries

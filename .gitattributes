@@ -1,4 +1,8 @@
 .gitattributes text eol=lf
+# Keep the approved motion files byte-identical across checkouts.
+brand/motion/**/*.svg text eol=lf
+brand/motion/Preview.html text eol=lf
+brand/motion/**/*.mp4 binary
 # Keep Core validation fixtures and report digests stable across Windows/Unix checkouts.
 validation/core-v0.2/** text eol=lf
 # Publication input hashes refer to committed bytes on every checkout.

@@ -81,6 +81,7 @@
 - 状态：Accepted direction, not a complete brand system
 - 决定：OGO 保留黑底 RGB 像素字标的鲜明社区视觉；OGOP 规范采用同家族的克制单色视觉。
 - 原始附件：`brand/OGO1.0.png`；原始可编辑母版不随仓库分发。
+- 补充：OGOP 正式采用 [Key Exchange、Hard Drop 和 Particle Orbit](brand/README.md) 三套动态标志。三者沿用彩色 OGOP 字形，供数字展示使用。规范正文沿用单色视觉，白皮书沿用静态彩色封面。
 
 ### OGOP-DEC-0013：开源与商标
 
@@ -332,6 +333,7 @@ This document preserves approval rationales, supersession relationships, and his
 - Status: Accepted direction, not a complete brand system
 - Decision: OGO retains the vivid community visual of an RGB pixel wordmark on black; the OGOP specification uses a restrained monochrome visual from the same family.
 - Original attachment: `brand/OGO1.0.png`; the original editable master is not distributed with the repository.
+- Addendum: OGOP adopts [Key Exchange, Hard Drop, and Particle Orbit](brand/README.md#english) as its three motion identities. All three use the color OGOP lettering for digital presentation. Specifications retain their monochrome treatment and the whitepaper keeps its static color cover.
 
 ### OGOP-DEC-0013: Open source and trademarks
 
