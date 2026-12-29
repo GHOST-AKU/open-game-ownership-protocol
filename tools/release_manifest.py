@@ -12,7 +12,8 @@ import importlib.metadata
 ROOT = Path(__file__).resolve().parents[1]
 STEM = 'whitepaper/open-game-ownership-protocol-whitepaper'
 INPUTS = [STEM + '.md', 'whitepaper/references.bib', 'whitepaper/ogop-numeric.csl',
-          'whitepaper/pandoc-latex-template.tex', 'brand/ogop-cover-logo.png',
+          'whitepaper/pandoc-latex-template.tex', 'whitepaper/pandoc-print.html',
+          'tools/print_whitepaper.py', 'tools/publication_fonts.py', 'tools/translations/zh.yaml', 'brand/ogop-cover-logo.png',
           'tools/whitepaper-tables.lua', 'tools/publication-links.lua',
           'tools/style_docx.py', 'tools/build_pdf.ps1', 'tools/build_docx.ps1',
           'tools/build_release.ps1', 'tools/release_manifest.py']
@@ -94,7 +95,9 @@ def main():
         return
     pending = json.loads(PENDING.read_text(encoding='utf-8'))
     assert pending == {'commit': commit, 'hashes': hashes}, 'Source changed during build'
+    from publication_fonts import FONTS, URL, SHA256
     metadata=source_metadata()
+    print_report = json.loads((FONTS.parent / 'print.json').read_text(encoding='utf-8'))
     data = {
         'document': 'OGOP whitepaper', 'version': 'v0.3', 'status': 'review draft',
         'verification_scope': 'current-inputs',
@@ -107,11 +110,17 @@ def main():
         'outputs_sha256': {path: digest(path) for path in OUTPUTS},
         'tools': {name: subprocess.check_output([exe, '--version']).decode('utf-8').splitlines()[0]
                   for name, exe in [('pandoc', args.pandoc), ('tectonic', args.tectonic)]},
-        'python': platform.python_version(), 'python_docx': importlib.metadata.version('python-docx'),
+        'python': platform.python_version(),
+        'python_packages': {lib: importlib.metadata.version(lib) for lib in
+                            ('python-docx', 'lxml', 'fonttools', 'playwright', 'pypdf')},
+        'tagged_pdf': print_report,
         'platform': platform.platform(),
-        'fonts': ['Times New Roman', 'Arial', 'Consolas', 'SimSun', 'Microsoft YaHei'],
+        'fonts': {'family': 'Source Han Sans CN VF', 'version': '2.005', 'url': URL,
+                  'sha256': SHA256, 'subset_sha256': {
+                      weight: digest(FONTS / f'SourceHanSansCN-{weight}.ttf')
+                      for weight in ('Regular', 'Bold')}},
         'reproducibility': 'Same source and toolchain reproduce content; PDF/DOCX metadata and font/runtime versions can change output bytes. Hashes identify this build.',
-        'visual_qa': 'Build and hash verification are not visual acceptance; record the latest visual review separately.'
+        'visual_qa': 'No visual inspection performed. Text, structure and hashes only.'
     }
     MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print('PASS: release manifest written')

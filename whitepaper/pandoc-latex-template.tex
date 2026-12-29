@@ -2,17 +2,26 @@
 
 \usepackage{fontspec}
 \usepackage{xeCJK}
-\defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
-\setmainfont{Times New Roman}
-\setsansfont{Arial}
-\setmonofont{Consolas}[Scale=0.88]
-\setCJKmainfont[
-  BoldFont={Microsoft YaHei Bold},
-  ItalicFont={SimSun},
-  BoldItalicFont={Microsoft YaHei Bold}
-]{SimSun}
-\setCJKsansfont{Microsoft YaHei}
-\setCJKmonofont{Microsoft YaHei}
+\defaultfontfeatures{Ligatures=TeX}
+% Use the release fonts when present, or an installed Source Han Sans CN.
+\IfFileExists{../tmp/publication/fonts/SourceHanSansCN-Regular.ttf}{
+  \defaultfontfeatures+{Path=../tmp/publication/fonts/,Extension=.ttf,
+    UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Regular,
+    ItalicFeatures={FakeSlant=0.16},BoldItalicFont=*-Bold}
+  \setmainfont{SourceHanSansCN}
+  \setsansfont{SourceHanSansCN}
+  \setmonofont{SourceHanSansCN}
+  \setCJKmainfont{SourceHanSansCN}
+  \setCJKsansfont{SourceHanSansCN}
+  \setCJKmonofont{SourceHanSansCN}
+}{
+  \setmainfont{Source Han Sans CN}[AutoFakeSlant=0.16]
+  \setsansfont{Source Han Sans CN}
+  \setmonofont{Source Han Sans CN}
+  \setCJKmainfont{Source Han Sans CN}
+  \setCJKsansfont{Source Han Sans CN}
+  \setCJKmonofont{Source Han Sans CN}
+}
 
 \usepackage[a4paper,top=24mm,bottom=24mm,left=25mm,right=25mm]{geometry}
 \usepackage{xcolor}
@@ -32,20 +41,30 @@
 
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs,longtable,array,calc}
+% Pandoc 3 uses LTcaptype=none for uncaptioned tables on older longtable.
+\makeatletter
+\@ifundefined{c@none}{\newcounter{none}}{}
+\makeatother
 \usepackage{enumitem}
-\setlist{nosep,leftmargin=2em}
+\setlist{topsep=4pt,itemsep=4pt,parsep=0pt,leftmargin=2em}
 \usepackage{setspace}
-\setstretch{1.18}
-\setlength{\parindent}{2em}
-\setlength{\parskip}{0.32em}
+\setstretch{1.29}
+\setcounter{tocdepth}{1}
+\setlength{\headheight}{15pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
 \usepackage{titlesec}
 \usepackage{needspace}
 \newcommand{\sectionbreak}{\Needspace{8\baselineskip}}
-\titleformat{\section}{\Large\bfseries\sffamily\color{OGOPInk}}{\thesection}{0.75em}{}
-\titleformat{\subsection}{\large\bfseries\sffamily\color{OGOPInk}}{\thesubsection}{0.65em}{}
+\titleformat{\section}{\fontsize{18}{23}\selectfont\bfseries\sffamily\color{OGOPInk}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\fontsize{14}{19}\selectfont\bfseries\sffamily\color{OGOPInk}}{\thesubsection}{0.65em}{}
+\titleformat{\subsubsection}{\fontsize{12}{17}\selectfont\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{11pt}{4pt}
 \titlespacing*{\section}{0pt}{2.1em}{0.75em}
 \titlespacing*{\subsection}{0pt}{1.55em}{0.5em}
 
@@ -65,6 +84,7 @@
   urlcolor=OGOPInk,
   citecolor=OGOPInk,
   pdfborder={0 0 0},
+  pdflang={zh-CN},
   pdftitle={$title$},
   pdfauthor={$for(author)$$author$$sep$, $endfor$}
 }
@@ -75,14 +95,17 @@ $if(highlighting-macros)$
 $highlighting-macros$
 $endif$
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small,xleftmargin=1em}
-\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\tightlist}{\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}}
 
+\newcommand{\citeproc}[2]{\hyperlink{#1}{#2}}
+\newcommand{\citeproctext}{}
+\newcommand{\ogopbibitem}[2][]{\par\hypertarget{#2}{}}
 \newlength{\cslhangindent}
 \setlength{\cslhangindent}{1.5em}
 \newlength{\csllabelwidth}
 \setlength{\csllabelwidth}{3em}
 \newenvironment{CSLReferences}[2]
- {\setlength{\parindent}{0pt}\ifodd #1\setlength{\leftskip}{\cslhangindent}\setlength{\parindent}{-\cslhangindent}\fi\setlength{\parskip}{0.55em}}
+ {\let\bibitem\ogopbibitem\small\raggedright\setlength{\parindent}{0pt}\ifodd #1\setlength{\leftskip}{\cslhangindent}\setlength{\parindent}{-\cslhangindent}\fi\setlength{\parskip}{0.55em}}
  {}
 \newcommand{\CSLBlock}[1]{#1\hfill\break}
 \newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{#1}}
@@ -97,9 +120,9 @@ $endif$
 \color{OGOPInk}
 \centering
 \vspace*{6mm}
-\includegraphics[width=\textwidth]{$cover-image$}\par
+\includegraphics[width=0.62\textwidth]{$cover-image$}\par
 \vspace{2mm}
-{\sffamily\bfseries\fontsize{23}{29}\selectfont $title$\par}
+{\sffamily\bfseries\fontsize{22}{28}\selectfont $title$\par}
 \vspace{6mm}
 {\sffamily\fontsize{13}{19}\selectfont $subtitle$\par}
 \vfill
@@ -112,22 +135,21 @@ $endif$
 {\sffamily\large $version$\par}
 \vspace{3mm}
 {\sffamily\normalsize $date$\par}
-\vspace*{10mm}
+\vfill
+$if(abstract)$
+\begin{minipage}{0.88\linewidth}
+\small\textbf{导读}\quad $abstract$
+\end{minipage}
+$endif$
 \end{titlepage}
 \hypersetup{pageanchor=true}
 \nopagecolor
 \color{OGOPInk}
 
-$if(abstract)$
-\section*{执行摘要}
-\addcontentsline{toc}{section}{执行摘要}
-$abstract$
-\clearpage
-$endif$
 
 $if(toc)$
 \renewcommand{\contentsname}{$toc-title$}
-\tableofcontents
+{\setstretch{1.02}\setlength{\parskip}{0pt}\tableofcontents}
 \clearpage
 $endif$
 

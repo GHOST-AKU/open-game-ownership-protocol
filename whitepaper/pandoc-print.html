@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="$lang$">
+<head>
+<meta charset="utf-8">
+<title>$pagetitle$</title>
+<meta name="author" content="$for(author)$author$sep$, $endfor$">
+<meta name="subject" content="$version$">
+<style>
+@font-face { font-family: Han; src: url("fonts/SourceHanSansCN-Regular.ttf"); }
+@font-face { font-family: Han; font-weight: 700; src: url("fonts/SourceHanSansCN-Bold.ttf"); }
+@page {
+  size: A4; margin: 24mm 25mm;
+  @top-right { content: "OGOP   /   $short-version$"; font: 8pt Han; color: #475568; }
+  @bottom-center { content: counter(page); font: 9pt Han; color: #475568; }
+}
+@page:first { @top-right {content:none} @bottom-center {content:none} }
+body { margin:0; font:11pt/17.5pt Han,sans-serif; color:#152231; overflow-wrap:anywhere; }
+header, nav { break-after:page; }
+header { text-align:center; padding-top:12mm; }
+header img { width:99mm; height:auto; }
+.title { font:bold 22pt/28pt Han; margin:7mm 0 3mm; }
+.subtitle { font-size:13pt; margin-bottom:21mm; }
+.intro { text-align:left; border-top:1pt solid #bfd0db; padding-top:5mm; margin:21mm 6mm 0; font-size:10pt; }
+nav ul { list-style:none; margin:0; padding:0; }
+nav a { display:flex; gap:8pt; align-items:baseline; font:11pt/21pt Han; text-decoration:none; }
+nav a::after { content:attr(data-page); order:2; }
+nav a::before { content:""; order:1; flex:1; border-bottom:.6pt dotted #9dacbf; }
+nav a span.toc-section-number { min-width:1.6em; }
+h1,h2,h3 { break-after:avoid; break-inside:avoid; color:#112d46; }
+h1 { font:700 18pt/24pt Han; margin:18pt 0 8pt; }
+h2 { font:700 14pt/20pt Han; margin:14pt 0 6pt; }
+h3 { font:700 12pt/18pt Han; margin:11pt 0 4pt; }
+p { margin:0 0 5pt; widows:2; orphans:2; }
+a { color:#104c72; text-underline-offset:2pt; }
+ul,ol { padding-left:2em; margin:5pt 0 8pt; }
+li { margin-bottom:4pt; }
+table { border-collapse:collapse; width:100%; font:9.5pt/15pt Han; margin:8pt 0 10pt; }
+th,td { text-align:left; vertical-align:top; padding:4pt 6pt; border-bottom:.6pt solid #bdcad4; }
+th { background:#e9f0f5; font-weight:bold; }
+tr,.csl-entry { break-inside:avoid; }
+code,pre { font:9.5pt/15pt Han; background:#eef2f4; white-space:pre-wrap; }
+p:has(>strong:only-child) { text-align:center; break-after:avoid; margin:8pt 0; }
+.csl-entry { font:9.5pt/15pt Han; margin:0 0 6pt; padding-left:2.4em; text-indent:-2.4em; }
+.csl-entry a { text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+<img alt="OGOP" src="brand/ogop-cover-logo.png">
+<div class="title">$title$</div>
+<p class="subtitle">$subtitle$</p>
+<p>$for(author)$$author$$sep$, $endfor$</p>
+<p><a href="mailto:$email$">$email$</a></p>
+<p>$version$ · $date$</p>
+<div class="intro"><strong>导读</strong>$abstract$</div>
+</header>
+<nav aria-label="目录"><div class="title">$toc-title$</div>$table-of-contents$</nav>
+<main>
+$body$
+</main>
+</body>
+</html>

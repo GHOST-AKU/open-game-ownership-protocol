@@ -16,3 +16,7 @@ validation/core-v0.2/** text eol=lf
 *.bib text eol=lf
 *.csl text eol=lf
 whitepaper/release-manifest.json text eol=lf
+LICENSE text eol=lf
+LICENSE-CC-BY-4.0.txt text eol=lf
+tools/translations/*.yaml text eol=lf
+whitepaper/pandoc-print.html text eol=lf
