@@ -1,38 +1,118 @@
-<!-- The wallet helper page. The actual game runs in a separate native Godot window. -->
 <!doctype html>
-<!-- Keep the existing Chinese page language, character encoding, viewport, and stylesheet. -->
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>OGOP 本机钱包确认</title><link rel="stylesheet" href="/style.css"></head>
-<!-- Open the main content area for this local confirmation session. -->
-<body><main>
-<!-- Name this page so the player knows which local helper is asking. -->
-<h1>OGOP 本机钱包确认</h1>
-<!-- Explain the development assets and the page's limited role before asking for wallet actions. -->
-<p>这是本地开发链工具，测试资产没有现实价值。游戏在 Godot 原生窗口运行。本页没有运行许可签发权。</p>
-<details><summary>使用手机签署设备授权</summary><p>电脑将本页会话地址粘贴到手机配对终端。在 MetaMask 或 Rabby 的内置浏览器打开新的配对链接，连接购买许可时的账户，选择 Token ID 并确认设备授权。</p>
-<label id="pair-label">电脑会话地址（仅复制到自己的配对终端）<input id="pair-link" readonly></label><p>钱包网络 RPC <code id="wallet-rpc"></code></p></details>
-<!-- Wallet discovery fills this select; connecting alone does not activate the game. -->
-<section><h2>钱包与游戏激活</h2><label>选择钱包 <select id="wallet"></select></label><button id="connect">连接钱包</button>
-<!-- Show the connected account and let the player read fresh public license/payment state. -->
-<p id="account">尚未连接</p><button id="refresh">读取许可与余额</button>
-<!-- Select an owned license to send back to the native game for grant preparation. -->
-<label>用于激活的许可 <select id="licenses"></select></label><button id="choose">使用这份许可</button>
-<!-- Show the prepared grant; enable its signing button only after the matching request arrives. -->
-<pre id="grant">等待游戏请求</pre><button id="authorize" disabled>签署设备授权并登记</button><button id="cancel">取消本次激活</button></section>
-<!-- Keep purchase and resale actions in their own section, with separate wallet confirmations. -->
-<section><h2>本地交易演示</h2><p>买方先授权准确测试资产金额，再提交购买。每笔交易单独确认；待领取不是已到账。</p>
-<!-- Load a quote, approve its exact ERC20 amount, then submit the real purchase transaction. -->
-<button id="primary">载入首购报价</button><button id="approve">授权当前报价金额</button><button id="buy">执行购买</button>
-<!-- Choose the license token for the resale demo; this field does not prove ownership. -->
-<label>转售许可编号 <input id="token" value="2" inputmode="numeric"></label>
-<!-- Use an explicit buyer and an integer test-asset price for the signed resale order. -->
-<label>指定买方钱包 <input id="buyer" autocomplete="off"></label><label>转售价款（测试最小单位） <input id="price" value="80" inputmode="numeric"></label>
-<!-- Let the seller copy the signed order and the named buyer paste it without a marketplace server. -->
-<button id="order">生成并签署转售订单</button><label>将签署订单交给指定买方；买方在此粘贴后载入<textarea id="bundle" rows="7"></textarea></label><button id="load">载入转售订单</button>
-<!-- Expose separate controls for retiring device grants and cancelling unfinished sale orders. -->
-<button id="revoke">撤销该许可全部设备授权</button><button id="cancelOrders">取消该许可未成交订单</button>
-<!-- Claim allocated proceeds to the chosen recipient; only the issuer may stop new sales. -->
-<label>领取收款地址 <input id="recipient" autocomplete="off"></label><button id="claim">领取当前钱包的已分配分成</button><button id="stop">发行方停止新销售</button>
-<!-- Display public state and plain-text progress, with an accessible live status message. -->
-</section><section><h2>状态与记录</h2><pre id="state"></pre><pre id="status" role="status" aria-live="polite">等待操作</pre></section>
-<!-- Load the wallet-controller module after its controls exist in the document. -->
-</main><script type="module" src="/page.mjs"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设备验证 · OGOP Blocks</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./preview.js"></script>
+</head>
+<body class="verify">
+  <a class="skip-link" href="#activation">跳至验证操作</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#activation"><img class="brand-mark" src="../../../brand/ogop-cover-logo.svg" width="84" height="63" alt="OGOP"><span class="brand-store">VERIFY</span></a>
+      <nav aria-label="页面导航"><a href="#activation">设备验证</a><a href="#tools">交易与管理</a><a href="#records">操作记录</a></nav>
+      <span class="network-name">Anvil / 31337</span>
+    </div>
+  </header>
+  <main>
+    <div id="activation" class="verification-grid">
+      <div class="intro">
+        <h1>设备验证<span class="title-dot">.</span></h1>
+        <p class="lead">OGOP Blocks / Windows</p>
+        <p>用购买时的钱包为这台电脑授权。最后一步由桌面游戏完成核验。</p>
+        <ol class="progress" aria-label="验证进度">
+          <li id="step-wallet"><span>01</span>连接钱包</li>
+          <li id="step-license"><span>02</span>选择许可</li>
+          <li id="step-sign"><span>03</span>签署设备授权</li>
+          <li id="step-game"><span>04</span>游戏核验</li>
+        </ol>
+        <details class="mobile-guide">
+          <summary>使用手机签署设备授权</summary>
+          <p>将电脑上的会话地址粘贴到自己的配对终端。在 MetaMask 或 Rabby 的内置浏览器打开新链接，连接购买时的账户，再选择许可。</p>
+          <label id="pair-label" hidden>电脑会话地址（仅供自己的配对终端使用）<input id="pair-link" readonly></label>
+          <p>钱包网络 RPC <code id="wallet-rpc"></code></p>
+        </details>
+      </div>
+      <section class="workflow" aria-labelledby="phase">
+        <div class="phase-head"><h2 id="phase">正在获取游戏请求</h2><span class="block-motif" aria-hidden="true"></span></div>
+        <p id="status" role="status" aria-live="polite">正在连接本地钱包服务…</p>
+        <div class="stage" id="wallet-stage">
+          <label for="wallet">浏览器钱包</label>
+          <div class="wallet-controls">
+            <select id="wallet" disabled><option value="">正在寻找钱包…</option></select>
+            <button id="connect" type="button" disabled>连接钱包</button>
+          </div>
+          <p class="account" id="account">尚未连接</p>
+        </div>
+        <div class="stage" id="license-stage" hidden>
+          <div class="split"><label for="licenses">用于激活的许可</label><button class="text-button" id="refresh">刷新许可与余额</button></div>
+          <select id="licenses" disabled></select>
+          <p id="no-licenses" class="hint" hidden>当前账户没有许可。请切换到购买时的钱包，或在商店购买后刷新。</p>
+          <button class="full" id="choose" disabled>使用这份许可</button>
+        </div>
+        <div class="stage" id="sign-stage" hidden>
+          <h3>核对授权范围</h3>
+          <dl class="facts">
+            <div><dt>游戏许可</dt><dd id="grant-license"></dd></div>
+            <div><dt>持有人</dt><dd id="grant-owner"></dd></div>
+            <div><dt>授权到期（本地时间）</dt><dd id="grant-expiry"></dd></div>
+            <div><dt>设备公钥</dt><dd id="grant-device"></dd></div>
+          </dl>
+          <details><summary>完整设备授权</summary><pre id="grant"></pre></details>
+          <p class="hint">请核对持有人及设备。先签署授权，再确认本地登记交易。登记会消耗测试 ETH。</p>
+          <button class="full" id="authorize" disabled>签署设备授权并登记</button>
+          <p id="sign-notice" class="hint" hidden></p>
+        </div>
+        <button class="text-button" id="cancel" hidden>取消本次激活</button>
+      </section>
+    </div>
+    <details class="drawer" id="tools">
+      <summary>交易与管理</summary>
+      <p>以下操作与日常激活分开进行。仅用于本地开发链，测试资产没有现实价值。每笔交易均需在钱包中确认。</p>
+      <p class="notice" id="trade-notice" hidden></p>
+      <div class="tools-grid">
+        <section>
+          <h2>购买与转售</h2>
+          <p>首购请先在配套商店用同一钱包准备报价。转售买方可直接粘贴卖方的签署订单。</p>
+          <button id="primary">载入首购报价</button>
+          <label for="bundle">报价或签署订单</label>
+          <textarea id="bundle" rows="5" spellcheck="false"></textarea>
+          <button id="load">载入转售订单</button>
+          <p id="offer" class="hint">载入后核对许可编号和支付金额。</p>
+          <div class="actions"><button id="approve" disabled>授权当前报价金额</button><button id="buy" disabled>执行购买</button></div>
+        </section>
+        <section>
+          <h2>出售许可</h2>
+          <label for="token">许可编号（转售、撤销和取消订单共用）</label>
+          <input id="token" placeholder="Token ID" inputmode="numeric">
+          <label for="buyer">指定买方钱包</label><input id="buyer" autocomplete="off">
+          <label for="price">转售价款（DEV）</label><input id="price" value="80" inputmode="numeric">
+          <button id="order">生成并签署转售订单</button>
+          <p class="hint">签署后，将“报价或签署订单”中的完整内容交给指定买方。</p>
+        </section>
+        <section>
+          <h2>领取分成</h2>
+          <p id="funds">连接钱包后查看余额和待领取分成。</p>
+          <label for="recipient">领取收款地址</label><input id="recipient" autocomplete="off">
+          <button id="claim">领取当前钱包的已分配分成</button>
+        </section>
+        <details>
+          <summary>撤销授权、取消订单与停止销售</summary>
+          <p>前两项使用上方的许可编号。撤销会影响该许可下的所有设备。停止新销售仅适用于发行方。</p>
+          <button id="revoke">撤销该许可全部设备授权</button>
+          <button id="cancelOrders">取消该许可未成交订单</button>
+          <button id="stop">发行方停止新销售</button>
+        </details>
+      </div>
+    </details>
+    <details class="drawer" id="records">
+      <summary>操作记录与链上数据</summary>
+      <h3>最近操作</h3><pre id="history">暂无操作</pre>
+      <h3>当前钱包的链上数据</h3><pre id="state">连接钱包后读取</pre>
+    </details>
+  </main>
+  <footer><b>OGOP / VERIFY</b><p>本地开发链 · 测试资产没有现实价值。运行资格由桌面游戏核验。</p></footer>
+</body>
+</html>

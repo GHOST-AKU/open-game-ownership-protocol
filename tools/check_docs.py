@@ -75,7 +75,7 @@ def main():
     ap.add_argument('--pandoc',default='pandoc')
     ap.add_argument('--allow-pending-artifacts',action='store_true')
     args=ap.parse_args()
-    files=sorted(p for p in ROOT.rglob('*.md') if not any(x in {'.git','tmp','.codex','.agents'} for x in p.relative_to(ROOT).parts))
+    files=sorted(p for p in ROOT.rglob('*.md') if not any(x in {'.git','tmp','.codex','.agents','node_modules'} for x in p.relative_to(ROOT).parts))
     errors=[]; docs={}; links=0; citations=set()
     for path in files:
         content=path.read_text(encoding='utf-8')

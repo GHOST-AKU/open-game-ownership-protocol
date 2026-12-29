@@ -7,6 +7,7 @@
 import httpServer from 'node:http';
 // Use the filesystem helpers for local assets, exports, or preserved state.
 import {readFile} from 'node:fs/promises';
+import {servedPage} from './served-page.mjs';
 // Make these declarations available to the module below.
 import {createInterface} from 'node:readline';
 // Bring in hashing or signature helpers; gameplay randomness is not used for keys.
@@ -16,13 +17,14 @@ import {fileURLToPath} from 'node:url';
 // Make these declarations available to the module below.
 import path from 'node:path';
 // Use viem to read the local EVM chain or encode wallet requests.
-import {createPublicClient, http, encodeFunctionData} from 'viem';
+import {createPublicClient, http, encodeFunctionData, verifyTypedData, keccak256} from 'viem';
 // Use viem to read the local EVM chain or encode wallet requests.
 import {foundry} from 'viem/chains';
 // Make these declarations available to the module below.
 import {address, domain, grantTypes, primaryTypes, saleTypes, grantTuple, objectHash, jsonWire} from './protocol.mjs';
 // Only the explicit shop mode enables the practice faucet and development quote signer.
-import {createShop} from './shop.mjs';
+import {createShop, savedQuote} from './shop.mjs';
+import {checkTime} from '../../prototype/activation/scripts/chain-state.mjs';
 
 // Resolve helper assets relative to this module instead of the caller's working folder.
 const directory = path.dirname(fileURLToPath(import.meta.url));
@@ -75,8 +77,10 @@ async function ensureChain()
     // Confirm the expected local network before trusting the selected wallet or node context.
     if (await client.getChainId() !== 31337 ||
         // Check genesis identity too; a matching chain number alone is not enough.
-        (await client.getBlock({blockNumber : 0n})).hash !== deployment.genesis_hash)
+        (await client.getBlock({blockNumber : 0n})).hash !== deployment.genesis_hash ||
+        keccak256(await client.getCode({address: deployment.registry}) ?? '0x') !== deployment.code_hash)
         throw error('CHAIN_OR_DEPLOYMENT_CHANGED');
+    checkTime(await client.getBlock());
 }
 // Package a message and its EIP-712 schema for the wallet to sign.
 function typedData(primaryType, types, message)
@@ -91,6 +95,25 @@ function checkedTypedMessage(message)
         message.rightsHash !== '0x' + deployment.rights_hash)
         // Keep this object inside the pinned game, registry, and profile domain.
         throw error('DOMAIN_MISMATCH');
+}
+// Check before spending approval and again before encoding the final purchase.
+async function checkPrimary(owner, {quote, signature}) {
+    checkedTypedMessage(quote);
+    if (address(quote.payer) !== owner || address(quote.recipient) !== owner || BigInt(quote.price) !== 100n)
+        throw error('WRONG_BUYER');
+    const block = await client.getBlock();
+    checkTime(block);
+    if (BigInt(quote.deadline) <= block.timestamp || !await contractRead('mintingOpen') ||
+        await contractRead('consumedPrimaryNonce', [BigInt(quote.nonce)]))
+        throw error('QUOTE_UNAVAILABLE');
+    if (!await verifyTypedData({...typedData('PrimaryQuote', primaryTypes, quote),
+        address: deployment.issuer, signature})) throw error('QUOTE_MISMATCH');
+    try { await contractRead('ownerOf', [BigInt(quote.tokenId)]); }
+    catch (err) {
+        if (err.walk?.(e => e.name === 'ContractFunctionRevertedError')?.reason === 'NO_LICENSE') return;
+        throw err;
+    }
+    throw error('QUOTE_UNAVAILABLE');
 }
 // Collect a bounded request body and parse it as JSON.
 async function readBody(req)
@@ -155,13 +178,14 @@ async function handle(req, res)
         if (req.headers['sec-fetch-site'] === 'cross-site')
             throw error('CROSS_SITE', 403);
         const url = new URL(req.url, origin);
-        // Only the shop serves these fixed assets. Never resolve a filename from the request.
+        // Serve only fixed brand assets. Never resolve a filename from the request.
         if (shop && req.method === 'GET' && url.pathname === '/shop-cover.png')
             return respond(200, shop.artwork.bytes, 'image/png');
         if (shop && req.method === 'GET' && url.pathname === '/shop-logo.svg')
             return respond(200, await readFile(new URL('../../brand/motion/SVG/02-Hard-Drop.svg', import.meta.url)),
                            'image/svg+xml');
-        if (shop && req.method === 'GET' && url.pathname === '/shop-logo-static.svg')
+        if (req.method === 'GET' && (url.pathname === '/verify-logo.svg' ||
+                                     (shop && url.pathname === '/shop-logo-static.svg')))
             return respond(200, await readFile(new URL('../../brand/ogop-cover-logo.svg', import.meta.url)),
                            'image/svg+xml');
         // Route only the supported HTTP method for this endpoint.
@@ -172,7 +196,8 @@ async function handle(req, res)
             const name = url.pathname === '/shop' || (shop && url.pathname === '/') ? 'shop.html' :
                 url.pathname === '/' ? 'confirmation.html' : url.pathname.slice(1);
             // Read the requested local source or preserved deployment bytes.
-            return respond(200, await readFile(path.join(directory, 'public', name), 'utf8'),
+            const content = await readFile(path.join(directory, 'public', name), 'utf8');
+            return respond(200, name.endsWith('.html') ? servedPage(name, content) : content,
                            name.endsWith('.mjs')   ? 'text/javascript'
                            : name.endsWith('.css') ? 'text/css'
                                                    : 'text/html');
@@ -343,12 +368,11 @@ async function handle(req, res)
         // Match an explicit route; arbitrary filesystem paths are not accepted.
         if (url.pathname === '/v1/primary')
         {
-            // Parse the received JSON; its contents still need the checks around this call.
-            const quote = JSON.parse(await readFile(
-                // Prepare or read a signed purchase quote; issuing a quote does not mint Token 2.
-                path.resolve(directory, '../../prototype/activation/runtime/primary-quote.json'),
-                'utf8'));
-            return respond(200, quote);
+            await ensureChain();
+            const owner = address(body.owner);
+            const offer = await savedQuote(deployment, deploymentPath, owner);
+            await checkPrimary(owner, offer);
+            return respond(200, offer);
         }
         // Match an explicit route; arbitrary filesystem paths are not accepted.
         if (url.pathname === '/v1/transaction')
@@ -358,6 +382,10 @@ async function handle(req, res)
             // Approve the payment ERC20 amount; this is separate from NFT approval and device authorization.
             if (body.action === 'approve')
             {
+                if (body.quote) {
+                    await checkPrimary(owner, body);
+                    if (BigInt(body.amount) !== BigInt(body.quote.price)) throw error('QUOTE_MISMATCH');
+                }
                 const amount = BigInt(body.amount);
                 if (amount <= 0n)
                     throw error('POSITIVE_AMOUNT_REQUIRED');
@@ -367,9 +395,7 @@ async function handle(req, res)
             // Forward the issuer-signed primary quote for contract enforcement.
             if (body.action === 'primary')
             {
-                checkedTypedMessage(body.quote);
-                if (address(body.quote.payer) !== owner)
-                    throw error('WRONG_BUYER');
+                await checkPrimary(owner, body);
                 return respond(200, transaction(owner, deployment.registry, deployment.registry_abi,
                                                 'buyPrimary', [ body.quote, body.signature ]));
             }

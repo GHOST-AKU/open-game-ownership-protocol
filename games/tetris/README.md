@@ -1,8 +1,8 @@
 # OGOP Blocks · 原生桌面俄罗斯方块
 
-版本：0.2.0-dev 源码。运行目标：Godot 4.6.x 标准版与 C++ 原生扩展。**Linux 版本已构建、导出并完成无界面启动检查；Windows 已交叉编译并导出 EXE。完整钱包授权流程未验收。若没有对应平台原生模块，游戏保持锁定。**
+OGOP Blocks 0.2.0-dev 使用 Godot 4.6.x 和 C++ 原生扩展。游戏需要与目标平台和合约部署匹配的原生模块，缺少模块时会保持锁定。
 
-完整环境、部署、后续构建及操作说明见[本地 MVP 开发入口](../../prototype/activation/README.md)。原生库构建说明见[授权内核](../../native/activation-core/README.md)。构建与业务验收分别记录，最新发行见[当前实施状态](../../implementation/current-status.md)。
+从[本地 MVP 开发入口](../../prototype/activation/README.md)准备环境和部署，再按[授权内核说明](../../native/activation-core/README.md)构建原生库。
 
 ## 玩家流程
 

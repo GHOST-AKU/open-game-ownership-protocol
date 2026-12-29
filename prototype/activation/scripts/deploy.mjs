@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 // THE LOCAL ISSUER: deploy the development contracts and mint fixture Token 1.
-// Token 2 only receives a purchase quote here; a quote is not a completed purchase.
 // A new deployment gets a new identity. Existing game binaries do not silently trust it.
 
 // Deploy ONLY to a separately started local Anvil chain. Never run implicitly.
@@ -19,7 +18,7 @@ import {privateKeyToAccount} from 'viem/accounts';
 // Use viem to read the local EVM chain or encode wallet requests.
 import {foundry} from 'viem/chains';
 // Bring in the license-activation types used at this boundary.
-import {objectHash, canonical, domain, primaryTypes} from '../../../tools/activation-wallet/protocol.mjs';
+import {objectHash, canonical} from '../../../tools/activation-wallet/protocol.mjs';
 // Make these declarations available to the module below.
 import {loadArtwork, exportLicenseNft} from './nft.mjs';
 
@@ -192,35 +191,6 @@ function deploymentWithoutAbi(d)
     const {registry_abi, asset_abi, ...body} = d;
     return body;
 }
-// Prepare an issuer-authorized quote for A. B later buys the same License by resale.
-// Read the block data needed for the evidence timestamp or transaction context.
-const now = (await client.getBlock()).timestamp;
-// Prepare a signed Token 2 quote; this object alone creates neither the NFT nor a payment.
-const quote = {
-    payer : playerA,
-    recipient : playerA,
-    tokenId : 2n,
-    // Use one hundred whole test units, because this practice token has zero decimals.
-    price : 100n,
-    rightsHash : '0x' + rightsHash,
-    profileHash : '0x' + profileHash,
-    nonce : 1n,
-    deadline : now + 604800n
-};
-// Sign the primary quote with the published development issuer key.
-const signature = await issuer.signTypedData({
-    domain : domain(deployment),
-    types : primaryTypes,
-    primaryType : 'PrimaryQuote',
-    message : quote
-});
-// Write this generated public artifact to its intended output path.
-await writeFile(
-    // Prepare or read a signed purchase quote; issuing a quote does not mint Token 2.
-    path.join(runtime, 'primary-quote.json'),
-    // Serialize the structured data for display, export, or the agreed local wire format.
-    JSON.stringify({quote, signature}, (_, v) => typeof v === 'bigint' ? v.toString() : v, 2) +
-        '\n');
 // Export only the actual minted fixture after the deployment and its metadata identity exist.
 await exportLicenseNft({client, deployment, directory : path.join(runtime, 'nft')});
 // Serialize the structured data for display, export, or the agreed local wire format.
@@ -231,7 +201,6 @@ process.stdout.write(JSON.stringify({
     playerB,
     developer,
     fixtureToken : '1',
-    primaryToken : '2',
     nftArtwork : artwork.uri,
     nftMetadata : path.join(runtime, 'nft/metadata/1.json'),
     next :

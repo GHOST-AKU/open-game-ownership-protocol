@@ -1,6 +1,6 @@
 # 游戏进程内授权内核
 
-状态：0.2.0-dev，Linux 原生构建及同源游戏启动已完成；Windows 已交叉编译并导出 EXE，完整授权流程未验收。C++17 验证库与 Godot 原生规则通过同一个 GDExtension 在游戏进程内运行。完整启动顺序见[本地 MVP 入口](../../prototype/activation/README.md)。
+0.2.0-dev 的 C++17 验证库与 Godot 原生规则通过同一个 GDExtension 在游戏进程内运行。完整启动顺序见[本地 MVP 入口](../../prototype/activation/README.md)，各平台的构建与验收结果见[当前实施状态](../../implementation/current-status.md)。
 
 ## 职责
 

@@ -1,85 +1,158 @@
-/* Presentation only: these styles never grant a license or submit a transaction. */
-
-/* Set the readable base font and dark green page palette. */
-body {
-    font:16px/1.6 system-ui,sans-serif;
-    background:#101b18;
-    color:#e1ede7;
-    margin:0
+/* Shared by the shop and the standalone wallet bridge. All type and assets stay local. */
+:root {
+    color-scheme: light;
+    --paper: #f8f8f5;
+    --ink: #171715;
+    --quiet: #545551;
+    --rule: #c7c8c1;
+    --wash: #ebebe6;
+    --action: #c82b12;
+    --signal: #ff4a29;
+    --gutter: clamp(24px, 4vw, 72px);
+    --edge: clamp(18px, 5vw, 88px);
+    --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+    font: 16px/1.55 "Helvetica Neue", Helvetica, Arial, "Source Han Sans CN", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-variant-numeric: tabular-nums;
+    background: var(--paper);
+    color: var(--ink);
+    scroll-padding-block-start: 20px;
+}
+*, *::before, *::after { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p, pre, figure, dl, dd, ol, ul { margin: 0 }
+body { overflow-wrap: anywhere }
+main, .topbar-inner, footer { width: min(1320px, 100% - 2 * var(--edge)); margin-inline: auto }
+h1, h2, h3, strong, b { font-weight: 700 }
+h1 { font-size: clamp(52px, 7.5vw, 112px); line-height: 1; letter-spacing: -.06em }
+h2 { font-size: clamp(24px, 2.35vw, 36px); line-height: 1.18; letter-spacing: -.035em }
+h3, label { font-weight: 700; font-size: 16px; line-height: 1.45 }
+.title-dot { color: var(--action) }
+a, button, input, textarea, select, summary { color: inherit; font: inherit; touch-action: manipulation }
+a { text-underline-offset: .23em }
+button, select, input, textarea {
+    max-width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    border-radius: 0;
+    border: 1px solid var(--ink);
+    background: transparent;
+    padding: 10px 14px;
+}
+input, textarea, select { display: block; width: 100%; background: #fff }
+textarea { resize: vertical }
+button, summary, select { cursor: pointer }
+button { font-weight: 700; line-height: 1.35; font-size: 15px }
+button.primary, .active > button.full, .active .wallet-controls button { background: var(--action); color: white; border-color: var(--action) }
+button:not(:disabled):hover { color: white; background: var(--ink); border-color: var(--ink) }
+button:not(:disabled):active { background: var(--action); border-color: var(--action); color: white }
+button:disabled, select:disabled, .active button:disabled, button.primary:disabled {
+    background: var(--wash); border-color: var(--rule); color: #64655e; cursor: not-allowed;
+}
+button.full { width: 100%; min-height: 50px }
+button.text-button { border: 0; padding: 6px 0; min-height: 42px; text-decoration: underline; text-underline-offset: 4px; font-size: 14px }
+button.text-button:not(:disabled):hover, a:hover, summary:hover { background: transparent; color: var(--action) }
+button.text-button:disabled { background: transparent }
+:focus-visible { outline: 3px solid #144fcd; outline-offset: 3px }
+.skip-link { position: fixed; left: 8px; top: -120px; background: white; padding: 12px; z-index: 2 }
+.skip-link:focus { top: 8px }
+.topbar-inner, footer, nav, .brand, .split, .phase-head { display: flex; align-items: center; gap: 16px }
+.topbar-inner, footer, .split, .phase-head { justify-content: space-between }
+.topbar-inner { min-height: 88px; border-bottom: 3px solid }
+.preview-link { color: var(--action); font-size: 14px; font-weight: 700; padding-block: 12px }
+.brand, nav a { text-decoration: none; font-weight: 700 }
+.brand { gap: 12px }
+.brand-mark { display: block; width: 84px; height: auto }
+.brand-store, .network-name, .eyebrow, .number { font: 600 13px/1.3 var(--mono); letter-spacing: .055em }
+.brand-store { border-left: 1px solid; padding-left: 12px }
+nav { gap: clamp(16px, 3vw, 50px); font-size: 15px }
+nav a { padding: 12px 0 }
+nav a:hover { text-decoration: underline; text-decoration-thickness: 2px }
+footer { flex-wrap: wrap; margin-block: 52px 24px; border-top: 3px solid var(--ink); padding-block: 20px; font-size: 13px }
+footer p, .hint, .account, details p { color: var(--quiet); font-size: 14px }
+code, pre, textarea { font-family: var(--mono) }
+pre { white-space: pre-wrap; font-size: 14px; padding: 16px; background: var(--wash); max-height: 24rem; overflow: auto; margin-block: 12px }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; font-weight: 700; list-style: none; min-height: 44px }
+summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; font: 400 22px/1 Arial }
+details[open] > summary::after { content: "−" }
+details p + p, details p + label, details label + input { margin-top: 8px }
+.mobile-guide label { display: block; font-size: 14px; margin-top: 12px }
+.mobile-guide[open] { padding-bottom: 12px }
+.wallet-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 10px 0 }
+.account { font-size: 13px }
+.stage { border-top: 1px solid var(--rule); padding: 16px 0 }
+.stage.active { border-color: var(--ink) }
+.stage h3 { display: flex; align-items: baseline; gap: 14px; margin-bottom: 12px }
+.active .number, .active > label, .active .split label { color: var(--action) }
+.notice, .current-status, .verify #status {
+    border-left: 4px solid var(--action);
+    background: var(--wash);
+    font-size: 15px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    color: var(--ink);
+}
+.block-motif {
+    display: block;
+    font-size: 12px;
+    width: 3em;
+    height: 2em;
+    color: var(--action);
+    flex: none;
+    background: linear-gradient(currentColor 0 0) 0 100% / 100% 50% no-repeat,
+                linear-gradient(currentColor 0 0) center top / 33.34% 51% no-repeat;
 }
 
-/* Keep the confirmation panel centered and comfortable to read. */
-main {
-    max-width:880px;
-    margin:auto;
-    padding:24px
+/* Verification rail and the current native request */
+.verification-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: calc(var(--gutter) * 1.5);
+    padding-block: var(--gutter) calc(var(--gutter) * 1.5);
 }
+.intro h1 { font-size: clamp(50px, 6.5vw, 96px); letter-spacing: -.04em; margin-bottom: 18px }
+.intro > p { max-width: 26em; color: var(--quiet) }
+.intro .lead { color: var(--ink); font-size: 20px; font-weight: 700; margin-bottom: 6px; letter-spacing: -.025em }
+.progress { list-style: none; margin: 32px 0 10px; border-bottom: 1px solid var(--rule) }
+.progress li { display: flex; gap: 20px; align-items: center; padding: 13px 0; border-top: 1px solid var(--rule); color: var(--quiet) }
+.progress li span { font: 500 16px var(--mono) }
+.progress li[aria-current] { color: var(--action); font-weight: 700; border-color: currentColor }
+.progress li[aria-current]::after { content: "→"; margin-left: auto }
+.progress li.done { color: var(--ink) }
+.progress li.done::after { content: "✓"; margin-left: auto }
+.workflow { align-self: start; border-top: 6px solid; padding-top: 20px }
+.workflow > .stage > label { display: block }
+.workflow .full { margin-top: 14px }
+.workflow .hint { margin-top: 10px }
+.facts { margin-block: 16px; border-bottom: 1px solid var(--rule) }
+.facts div { display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: 12px; border-top: 1px solid var(--rule); padding: 10px 0; font-size: 14px }
+.facts dt { color: var(--quiet) }
+.facts dd { font-family: var(--mono) }
+.drawer { border-top: 1px solid var(--ink); padding: 10px 0 }
+.drawer > summary { font-size: 19px }
+.drawer h3 { margin-top: 18px }
+.tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px var(--gutter); margin: 28px 0 }
+.tools-grid h2 { font-size: 22px; margin-bottom: 14px }
+.tools-grid > * { border-top: 1px solid var(--rule); padding-top: 14px }
+.tools-grid label, .tools-grid button, .tools-grid .hint { display: block; margin: 14px 0 6px }
+.tools-grid .actions { display: flex; flex-wrap: wrap; gap: 8px }
+.tools-grid #stop, .tools-grid #revoke { border-left: 4px solid var(--action) }
 
-/* Give each group of wallet actions its own framed section. */
-section {
-    border:1px solid #476252;
-    border-radius:8px;
-    padding:20px;
-    margin:20px 0
+@media (max-width: 800px) {
+    .topbar-inner { flex-wrap: wrap; min-height: 0; gap: 0; padding-top: 10px }
+    nav { order: 3; width: 100%; justify-content: space-between; font-size: 14px; gap: 8px }
+    .verification-grid, .tools-grid { grid-template-columns: minmax(0, 1fr); row-gap: 22px }
+    .brand-mark { width: 68px }
+    .progress { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 20px 0 0; gap: 6px; border: 0 }
+    .progress li { display: block; font-size: 13px; border-width: 3px; padding-block: 6px }
+    .progress li span { display: block; margin-bottom: 4px }
+    .progress li[aria-current]::after { content: none }
+    .workflow { border-width: 2px }
+    footer { margin-top: 28px; gap: 10px }
 }
-
-/* Keep headings compact enough for narrow windows. */
-h1,h2 {
-    line-height:1.3
-}
-
-/* Place labels on separate lines so their fields are easy to follow. */
-label {
-    display:block;
-    margin:12px 0
-}
-
-/* Make inputs fill their row and share the same readable style. */
-input,select,textarea {
-    display:block;
-    box-sizing:border-box;
-    width:100%;
-    font:inherit;
-    color:inherit;
-    background:#172923;
-    border:1px solid #648571;
-    padding:8px
-}
-
-/* Give clickable actions a bright, consistent appearance. */
-button {
-    font:inherit;
-    padding:9px 14px;
-    margin:6px 6px 6px 0;
-    cursor:pointer;
-    background:#b7dd88;
-    color:#132019;
-    border:0;
-    border-radius:4px
-}
-
-/* Show unavailable actions as disabled; native verification still decides permission. */
-button:disabled {
-    opacity:.45;
-    cursor:default
-}
-
-/* Wrap long hashes and JSON instead of stretching the page sideways. */
-pre {
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-    font-size:13px
-}
-
-/* Show keyboard focus clearly on all interactive controls. */
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
-    outline:3px solid #fae394;
-    outline-offset:3px
-}
-
-#wallet-rpc { overflow-wrap: anywhere; }
-@media (max-width: 600px) {
-    main { padding: 16px; }
-    section { padding: 14px; }
-    button, select { min-height: 44px; }
+@media (max-width: 420px) {
+    .wallet-controls { grid-template-columns: minmax(0, 1fr) }
+    button { min-height: 48px }
+    .brand { gap: 8px }
+    .brand-store { padding-left: 8px }
 }

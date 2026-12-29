@@ -1,8 +1,16 @@
-# OGOP 白皮书 v0.3 / Whitepaper v0.3
+# OGOP 白皮书与综合研究报告 / Whitepaper and Research Report
 
 [中文](#中文) | [English](#english)
 
 ## 中文
+
+### OGOP：独立于销售平台的游戏所有权协议
+
+[阅读 11 页中文白皮书](ogop-independent-game-ownership.pdf) · [Markdown 源稿](ogop-independent-game-ownership.md)
+
+本文从三份游戏停服公告出发，比较公共登记机制，讨论许可转让的法律依据，推导旧设备的离线期限。第 6.5 节报告[独立实现与对照实验](../validation/core-v0.2/offline/README.md)的结果。文末列出对应的规范条款和参考文献。
+
+### 综合研究报告 · 原白皮书 v0.3
 
 **2026-12-29 审阅稿**　[PDF](open-game-ownership-protocol-whitepaper.pdf) · [Word](open-game-ownership-protocol-whitepaper.docx) · [TeX](open-game-ownership-protocol-whitepaper.tex) · [Markdown 源稿](open-game-ownership-protocol-whitepaper.md)
 
@@ -15,6 +23,14 @@
 本次只检查了文本、文档结构、链接、字体、编译和哈希。没有检查页面外观，也没有进行 PDF/UA 合规认证。下载文件中的仓库链接指向来源提交，该提交推送后才能通过 GitHub 打开。
 
 ## English
+
+### OGOP: A Protocol for Independent Game Ownership
+
+[Read the eleven-page whitepaper in Chinese](ogop-independent-game-ownership.pdf) · [Markdown source](ogop-independent-game-ownership.md)
+
+The paper compares public registries, examines the legal basis for license transfers, and derives a bound on offline use after transfer. Section 6.5 reports a [separate implementation and controlled experiment](../validation/core-v0.2/offline/README.md). A cross-reference maps the argument to the OGOP specifications.
+
+### Comprehensive research report · Original v0.3 whitepaper
 
 **2026-12-29 review draft**　[PDF](open-game-ownership-protocol-whitepaper.pdf) · [Word](open-game-ownership-protocol-whitepaper.docx) · [TeX](open-game-ownership-protocol-whitepaper.tex) · [Markdown source](open-game-ownership-protocol-whitepaper.md)
 

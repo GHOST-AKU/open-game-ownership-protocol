@@ -4,6 +4,7 @@ import https from 'node:https';
 import http from 'node:http';
 import QRCode from 'qrcode';
 import {readFile} from 'node:fs/promises';
+import {servedPage} from './served-page.mjs';
 import {randomBytes} from 'node:crypto';
 import {createInterface} from 'node:readline/promises';
 import {isIPv4} from 'node:net';
@@ -40,7 +41,9 @@ async function body(req) {
 async function handle(req,res) {
     const send = (status, type, value) => {
         res.writeHead(status, {'Content-Type':type,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
-            'Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});
+            'Referrer-Policy':'no-referrer','Content-Security-Policy':type === 'image/svg+xml'
+                ? "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+                : "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"});
         res.end(value);
     };
     const json = (status, value) => send(status,'application/json',JSON.stringify(value));
@@ -70,16 +73,22 @@ async function handle(req,res) {
         }
         if ((req.headers.origin && req.headers.origin !== origin) || req.headers['sec-fetch-site'] === 'cross-site' && req.method !== 'GET')
             return json(403,{error:'INVALID_ORIGIN'});
+        if (req.method === 'GET' && url.pathname === '/verify-logo.svg')
+            return send(200, 'image/svg+xml', await readFile(new URL('../../brand/ogop-cover-logo.svg', import.meta.url)));
         if (req.method === 'GET' && assets.has(url.pathname)) {
             const file = assets.get(url.pathname);
             const type = file.endsWith('.mjs') ? 'text/javascript' : file.endsWith('.css') ? 'text/css' : 'text/html';
-            return send(200,type+'; charset=utf-8',await readFile(new URL('public/'+file,import.meta.url)));
+            const content = await readFile(new URL('public/'+file,import.meta.url), 'utf8');
+            return send(200,type+'; charset=utf-8',file.endsWith('.html') ? servedPage(file, content) : content);
         }
-        if (req.method === 'GET' && url.pathname === '/shop-cover.png') {
+        if (req.method === 'GET' && ['/shop-cover.png','/shop-logo.svg','/shop-logo-static.svg'].includes(url.pathname)) {
             const entry = [...sessions.values()].findLast(s => s.shop && s.expires > Date.now());
             if (!entry) return json(410,{error:'SESSION_EXPIRED'});
-            const response = await fetch(entry.origin+'/shop-cover.png',{redirect:'error',signal:AbortSignal.timeout(5000)});
-            return send(response.status,'image/png',Buffer.from(await response.arrayBuffer()));
+            const response = await fetch(entry.origin+url.pathname,{redirect:'error',signal:AbortSignal.timeout(5000)});
+            const type = url.pathname.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
+            if (!response.ok || response.headers.get('content-type') !== type)
+                return json(502,{error:'SHOP_IMAGE_UNAVAILABLE'});
+            return send(200,type,Buffer.from(await response.arrayBuffer()));
         }
         if (!url.pathname.startsWith('/v1/') || !apiRoutes.has(url.pathname.slice(4))) return json(404,{error:'NOT_FOUND'});
         const token = req.headers['x-ogop-session'];

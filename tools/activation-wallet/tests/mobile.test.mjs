@@ -12,6 +12,10 @@ test('USB gateway pairs a bridge, keeps the deployment identity, and expires the
     const deployment = {rpc_url:'http://127.0.0.1:8545'};
     let expires;
     const bridge = http.createServer((req,res) => {
+        if (['/shop-logo.svg','/shop-logo-static.svg'].includes(req.url)) {
+            res.setHeader('content-type','image/svg+xml');
+            return res.end('<svg/>');
+        }
         assert.equal(req.url,'/v1/request');
         assert.equal(req.headers['x-ogop-session'],token);
         res.end(JSON.stringify({expires,deployment}));
@@ -40,10 +44,29 @@ test('USB gateway pairs a bridge, keeps the deployment identity, and expires the
     const paired = await (await fetch(url,{headers})).json();
     assert.deepEqual(paired.deployment,deployment);
     assert.equal(paired.wallet_rpc_url,rpc);
+    const verification = await (await fetch(phone.origin+'/')).text();
+    assert.match(verification, /src="\/verify-logo\.svg"/);
+    const mark = await fetch(phone.origin+'/verify-logo.svg');
+    assert.equal(mark.headers.get('content-type'), 'image/svg+xml');
+    assert.match(await mark.text(), /<svg\b/);
+    const common = await fetch(phone.origin+'/style.css');
+    assert.equal(common.status, 200);
+    assert.match(await common.text(), /\.verification-grid/);
+    const html = await (await fetch(phone.origin+'/shop')).text();
+    assert.match(html, /href="\/style\.css"/);
+    const logos = new Set([...html.matchAll(/(?:src|srcset)="([^"]+\.svg)"/g)].map(m=>m[1]));
+    assert.equal(logos.size,2);
+    for (const path of logos) {
+        const response = await fetch(phone.origin+path);
+        assert.equal(response.status,200);
+        assert.equal(response.headers.get('content-type'),'image/svg+xml');
+        assert.equal(await response.text(),'<svg/>');
+    }
     const denied = await fetch(rpc,{method:'POST',body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_sendTransaction'})});
     assert.equal((await denied.json()).error.code,-32601);
     assert.equal((await fetch(url,{method:'POST',headers:{...headers,origin:'https://other.invalid'}})).status,403);
     await new Promise(resolve=>setTimeout(resolve,Math.max(0,expires-Date.now()+20)));
     assert.equal((await fetch(url,{headers})).status,410);
     assert.equal((await fetch(rpc,{method:'POST'})).status,410);
+    assert.equal((await fetch(phone.origin+'/shop-logo.svg')).status,410);
 });

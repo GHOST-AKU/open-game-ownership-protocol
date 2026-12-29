@@ -6,6 +6,7 @@ import {mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {keccak256} from 'viem';
+import {checkTime, preserveSnapshot, prepareChainState, resumeMining, wallSeconds} from '../scripts/chain-state.mjs';
 
 const original = JSON.parse(await readFile(new URL('./fixtures/original-genesis.json', import.meta.url), 'utf8'));
 const registry = '0x1111111111111111111111111111111111111111';
@@ -24,7 +25,7 @@ test('restart repair preserves player state and pins the original genesis', asyn
     const filename = path.join(folder, 'state.json');
     const foreign = structuredClone(original);
     foreign.header.timestamp = '0x6ad728cc';
-    const later = {header: {number: '0x1'}, transactions: ['existing-player-purchase']};
+    const later = {header: {...original.header, number: '0x1', timestamp:'0x2'}, transactions: ['existing-player-purchase']};
     const snapshot = {block: {number: '0x1'}, accounts: {[registry]: {code: '0x6000', balance: '0x384', storage: {slot: 'license'}}},
         best_block_number: '0x1', blocks: [foreign, later, original, original],
         transactions: ['purchase', 'activation'], historical_states: {saved: 'keep'}};
@@ -33,6 +34,7 @@ test('restart repair preserves player state and pins the original genesis', asyn
     const prepared = await prepareChainState(filename, deployment);
     assert.equal(prepared.timestamp, BigInt(original.header.timestamp).toString());
     assert.equal(prepared.removed, 2);
+    assert.equal(prepared.height, 1n);
     assert.equal(await readFile(prepared.backup, 'utf8'), bytes);
     const repaired = JSON.parse(await readFile(filename, 'utf8'));
     assert.deepEqual(repaired, {...snapshot, blocks: [later, original]});
@@ -53,4 +55,47 @@ test('restart repair preserves player state and pins the original genesis', asyn
         assert.equal(await readFile(filename, 'utf8'), input, label + ' must not change the file');
         assert.deepEqual(await readdir(folder), names, label + ' must not create repair files');
     }
+});
+
+test('a partial dump cannot replace the startup backup or silently rewind the chain', async t => {
+    const folder = await mkdtemp(path.join(tmpdir(), 'ogop-backup-'));
+    t.after(() => rm(folder, {recursive:true, force:true}));
+    const filename = path.join(folder, 'state.json');
+    await writeFile(filename, 'previous complete state');
+    const backup = await preserveSnapshot(filename);
+    await writeFile(filename, '{"block":');
+    await assert.rejects(prepareChainState(filename, deployment), /快照不完整/);
+    assert.equal(await readFile(backup, 'utf8'), 'previous complete state');
+    assert.equal(await readFile(filename, 'utf8'), '{"block":');
+});
+
+test('fresh block window is inclusive at zero and exclusive at 300 seconds', () => {
+    const block = {timestamp:1000n};
+    for (const now of [1000n,1299n]) checkTime(block,now);
+    for (const now of [999n,1300n]) assert.throws(() => checkTime(block,now), /CHAIN_TIME/);
+});
+
+test('resume checks identity and snapshot before mining and validates the first empty block', async () => {
+    const pinned = {height:12n, hash:'old'};
+    const head = {number:12n, hash:'old', stateRoot:'unchanged', timestamp:1n};
+    const writes = [];
+    let updated;
+    const client = {
+        getChainId: async () => 31337,
+        getBlock: async opts => opts ? {hash:deployment.genesis_hash} : updated ?? head,
+        getCode: async () => '0x6000',
+        request: async ({method,params}) => {
+            writes.push(method);
+            if (method === 'evm_setNextBlockTimestamp')
+                updated = {timestamp:BigInt(params[0]), parentHash:'old', stateRoot:'unchanged'};
+        }
+    };
+    await assert.rejects(resumeMining(client, {...deployment,code_hash:'wrong'}, pinned), /不匹配/);
+    await assert.rejects(resumeMining(client, deployment, {...pinned,hash:'other'}), /链头/);
+    head.timestamp = wallSeconds()+60n;
+    await assert.rejects(resumeMining(client, deployment, pinned), /时间超前/);
+    assert.deepEqual(writes, []);
+    head.timestamp = 1n;
+    await resumeMining(client, deployment, pinned);
+    assert.deepEqual(writes, ['evm_setNextBlockTimestamp','evm_mine','evm_setIntervalMining']);
 });

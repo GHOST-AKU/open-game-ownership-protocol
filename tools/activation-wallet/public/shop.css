@@ -1,175 +1,106 @@
-/* A quiet desktop storefront. System fonts and the bundled artwork keep this page fully local. */
-:root { color-scheme: dark; --bg: #101216; --surface: #191c22; --raised: #22262e; --line: #30343e; --text: #f2f3f5; --muted: #a7adb9; --accent: #7be2c3; --focus: #a6ecdb; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
-body { margin: 0; }
-a { color: inherit; }
-button, select { font: inherit; }
-button, select, summary, a { -webkit-tap-highlight-color: transparent; }
-button, select { border: 1px solid var(--line); border-radius: 6px; }
-button { padding: 11px 16px; cursor: pointer; font-size: 13px; font-weight: 600; transition: background .16s, border-color .16s; }
-button:disabled { color: #949aa5; background: #242830; border-color: #343945; cursor: default; }
-button:not(:disabled):hover { border-color: var(--accent); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
-select { min-width: 0; padding: 10px 12px; background: var(--bg); color: var(--text); }
-h1, h2, h3, p, figure { margin: 0; }
-h2 { font-size: 24px; letter-spacing: -.025em; line-height: 1.35; }
-h3 { font-size: 14px; line-height: 1.4; }
-.topbar { border-bottom: 1px solid var(--line); }
-.topbar-inner, main, footer { width: min(1240px, calc(100% - 80px)); margin-inline: auto; }
-.topbar-inner { min-height: 84px; display: flex; align-items: center; gap: 52px; }
-.brand { display: inline-flex; gap: 6px; align-items: center; text-decoration: none; white-space: nowrap; }
-.brand-mark { display: block; height: auto; }
-.brand-store { color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .12em; }
-nav { display: flex; gap: 30px; }
-nav a { text-decoration: none; font-size: 13px; color: var(--muted); }
-nav a:hover { color: var(--text); }
-.language-control { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.language-control label { font-size: 12px; color: var(--muted); }
-.language-control select { font-size: 12px; padding: 8px 10px; }
-main { padding-top: 48px; }
-.eyebrow { color: var(--accent); font-size: 10px; font-weight: 650; letter-spacing: .15em; margin-bottom: 10px; }
-h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -.055em; font-weight: 750; }
-.title-dot { color: var(--accent); }
-.tagline { margin-block: 14px 30px; color: var(--muted); font-size: 15px; }
-.product-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; gap: 32px; }
-.product-story { min-width: 0; }
-.cover { border: 1px solid #36383f; border-radius: 9px; overflow: hidden; background: #0a111a; }
-.art-stage { height: 484px; background: #09111c; display: flex; align-items: center; justify-content: center; gap: 28px; padding: 22px; overflow: hidden; }
-/* Show the entire collectible, including its title; do not misrepresent it as gameplay. */
-.art-stage img { display: block; height: 100%; width: 52%; object-fit: contain; }
-.art-note { flex: 1; max-width: 280px; min-width: 0; }
-.art-note .eyebrow { color: #cfb587; font-size: 9px; letter-spacing: .13em; }
-.art-note h2 { font-size: clamp(28px, 3.3vw, 48px); letter-spacing: -.035em; line-height: 1.12; font-weight: 500; }
-.art-note h2 span { color: #cfb587; }
-.art-note > p:not(.eyebrow) { color: #b8bdc7; font-size: 13px; margin-top: 18px; }
-.art-signature { display: block; color: #8e9aac; font-size: 8px; letter-spacing: .12em; border-top: 1px solid #303a48; padding-top: 18px; margin-top: 45px; }
-figcaption { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px 18px; background: #161b23; font-size: 11px; color: var(--muted); }
-figcaption > :first-child { font-size: 10px; letter-spacing: .17em; color: #e3c698; }
-.game-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 20px 26px; }
-.game-tags span { color: #c5cad3; font-size: 11px; padding: 4px 11px; background: var(--raised); border-radius: 4px; }
-.about h2 { font-size: 23px; margin-bottom: 14px; }
-.about > p { color: var(--muted); font-size: 14px; max-width: 68ch; }
-.game-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; padding-top: 24px; margin: 26px 0 0; border-top: 1px solid var(--line); font-size: 12px; }
-.game-facts > div { display: flex; justify-content: space-between; gap: 12px; }
-dt { color: var(--muted); }
-dd { margin: 0; }
-.purchase { padding: 25px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
-.edition-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 21px; gap: 12px; }
-.badge { border: 1px solid #37554e; background: #19302b; color: var(--accent); border-radius: 4px; padding: 3px 8px; font-size: 10px; }
-.platform-mark { font-size: 9px; letter-spacing: .14em; color: var(--muted); }
-.purchase h2 { font-size: 22px; }
-.edition-description { font-size: 11px; color: var(--muted); margin-top: 5px; }
-.price { display: flex; align-items: baseline; gap: 7px; margin-top: 17px; font-size: 39px; font-weight: 700; letter-spacing: -.045em; line-height: 1.35; }
-.currency { font-size: 19px; letter-spacing: 0; font-weight: 550; }
-.per-license { font-size: 11px; color: var(--muted); font-weight: 400; letter-spacing: 0; margin-left: 2px; }
-.practice { color: var(--muted); font-size: 11px; margin-top: 5px; }
-.wallet { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 22px; }
-.wallet label { display: block; color: var(--muted); font-size: 11px; margin-block: 14px 6px; }
-.wallet-controls { display: flex; gap: 8px; }
-.wallet-controls select { flex: 1; font-size: 12px; padding: 9px; }
-#connect { color: var(--text); background: #343a45; font-size: 11px; padding: 9px 12px; white-space: nowrap; }
-#connect:disabled { color: #949aa5; background: #242830; }
-.account { font: 10px/1.7 ui-monospace, Consolas, monospace; color: var(--muted); margin-block: 10px 13px; overflow-wrap: anywhere; }
-.balance-panel { background: var(--bg); border-radius: 5px; padding: 10px 13px; }
-.balance-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 11px; padding-block: 3px; }
-.balance-row strong { color: var(--text); font-size: 13px; font-weight: 600; }
-.text-button { border: 0; background: transparent; color: var(--accent); padding: 10px 0 0; font-size: 11px; }
-.text-button:disabled { background: transparent; }
-.hint { color: var(--muted); font-size: 10px; line-height: 1.75; margin-top: 8px; }
-.checkout { margin-top: 20px; }
-.checkout h3 { margin-bottom: 13px; }
-.full { width: 100%; }
-.secondary { background: transparent; color: var(--text); border-color: #4b525f; }
-.primary { background: var(--accent); color: #102a23; border-color: var(--accent); font-size: 13px; padding: 14px 12px; }
-#buy { margin-top: 17px; }
-.current-status { margin-top: 20px; padding: 13px; background: #111a1a; border-left: 2px solid #568d7d; border-radius: 0 4px 4px 0; }
-.current-status h3 { color: var(--accent); font-size: 10px; margin-bottom: 5px; }
-#status { font-size: 11px; line-height: 1.8; overflow-wrap: anywhere; }
-.collection, .how-to { border-top: 1px solid var(--line); padding-top: 34px; margin-top: 48px; }
-.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.section-heading .eyebrow { margin-bottom: 6px; }
-.compact { font-size: 11px; padding: 8px 14px; }
-.empty { color: var(--muted); padding: 28px; margin-top: 22px; border: 1px dashed var(--line); border-radius: 6px; font-size: 13px; }
-.licenses { list-style: none; padding: 0; margin: 22px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.licenses:empty { display: none; }
-.licenses li { display: flex; align-items: center; gap: 15px; padding: 14px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); min-width: 0; }
-.license-thumbnail { width: 42px; height: 62px; object-fit: cover; border-radius: 3px; }
-.license-label { min-width: 0; flex: 1; font-size: 12px; overflow-wrap: anywhere; }
-.licenses small { display: block; font-size: 10px; color: var(--muted); margin-top: 4px; }
-.licenses button { flex-shrink: 0; font-size: 10px; padding: 8px 10px; }
-.launch-row { display: flex; align-items: center; gap: 20px; }
-.launch-row button { white-space: nowrap; }
-.launch-row .hint { margin: 0; font-size: 11px; }
-.how-to h2 { font-size: 24px; }
-.steps { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; padding: 0; margin: 25px 0 35px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.steps li { padding: 24px; }
-.steps li + li { border-left: 1px solid var(--line); }
-.step-number { display: block; font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: .08em; margin-bottom: 14px; }
-.steps h3 { margin-bottom: 8px; }
-.steps p { color: var(--muted); font-size: 12px; }
-.network, .activity { padding: 20px 0; border-top: 1px solid var(--line); font-size: 12px; }
-summary { cursor: pointer; color: #c5cad3; width: fit-content; padding: 4px 0; }
-.network dl { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 8px 16px; margin-top: 20px; font-size: 11px; }
-.network dd { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
-.activity-list { color: var(--muted); padding-left: 18px; font-size: 11px; overflow-wrap: anywhere; }
-.activity-list li { margin-block: 10px; }
-footer { border-top: 1px solid var(--line); margin-top: 12px; padding-block: 28px 35px; display: flex; align-items: center; gap: 25px; }
-footer .brand { margin-block: -14px; }
-footer p, .footer-note { font-size: 10px; color: var(--muted); }
-.footer-note { margin-left: auto; }
-.skip-link { position: absolute; left: 12px; top: -80px; padding: 10px; background: var(--surface); z-index: 2; }
-.skip-link:focus { top: 12px; }
-[hidden] { display: none !important; }
-@media (max-width: 1050px) { .topbar-inner, main, footer { width: calc(100% - 48px); } .product-grid { grid-template-columns: minmax(0, 1fr) 330px; gap: 24px; } .art-note { display: none; } .art-stage img { width: 100%; } .purchase { padding: 20px; } .licenses { grid-template-columns: 1fr; } .game-facts { grid-template-columns: 1fr; } .steps li { padding: 20px; } .footer-note { display: none; } }
-@media (max-width: 760px) {
-  .topbar-inner, main, footer { width: calc(100% - 36px); }
-  .topbar-inner { min-height: 76px; gap: 18px; flex-wrap: wrap; padding-block: 17px; }
-  .topbar .brand-mark { width: 84px; }
-  .topbar .brand { margin-block: -10px; }
-  nav { order: 3; width: 100%; gap: 26px; padding-top: 4px; }
-  nav a { font-size: 12px; }
-  .language-control label { display: none; }
-  .language-control select { max-width: 115px; }
-  main { padding-top: 30px; }
-  h1 { font-size: 43px; }
-  .tagline { font-size: 13px; margin-bottom: 23px; }
-  .product-grid { grid-template-columns: 1fr; gap: 28px; }
-  .art-stage { height: 390px; padding: 0; }
-  figcaption { padding: 12px; font-size: 10px; flex-wrap: wrap; gap: 5px; }
-  .game-tags { margin-block: 15px 20px; }
-  .about h2 { font-size: 21px; }
-  .about > p { font-size: 13px; }
-  .game-facts { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; padding-top: 20px; }
-  .game-facts > div { display: block; font-size: 11px; }
-  .game-facts dd { margin-top: 4px; }
-  .purchase { padding: 24px; }
-  .purchase .hint { font-size: 11px; }
-  #status { font-size: 12px; }
-  .collection, .how-to { margin-top: 34px; padding-top: 27px; }
-  h2, .how-to h2 { font-size: 21px; }
-  .licenses li { padding: 12px; gap: 10px; }
-  .license-label { font-size: 11px; }
-  .licenses button { max-width: 92px; }
-  .launch-row { align-items: flex-start; flex-direction: column; gap: 10px; }
-  .steps { grid-template-columns: 1fr 1fr; }
-  .steps li:nth-child(3) { border-left: 0; }
-  .steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .steps li { padding: 20px 17px; }
-  .network dl { grid-template-columns: 1fr; gap: 3px; }
-  .network dd { margin-bottom: 10px; }
-  footer { flex-wrap: wrap; gap: 12px; }
-  footer p { flex-basis: 100%; }
+/* Store-specific grid. Shared controls and type are in style.css. */
+footer .brand-mark { width: 62px }
+.language-control { display: flex; align-items: center; gap: 8px }
+.language-control label { font-size: 13px }
+.language-control select { width: auto; border: 0; background: transparent; font-weight: 700; padding-inline: 6px }
+#overview {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(360px, 5fr);
+    grid-template-rows: auto 1fr;
+    gap: 24px var(--gutter);
+    padding-block: var(--gutter);
+    container-type: inline-size;
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } button { transition: none; } }
-
-.mobile-guide { margin: 10px 0 16px; line-height: 1.6; }
-.mobile-guide summary { cursor: pointer; padding: 8px 0; }
-.mobile-guide ol { padding-inline-start: 1.4rem; }
-.mobile-guide input { box-sizing: border-box; width: 100%; font: inherit; }
-#wallet-rpc { overflow-wrap: anywhere; }
-@media (max-width: 760px) {
-  .purchase { grid-row: 1; }
-  .wallet-controls button, .wallet-controls select { min-height: 44px; }
-  .purchase .hint { font-size: 13px; }
+.product-heading { grid-column: 1; grid-row: 1 }
+.product-heading h1 { font-size: 8.15cqw; letter-spacing: -.077em }
+.game-tags { display: flex; flex-wrap: wrap; column-gap: 14px; font-size: 15px; font-weight: 600; margin-top: 14px }
+.game-tags span + span::before { content: "/"; margin-right: 14px; color: var(--quiet); font-weight: 400 }
+.product-story { grid-column: 1; grid-row: 2 }
+.art-stage { display: grid; grid-template-columns: 44% 56%; background: var(--signal) }
+.art-stage img { display: block; width: 100%; height: auto; align-self: center }
+.art-note { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 2.1cqw; color: #111 }
+.art-note > span { font: 600 clamp(10px, 1.1cqw, 15px)/1 var(--mono); letter-spacing: .06em }
+.art-note .block-motif { color: currentColor; font-size: 4.25cqw; align-self: flex-end }
+.art-note strong { font: 700 6.3cqw/.84 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.09em; margin-top: 1.2cqw }
+figcaption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--quiet); margin-top: 10px }
+figcaption b { letter-spacing: .08em; color: var(--ink) }
+.about { margin-top: 36px; padding-top: 20px; border-top: 1px solid }
+.about h2 { font-size: 22px }
+.about p { margin-top: 12px; color: var(--quiet); max-width: 42em }
+.game-facts { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 24px }
+.game-facts div { padding-top: 12px; border-top: 1px solid var(--rule) }
+.game-facts dt { font-size: 13px; color: var(--quiet) }
+.game-facts dd { margin-top: 4px; font-size: 15px; font-weight: 700 }
+.purchase { grid-column: 2; grid-row: 1 / 3; border-top: 6px solid var(--ink); padding-top: 16px }
+.edition-top, .section-heading, .launch-row, .balance-row, .licenses li {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.edition-top h2 { font-size: clamp(23px, 2vw, 30px) }
+.badge, .practice, .per-license { font-size: 14px; color: var(--quiet) }
+.practice { margin-top: 8px }
+.price { line-height: 1; white-space: nowrap }
+#price { font-size: clamp(46px, 5vw, 72px); font-weight: 700; letter-spacing: -.075em }
+.currency { font-size: 21px; font-weight: 700; letter-spacing: -.04em }
+#next-link, #paid-link { display: inline-block; padding: 10px 0 2px; font-weight: 700 }
+#next-link:hover { text-decoration-thickness: 2px }
+#wallet-section { padding-bottom: 4px }
+.mobile-guide ol { padding-left: 1.35em; color: var(--quiet); font-size: 14px }
+.mobile-guide li { margin-bottom: 6px }
+.balance-panel { margin: 8px 0 14px }
+.balance-row { font-size: 14px; margin-bottom: 4px }
+#balance, #gas { font-family: var(--mono) }
+.stage .hint { margin-top: 8px }
+#payment details { margin-block: 6px 12px }
+#payment details[open] { padding-bottom: 12px }
+#payment details button.full { margin-top: 10px; color: inherit; background: transparent; border-color: var(--rule) }
+#payment details button.full:not(:disabled):hover { background: var(--ink); color: white }
+#payment details button.full:disabled { color: var(--quiet) }
+.collection, .how-to { border-top: 3px solid; padding-block: 32px var(--gutter) }
+.eyebrow { color: var(--action); margin-bottom: 12px }
+.licenses, .steps { list-style: none; padding: 0 }
+.licenses, .empty { margin-top: 24px }
+.empty { color: var(--quiet) }
+.licenses li { padding: 14px 0; border-top: 1px solid var(--rule) }
+.license-label { flex: 1 1 160px; font-size: 18px; font-weight: 700 }
+.license-label small { display: block; color: var(--quiet); font-weight: 400; font-size: 14px }
+.license-thumbnail { object-fit: contain }
+.launch-row { justify-content: flex-start; margin-top: 18px }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; margin-top: 30px }
+.steps li { border-top: 1px solid var(--ink); padding-top: 12px }
+.step-number { font-size: 48px; letter-spacing: -.07em; line-height: 1; font-weight: 700; color: var(--action) }
+.steps h3 { font-size: 19px; margin: 18px 0 6px }
+.steps p { color: var(--quiet); font-size: 15px }
+.network, .activity { border-top: 1px solid; padding: 6px 0 }
+.network summary, .activity summary { font-size: 17px }
+.network dl { display: grid; grid-template-columns: minmax(88px, 22%) minmax(0,1fr); gap: 12px; font-size: 14px; margin-block: 18px }
+.network dd, .activity-list { font: 14px/1.5 var(--mono) }
+.activity-list { margin-block: 12px; padding-left: 2em }
+.activity-list li { padding-block: 8px }
+@media (max-width: 1040px) {
+    .game-facts { grid-template-columns: repeat(2, minmax(0,1fr)) }
+    .product-heading h1 { font-size: 7.5cqw }
+}
+@media (max-width: 860px) {
+    #overview { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 26px }
+    .product-heading h1 { font-size: 14.5cqw }
+    .product-story { display: contents }
+    .cover { grid-row: 2 }
+    .purchase { grid-column: 1; grid-row: 3; border-width: 3px }
+    .about { grid-row: 4; margin: 0 }
+    .art-stage { grid-template-columns: 30% 70% }
+    .art-note { padding: 3.5cqw; position: relative }
+    .art-note strong { font-size: 10cqw }
+    .art-note .block-motif { position: absolute; right: 3.5cqw; top: 3.5cqw; font-size: 5cqw }
+    .steps { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media (max-width: 540px) {
+    .language-control label { position: absolute; clip-path: inset(50%) }
+    .game-tags { font-size: 13px; column-gap: 10px }
+    .game-tags span + span::before { margin-right: 10px }
+    .licenses button, .launch-row button { width: 100% }
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 14px }
+    .steps li { display: grid; grid-template-columns: 52px 1fr; column-gap: 10px }
+    .steps h3 { margin: 0 0 4px }
+    .steps p { grid-column: 2 }
+    .step-number { font-size: 34px; grid-row: 1 / 3 }
 }

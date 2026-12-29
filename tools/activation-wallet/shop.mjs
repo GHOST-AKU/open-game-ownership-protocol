@@ -10,6 +10,7 @@ import {privateKeyToAccount} from 'viem/accounts';
 import {foundry} from 'viem/chains';
 import {address, canonical, domain, jsonWire, primaryTypes} from './protocol.mjs';
 import {loadArtwork} from '../../prototype/activation/scripts/nft.mjs';
+import {checkTime} from '../../prototype/activation/scripts/chain-state.mjs';
 
 // Anvil publishes this throwaway key. Never put real assets in this account.
 const issuer = privateKeyToAccount(
@@ -38,6 +39,24 @@ async function lockShop(filename) {
     }); };
 }
 
+function fingerprint(deployment) {
+    const {registry_abi, asset_abi, ...pinned} = deployment;
+    return createHash('sha256').update(canonical(pinned)).digest('hex');
+}
+
+// A wallet may load an existing shop offer, never create or modify one.
+export async function savedQuote(deployment, deploymentPath, owner) {
+    const hash = fingerprint(deployment);
+    const file = path.join(path.dirname(deploymentPath), `shop-${hash}.json`);
+    const ledger = await readFile(file, 'utf8').then(JSON.parse).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+    });
+    const entry = ledger?.quotes?.[address(owner)];
+    if (ledger?.deployment_hash !== hash || !entry)
+        throw new Error('请先在配套商店连接同一钱包，点击“准备首购报价”。');
+    return {quote: entry.quote, signature: entry.signature};
+}
+
 export async function createShop({deployment, client, directory, deploymentPath}) {
     // Refuse any profile other than the explicit local node and its public development issuer.
     if (deployment.rpc_url !== 'http://127.0.0.1:8545' ||
@@ -50,8 +69,8 @@ export async function createShop({deployment, client, directory, deploymentPath}
         throw new Error('SHOP_ARTWORK_DEPLOYMENT_MISMATCH');
 
     // Hash the exact deployment body embedded by the game; ABIs only help encode transport calls.
-    const {registry_abi, asset_abi, ...pinned} = deployment;
-    const deploymentHash = createHash('sha256').update(canonical(pinned)).digest('hex');
+    const {registry_abi, asset_abi} = deployment;
+    const deploymentHash = fingerprint(deployment);
     const runtime = path.dirname(deploymentPath);
     await mkdir(runtime, {recursive: true});
     const filename = path.join(runtime, `shop-${deploymentHash}.json`);
@@ -94,6 +113,7 @@ export async function createShop({deployment, client, directory, deploymentPath}
     }
     async function ensureDeployment() {
         if (storageFailed) throw new Error('SHOP_STORAGE_FAILED_RESTART');
+        checkTime(await client.getBlock());
         // Chain ID alone is insufficient: pin genesis, deployed code, contract fields, and current config.
         if (await client.getChainId() !== 31337 ||
             (await client.getBlock({blockNumber: 0n})).hash !== deployment.genesis_hash ||
@@ -201,12 +221,14 @@ export async function createShop({deployment, client, directory, deploymentPath}
         if (code && code !== '0x') throw new Error('LOCAL_MVP_REQUIRES_EOA_WALLET');
         const now = (await client.getBlock()).timestamp;
         const existing = ledger.quotes[owner];
-        if (existing && BigInt(existing.quote.deadline) > now &&
+        if (existing && BigInt(existing.quote.deadline) > now + 60n &&
             !await read('consumedPrimaryNonce', [BigInt(existing.quote.nonce)]) &&
             await unissued(BigInt(existing.quote.tokenId))) return existing;
         // Allocate small sequential IDs: the registry intentionally caps this demo at Token 1000.
         let tokenId;
-        if (owner === deployment.player_a && await unissued(2n)) tokenId = 2n;
+        if (existing && await unissued(BigInt(existing.quote.tokenId)))
+            tokenId = BigInt(existing.quote.tokenId);
+        else if (owner === deployment.player_a && await unissued(2n)) tokenId = 2n;
         else {
             const highest = await read('highestTokenId');
             tokenId = BigInt(ledger.next_token_id);
