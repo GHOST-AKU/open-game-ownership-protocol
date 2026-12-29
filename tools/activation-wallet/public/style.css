@@ -76,3 +76,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
     outline:3px solid #fae394;
     outline-offset:3px
 }
+
+#wallet-rpc { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    main { padding: 16px; }
+    section { padding: 14px; }
+    button, select { min-height: 44px; }
+}

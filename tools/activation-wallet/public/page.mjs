@@ -7,7 +7,11 @@
 const $ = id => document.getElementById(id);
 // Read the temporary URL-fragment token; it is not a license or a secret signing key.
 // Read the temporary helper-session token from the URL fragment.
-const token = location.hash.slice(1);
+let token = location.hash.slice(1);
+try {
+    if (/^[a-f0-9]{64}$/.test(token)) sessionStorage.setItem('ogop.activation.session', token);
+    else token = sessionStorage.getItem('ogop.activation.session') ?? '';
+} catch { /* A fresh link also works when wallet storage is unavailable. */ }
 // Remove that token from the visible address once this page has read it.
 history.replaceState(null, '', location.pathname);
 // Track whether the wallet context changed while an asynchronous prompt was open.
@@ -27,9 +31,16 @@ const parse =
     // Require the temporary session token before handling this private local API call.
     await fetch('/v1/request', {headers : {'x-ogop-session' : token}}).then(r => r.json());
 // Stop setup on a rejected or expired helper session.
-if (parse.error)
+if (parse.error) {
+    note(parse.error === 'SESSION_EXPIRED' || parse.error === 'SESSION_TOKEN_REQUIRED'
+        ? '请在电脑游戏中重新发起钱包连接，打开此次配对的新链接。' : parse.error);
     throw new Error(parse.error);
+}
 const deployment = parse.deployment;
+const walletRpc = parse.wallet_rpc_url ?? deployment.rpc_url;
+$('wallet-rpc').textContent = walletRpc;
+$('pair-label').hidden = location.hostname !== '127.0.0.1' || Boolean(parse.wallet_rpc_url);
+if (!$('pair-label').hidden) $('pair-link').value = location.origin + '/#' + token;
 // Call the local bridge with the temporary session token attached.
 async function api(route, body)
 {
@@ -50,9 +61,9 @@ async function api(route, body)
 }
 // Use the browser-wallet discovery event so multiple extensions can coexist.
 window.addEventListener('eip6963:announceProvider', event => {
-    const {info, provider : walletProvider} = event.detail;
+    const {info, provider : walletProvider} = event.detail ?? {};
     // Ignore duplicate wallet announcements instead of listing the same extension twice.
-    if (providers.has(info.uuid))
+    if (!info?.uuid || typeof walletProvider?.request !== 'function' || providers.has(info.uuid) || [...providers.values()].includes(walletProvider))
         return;
     // Store the announced provider separately from its display label.
     providers.set(info.uuid, walletProvider);
@@ -65,7 +76,7 @@ window.addEventListener('eip6963:announceProvider', event => {
 // Use the browser-wallet discovery event so multiple extensions can coexist.
 window.dispatchEvent(new Event('eip6963:requestProvider'));
 // Schedule a later check or cleanup without blocking this event loop.
-setTimeout(() => {
+function discoverMobileWallet() {
     // Fall back to the legacy injected provider only when no EIP-6963 wallets announced themselves.
     if (providers.size === 0 && window.ethereum)
     {
@@ -76,7 +87,10 @@ setTimeout(() => {
         option.textContent = '浏览器钱包';
         $('wallet').append(option);
     }
-}, 500);
+}
+window.addEventListener('ethereum#initialized', discoverMobileWallet);
+window.addEventListener('pageshow', discoverMobileWallet);
+setTimeout(discoverMobileWallet, 500);
 // Check the selected wallet network before preparing any transaction.
 async function chain()
 {
@@ -90,6 +104,9 @@ async function context()
     if (!provider || !account)
         throw new Error('请先连接钱包');
     await chain();
+    const genesis = await provider.request({method:'eth_getBlockByNumber', params:['0x0',false]});
+    if (genesis?.hash?.toLowerCase() !== deployment.genesis_hash)
+        throw new Error('钱包连接了不同的开发链，请在网络设置中选择本页的 RPC。');
     // Read the currently exposed account and compare it with this request's context.
     const accounts = await provider.request({method : 'eth_accounts'});
     if (accounts[0]?.toLowerCase() !== account)
@@ -264,7 +281,7 @@ on('connect', async () => {
                     chainId : '0x7a69',
                     chainName : 'OGOP local Anvil',
                     nativeCurrency : {name : 'Development Ether', symbol : 'ETH', decimals : 18},
-                    rpcUrls : [ deployment.rpc_url ]
+                    rpcUrls : [ walletRpc ]
                 } ]
             });
             await provider.request(

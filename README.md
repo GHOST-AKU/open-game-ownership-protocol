@@ -43,6 +43,8 @@ Windows 下载：[OGOP Blocks v0.2.0-alpha.2 预发布](https://github.com/GHOST
 
 ### 从哪里开始
 
+在电脑上运行演示、用手机 MetaMask 或 Rabby 购买并激活游戏许可，请参阅[手机钱包使用指引](tools/activation-wallet/SHOP.md#手机钱包购买与游戏激活)。
+
 - 想先理解项目：阅读[白皮书编辑稿](whitepaper/open-game-ownership-protocol-whitepaper.md)；下载文件属于[冻结发布快照](whitepaper/README.md)。
 - 想核对协议规则：阅读 [Core](specification/core.md)、[Commerce](specification/commerce.md)、[Marketplace](specification/marketplace.md) 和 [Naming](specification/naming.md)。
 - 想了解当前实施目标：阅读 [MVP 范围](implementation/mvp.md)和[实施验收计划](implementation/commerce-marketplace-plan.md)。
@@ -115,6 +117,8 @@ The current priority is the demo-first MVP tracked in [Issue #3](https://github.
 Until that closed loop is complete and has received external feedback, the project does not treat further expansion of the protocol surface as its default objective.
 
 ### Where to Start
+
+For desktop play with MetaMask Mobile or Rabby Mobile, see the [mobile wallet setup and pairing guide (Chinese)](tools/activation-wallet/SHOP.md#手机钱包购买与游戏激活).
 
 - To understand the project first, read the [whitepaper editorial draft](whitepaper/open-game-ownership-protocol-whitepaper.md); downloadable artifacts are a [frozen publication snapshot](whitepaper/README.md#english).
 - To check protocol rules, read [Core](specification/core.md#english), [Commerce](specification/commerce.md#english), [Marketplace](specification/marketplace.md#english), and [Naming](specification/naming.md#english).

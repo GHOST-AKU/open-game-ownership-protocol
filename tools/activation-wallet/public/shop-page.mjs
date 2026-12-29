@@ -9,7 +9,10 @@ sessionStorage.setItem('ogop.shop.session', session); // Let a reload keep this 
 history.replaceState(null, '', location.pathname); // Keep the session token out of the visible address.
 const providers = new Map();
 let provider, account, deployment, catalog, busy = false, connecting = false, generation = 0;
-let pending = null;
+let pending = null, walletRpc;
+const localPairing = location.hostname === '127.0.0.1';
+$('pair-link').hidden = $('pair-label').hidden = !localPairing;
+if (localPairing && session) $('pair-link').value = location.origin + '/shop#' + session;
 
 // Store message keys rather than translated strings, so even an old receipt changes language.
 let language = 'zh';
@@ -163,20 +166,27 @@ function invalidate() {
     render(); note('CONTEXT_CHANGED');
 }
 function announce(id, name, wallet) {
-    if (providers.has(id)) return;
+    if (typeof wallet?.request !== 'function' || providers.has(id) || [...providers.values()].includes(wallet)) return;
     if (providers.size === 0) $('wallet').replaceChildren();
     providers.set(id, wallet);
     const option = document.createElement('option'); option.value = id; option.textContent = name;
-    $('wallet').append(option); render();
+    $('wallet').append(option);
+    if (currentNotice.key === 'installWallet') note('ready');
+    render();
 }
 window.addEventListener('eip6963:announceProvider', event => {
     if (event.detail?.info?.uuid && event.detail.provider)
         announce(event.detail.info.uuid, event.detail.info.name, event.detail.provider);
 });
+function discoverMobileWallet() {
+    if (!providers.size && window.ethereum) announce('legacy', t('legacyWallet'), window.ethereum);
+}
+window.addEventListener('ethereum#initialized', discoverMobileWallet);
+window.addEventListener('pageshow', discoverMobileWallet);
 window.dispatchEvent(new Event('eip6963:requestProvider'));
 setTimeout(() => {
     discoveryComplete = true;
-    if (!providers.size && window.ethereum) announce('legacy', t('legacyWallet'), window.ethereum);
+    discoverMobileWallet();
     if (!providers.size) {
         // Missing extensions must not hide a more useful chain, deployment or session failure.
         if (['loading', 'ready'].includes(currentNotice.key)) note('installWallet');
@@ -243,9 +253,9 @@ action('connect', async () => {
         if (await provider.request({method: 'eth_chainId'}) !== '0x7a69') {
             try { await provider.request({method: 'wallet_switchEthereumChain', params: [{chainId: '0x7a69'}]}); }
             catch (error) {
-                if (error.code !== 4902) throw error;
+                if (Number(error.code) !== 4902 && Number(error.data?.originalError?.code) !== 4902) throw error;
                 await provider.request({method: 'wallet_addEthereumChain', params: [{chainId: '0x7a69',
-                    chainName: 'OGOP local Anvil', rpcUrls: [deployment.rpc_url],
+                    chainName: 'OGOP local Anvil', rpcUrls: [walletRpc],
                     nativeCurrency: {name: 'Development Ether', symbol: 'ETH', decimals: 18}}]});
                 await provider.request({method: 'wallet_switchEthereumChain', params: [{chainId: '0x7a69'}]});
             }
@@ -324,6 +334,9 @@ action('play', async () => {
 
 try {
     const initial = await api('request'); deployment = initial.deployment;
+    walletRpc = initial.wallet_rpc_url ?? deployment.rpc_url;
+    $('wallet-rpc').textContent = walletRpc;
+    if (initial.wallet_rpc_url) $('pair-link').hidden = $('pair-label').hidden = true;
     catalog = await api('shop');
     $('price').textContent = catalog.product.price;
     $('registry').textContent = catalog.registry; $('asset').textContent = catalog.asset;
