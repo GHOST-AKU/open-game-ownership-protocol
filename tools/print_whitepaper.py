@@ -32,6 +32,8 @@ def print_pdf():
         page.goto(base + 'print.html')
         author = page.locator('meta[name="author"]').get_attribute('content')
         subject = page.locator('meta[name="subject"]').get_attribute('content')
+        if not author or author != page.locator('header .author').text_content():
+            raise ValueError('PDF author metadata and cover credit differ')
         page.emulate_media(media='print')
         page.evaluate("""async () => {
           const start = [...document.querySelectorAll('main strong')].find(el => el.textContent === 'English abstract.');

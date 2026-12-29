@@ -32,7 +32,7 @@ def prepare():
     # writers. Removing unused duplicate cmap entries also keeps ideographs
     # searchable instead of mapping them to visually identical radicals.
     text = html.fromstring((BUILD / 'print.html').read_text(encoding='utf-8')).text_content()
-    chars = set(map(ord, text + '目录参考文献导读·–—•…“”‘’〔〕（）〜～'))
+    chars = set(map(ord, text + '目录参考文献导读·–—•…“”‘’〔〕（）'))
     chars.update(range(32, 127))
     chars.difference_update([9, 10, 13])
     family = TTFont(source, recalcTimestamp=False)

@@ -122,7 +122,7 @@ def main():
         'reproducibility': 'Same source and toolchain reproduce content; PDF/DOCX metadata and font/runtime versions can change output bytes. Hashes identify this build.',
         'visual_qa': 'No visual inspection performed. Text, structure and hashes only.'
     }
-    MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS: release manifest written')
 
 if __name__ == '__main__':

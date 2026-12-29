@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>$pagetitle$</title>
-<meta name="author" content="$for(author)$author$sep$, $endfor$">
+<meta name="author" content="$author-meta$">
 <meta name="subject" content="$version$">
 <style>
 @font-face { font-family: Han; src: url("fonts/SourceHanSansCN-Regular.ttf"); }
@@ -49,7 +49,7 @@ p:has(>strong:only-child) { text-align:center; break-after:avoid; margin:8pt 0; 
 <img alt="OGOP" src="brand/ogop-cover-logo.png">
 <div class="title">$title$</div>
 <p class="subtitle">$subtitle$</p>
-<p>$for(author)$$author$$sep$, $endfor$</p>
+<p class="author">$for(author)$$author$$sep$, $endfor$</p>
 <p><a href="mailto:$email$">$email$</a></p>
 <p>$version$ · $date$</p>
 <div class="intro"><strong>导读</strong>$abstract$</div>
