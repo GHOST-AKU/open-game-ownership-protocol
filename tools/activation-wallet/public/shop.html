@@ -5,22 +5,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OGOP Blocks · OGOP 商店</title>
-  <link rel="stylesheet" href="/shop.css">
-  <script type="module" src="/shop-page.mjs"></script>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./shop.css">
+  <script defer src="./preview.js"></script>
 </head>
-<body>
+<body class="store">
   <a class="skip-link" href="#overview" data-i18n="skip">跳至商品</a>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#overview" aria-label="OGOP Store">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="/shop-logo-static.svg">
-          <img class="brand-mark" src="/shop-logo.svg" alt="OGOP" width="112" height="84">
+          <source media="(prefers-reduced-motion: reduce)" srcset="../../../brand/ogop-cover-logo.svg">
+          <img class="brand-mark" src="../../../brand/motion/SVG/02-Hard-Drop.svg" alt="OGOP" width="112" height="84">
         </picture>
         <span class="brand-store">STORE</span>
       </a>
       <nav aria-label="商店导航" data-i18n-aria="navigation">
         <a href="#overview" data-i18n="navOverview">概览</a>
+        <a href="#checkout" data-i18n="navCheckout">购买</a>
         <a href="#library" data-i18n="navLibrary">我的许可</a>
         <a href="#how-to-play" data-i18n="navHow">如何开始</a>
       </nav>
@@ -30,62 +32,87 @@
   <main>
     <section id="overview" aria-labelledby="product-name">
       <div class="product-heading">
-        <p class="eyebrow" data-i18n="eyebrow">独立游戏 / 益智</p>
         <h1 id="product-name">OGOP Blocks<span class="title-dot">.</span></h1>
-        <p class="tagline" data-i18n="tagline">落下方块。拼好一行。再来一局。</p>
+        <p class="game-tags"><span data-i18n="tagPuzzle">益智</span><span data-i18n="tagSingle">单人</span><span>Windows 10 / 11</span></p>
       </div>
-      <div class="product-grid">
-        <div class="product-story">
-          <!-- This is the original, hash-checked license artwork, not a gameplay screenshot. -->
-          <figure class="cover">
-            <div class="art-stage"><img src="/shop-cover.png" alt="Block Garden 游戏许可 NFT 收藏封面" data-i18n-alt="coverAlt" width="1024" height="1536"><div class="art-note"><p class="eyebrow" data-i18n="artEyebrow">许可收藏</p><h2>BLOCK<br>GARDEN<span>.</span></h2><p data-i18n="artTagline">一份许可，也是一件收藏。</p><span class="art-signature">OGOP BLOCKS / LICENSE NFT</span></div></div>
-            <figcaption><span>BLOCK GARDEN</span><span data-i18n="coverCaption">License NFT 收藏封面 · 非游戏画面</span></figcaption>
-          </figure>
-          <div class="game-tags"><span data-i18n="tagPuzzle">益智</span><span data-i18n="tagSingle">单人</span><span data-i18n="tagDesktop">本地桌面游戏</span></div>
-          <section class="about" aria-labelledby="about-heading">
-            <h2 id="about-heading" data-i18n="aboutHeading">简单的方块，一份属于你的许可。</h2>
-            <p data-i18n="aboutText">一款本地运行的俄罗斯方块小游戏，也是 OGOP 游戏许可的首个体验。用测试币购买 License NFT，在原生游戏中连接同一钱包完成验证，开始你的下一局。</p>
+      <div class="product-story">
+        <figure class="cover">
+          <div class="art-stage">
+            <img src="../../../prototype/activation/assets/nft/block-garden.png" alt="Block Garden 游戏许可收藏封面" data-i18n-alt="coverAlt" width="1024" height="1536">
+            <div class="art-note" aria-hidden="true">
+              <span>OGOP BLOCKS</span>
+              <div class="block-motif"></div>
+              <strong>Block<br>Garden</strong>
+              <span>LICENSE NFT</span>
+            </div>
+          </div>
+          <figcaption><b>BLOCK GARDEN</b><span data-i18n="coverCaption">许可收藏封面 · 非游戏画面</span></figcaption>
+        </figure>
+        <section class="about" aria-labelledby="about-heading">
+            <h2 id="about-heading" data-i18n="aboutHeading">游戏与许可</h2>
+            <p data-i18n="aboutText">旋转、移动下落的方块，填满整行即可消除。购买后，Block Garden 许可会发到当前钱包。启动桌面游戏，用同一钱包验证即可游玩。</p>
             <dl class="game-facts"><div><dt data-i18n="developer">开发者</dt><dd>OGOP</dd></div><div><dt data-i18n="platform">平台</dt><dd>Windows 10 / 11</dd></div><div><dt data-i18n="controls">操作</dt><dd data-i18n="keyboard">键盘</dd></div><div><dt data-i18n="editionLabel">版本</dt><dd data-i18n="editionValue">本地 MVP</dd></div></dl>
           </section>
+      </div>
+      <aside id="checkout" class="purchase" aria-labelledby="edition-heading" tabindex="-1">
+        <div class="edition-top">
+          <div><h2 id="edition-heading" data-i18n="editionName">游戏许可</h2>
+          <span class="badge" data-i18n="localBadge">本地体验版</span></div>
+          <p class="price"><span id="price">100</span> <span class="currency">DEV</span> <span class="per-license" data-i18n="perLicense">/ 份</span></p>
         </div>
-        <aside class="purchase" aria-labelledby="edition-heading">
-          <div class="edition-top"><span class="badge" data-i18n="localBadge">本地体验版</span><span class="platform-mark">WINDOWS</span></div>
-          <h2 id="edition-heading" data-i18n="editionName">游戏许可</h2>
-          <p class="edition-description" data-i18n="editionDescription">OGOP Blocks + Block Garden License NFT</p>
-          <p class="price"><span id="price">100</span> <span class="currency">DEV</span><span class="per-license" data-i18n="perLicense">/ 份</span></p>
-          <p class="practice" data-i18n="practice">DEV 是本地测试币，无需购买，没有现实价值。</p>
-          <section class="wallet" aria-labelledby="wallet-heading">
-            <h3 id="wallet-heading" data-i18n="walletHeading">连接你的钱包</h3>
-            <details class="mobile-guide"><summary data-i18n="phoneHeading">使用手机钱包</summary>
+        <p class="practice" data-i18n="practice">DEV 是无现实价值的本地测试币。</p>
+        <section class="current-status" aria-label="当前进度" data-i18n-aria="statusHeading">
+          <p id="status" role="status" aria-live="polite">正在连接本地商店…</p>
+          <a id="next-link" href="#library" hidden></a>
+        </section>
+        <section id="wallet-section" class="stage" aria-labelledby="wallet-heading">
+          <h3 id="wallet-heading"><span class="number">01</span><label for="wallet" data-i18n="walletHeading">连接钱包</label></h3>
+          <div class="wallet-controls">
+            <select id="wallet"><option value="" data-i18n="findingWallet">正在寻找钱包…</option></select>
+            <button id="connect" type="button" disabled>连接钱包</button>
+          </div>
+          <p id="account" class="account"></p>
+          <details class="mobile-guide"><summary data-i18n="phoneHeading">使用手机钱包</summary>
               <ol><li data-i18n="phoneSetup">电脑启动手机入口，将本页会话地址粘贴到配对终端。</li>
               <li data-i18n="phoneOpen">在 MetaMask 的浏览器或 Rabby 的 DApp 浏览器中打开终端给出的配对链接。</li>
               <li data-i18n="phonePay">连接测试账户，确认网络后领取 DEV、购买许可。桌面游戏提示激活时，配对新页面并用同一账户签名。</li></ol>
               <label id="pair-label" for="pair-link" data-i18n="pairLabel">电脑会话地址（仅复制到自己的配对终端）</label><input id="pair-link" readonly>
             </details>
-            <label for="wallet" data-i18n="browserWallet">浏览器钱包</label>
-            <div class="wallet-controls"><select id="wallet"><option value="" data-i18n="findingWallet">正在寻找钱包…</option></select><button id="connect" type="button">连接钱包</button></div>
-            <p id="account" class="account">支持 MetaMask、Rabby 等浏览器钱包的普通账户。</p>
+        </section>
+        <section id="funding" class="stage" aria-labelledby="funding-heading">
+          <h3 id="funding-heading"><span class="number">02</span><span data-i18n="funding">准备测试币</span></h3>
+          <div id="funds" hidden>
             <div class="balance-panel"><div class="balance-row"><span data-i18n="tokenBalance">测试币余额</span><strong id="balance">— DEV</strong></div><div class="balance-row"><span data-i18n="gasBalance">手续费余额</span><span id="gas">— ETH</span></div></div>
+          </div>
+          <button id="faucet" class="secondary full" type="button" disabled>领取 1,000 DEV + 0.01 测试 ETH</button>
+            <p class="hint" id="faucet-hint" data-i18n="faucetHint">每个钱包在本次部署中可领取一次。ETH 用于本地交易手续费。</p>
+          <div id="asset-options" hidden>
             <button id="watch-asset" class="text-button" type="button" disabled data-i18n="watchAsset">＋ 添加 DEV 到钱包</button>
-            <p class="hint" data-i18n="watchHint">仅添加代币显示，无需手续费。不支持时可在下方网络信息中查看手动导入方法。</p>
-          </section>
-          <section class="checkout" aria-labelledby="checkout-heading">
-            <h3 id="checkout-heading" data-i18n="checkoutHeading">准备好，开玩</h3>
-            <button id="faucet" class="secondary full" type="button" disabled>领取 1,000 DEV + 0.01 测试 ETH</button>
-            <p class="hint" data-i18n="faucetHint">每个钱包在本次部署中可领取一次。ETH 用于本地交易手续费。</p>
-            <button id="buy" class="primary full" type="button" disabled>连接钱包后购买 · 100 DEV</button>
-            <p id="purchase-hint" class="hint" data-i18n="purchaseHint">每次购买一份，每份 100 DEV，可继续购买。按需确认代币授权，再确认购买；每份 NFT 都有独立编号。</p>
-          </section>
-          <!-- Keep the outcome beside the action, especially when the chain or wallet is unavailable. -->
-          <section class="current-status" aria-labelledby="status-heading"><h3 id="status-heading" data-i18n="statusHeading">当前进度</h3><p id="status" role="status" aria-live="polite">正在连接本地商店…</p></section>
-        </aside>
-      </div>
+            <p class="hint" id="watch-hint" data-i18n="watchHint">仅添加代币显示，无需手续费。不支持时可在下方网络信息中查看手动导入方法。</p>
+          </div>
+        </section>
+        <section id="payment" class="stage" aria-labelledby="checkout-heading">
+          <h3 id="checkout-heading"><span class="number">03</span><span data-i18n="checkoutHeading">确认购买</span></h3>
+          <p class="hint" data-i18n="licenseTerms"></p>
+            <details><summary data-i18n="feeHeading">转售分成与交易工具</summary>
+              <p class="hint" data-i18n="saleTerms"></p>
+              <button id="save-terms" class="text-button" type="button" disabled data-i18n="saveTerms">保存本次许可条款</button>
+              <p class="hint" data-i18n="quoteHelp"></p>
+              <button id="quote" class="secondary full" type="button" disabled data-i18n="prepareQuote">准备首购报价</button>
+            </details>
+          <button id="buy" class="primary full" type="button" disabled aria-describedby="purchase-hint">连接钱包后购买 · 100 DEV</button>
+          <p id="payment-notice" class="notice" hidden></p>
+          <a id="paid-link" href="#library" hidden></a>
+          <p id="purchase-hint" class="hint" data-i18n="purchaseHint"></p>
+        </section>
+      </aside>
     </section>
     <section id="library" class="collection" aria-labelledby="collection-heading">
       <div class="section-heading"><div><p class="eyebrow" data-i18n="yourCollection">YOUR COLLECTION</p><h2 id="collection-heading">我的游戏许可 · 0 份</h2></div><button id="refresh" class="secondary compact" type="button" disabled data-i18n="refresh">刷新许可</button></div>
       <p id="empty" class="empty">连接钱包后，在这里查看你的 License NFT。</p>
+      <p id="library-notice" class="notice" hidden></p>
       <ul id="licenses" class="licenses"></ul>
-      <div class="launch-row"><button id="play" class="secondary" type="button" disabled data-i18n="play">打开本地游戏 ↗</button><p class="hint" data-i18n="playHint">在游戏中连接同一钱包，选择许可并验证。也可手动运行 start-game.cmd。</p></div>
+      <div class="launch-row"><button id="play" class="primary" type="button" disabled data-i18n="play">打开本地游戏 ↗</button><p class="hint" data-i18n="playHint">在游戏中连接同一钱包，选择许可并验证。也可手动运行 start-game.cmd。</p></div>
     </section>
     <section id="how-to-play" class="how-to" aria-labelledby="how-heading">
       <p class="eyebrow" data-i18n="gettingStarted">GETTING STARTED</p><h2 id="how-heading" data-i18n="howHeading">从钱包到第一局，只需四步。</h2>
@@ -96,7 +123,7 @@
   </main>
   <footer>
     <a class="brand" href="#overview" aria-label="OGOP Store">
-      <img class="brand-mark" src="/shop-logo-static.svg" alt="OGOP" width="88" height="66">
+      <img class="brand-mark" src="../../../brand/ogop-cover-logo.svg" alt="OGOP" width="88" height="66">
       <span class="brand-store">STORE</span>
     </a>
     <p data-i18n="footer">本地 MVP · 购买记录写入本机开发链，许可验证由原生游戏完成。</p>

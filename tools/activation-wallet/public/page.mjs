@@ -16,26 +16,140 @@ try {
 history.replaceState(null, '', location.pathname);
 // Track whether the wallet context changed while an asynchronous prompt was open.
 // Keep the current native request, selected wallet, account, prepared trade, and busy state.
-let current, provider, account, prepared, busy = false, lastRequest = '', requestGeneration = 0;
+let current, provider, account, prepared, busy = false, requestGeneration = 0;
 // Distinguish normal first-connection events from later account or network changes.
 // Distinguish first-connection wallet events from later context changes.
 let connecting = false, boundRequest = false;
 // Keep discovered wallet extensions so the player can choose one.
 const providers = new Map();
-// Prepend plain-text progress messages; wallet text is never inserted as HTML.
-const note =
-    // Display plain text rather than interpreting wallet or chain data as HTML.
-    message => { $('status').textContent = String(message) + '\n' + $('status').textContent; };
-// Fetch the initial request and public deployment through the session-protected API.
-const parse =
-    // Require the temporary session token before handling this private local API call.
-    await fetch('/v1/request', {headers : {'x-ogop-session' : token}}).then(r => r.json());
-// Stop setup on a rejected or expired helper session.
+// These controls describe a native request. Only the game can confirm completion.
+let registered = false, discoveryDone = false, activeAction = '', revision = 0;
+const tradeIds = ['primary', 'approve', 'buy', 'order', 'load', 'revoke', 'cancelOrders', 'claim', 'stop'];
+const log = [];
+function note(message) {
+    const text = String(message);
+    $('status').textContent = text;
+    log.unshift(text);
+    $('history').textContent = log.join('\n\n');
+    $('sign-notice').hidden = activeAction !== 'authorize';
+    $('sign-notice').textContent = activeAction === 'authorize' ? text : '';
+    if (tradeIds.includes(activeAction)) {
+        $('trade-notice').hidden = false;
+        $('trade-notice').textContent = text;
+    }
+}
+
+function render() {
+    const type = current?.type;
+    const finished = ['complete', 'cancelled', 'offline'].includes(type);
+    const signing = type === 'sign';
+    const choosing = type === 'connect' && !boundRequest;
+    const ready = Boolean(account) && !connecting;
+    const hasLicense = $('licenses').options.length > 0;
+    const step = type === 'complete' ? 4 : finished ? -1 : !ready ? 0 :
+        type === 'commerce' ? -1 : choosing ? 1 : registered ? 3 : 2;
+    const labels = ['连接钱包', '选择游戏许可', '确认设备授权', '等待游戏核验', '游戏核验完成'];
+    $('phase').textContent = ({
+        offline: '会话不可用', cancelled: '激活已取消',
+        commerce: ready ? '本地交易工具' : '连接钱包',
+        waiting: registered ? '等待游戏核验' : '等待游戏响应'
+    })[type] ?? labels[step];
+    ['wallet', 'license', 'sign', 'game'].forEach((name, index) => {
+        const item = $('step-' + name);
+        item.className = index < step ? 'done' : '';
+        if (index === step) item.setAttribute('aria-current', 'step');
+        else item.removeAttribute('aria-current');
+        if (name !== 'game') $(name + '-stage').className = index === step ? 'stage active' : 'stage';
+    });
+    $('wallet-stage').hidden = finished;
+    $('connect').disabled = busy || finished || !providers.size || (boundRequest && ready);
+    $('wallet').disabled = $('connect').disabled;
+    $('connect').textContent = connecting ? '连接中…' : ready ? (boundRequest ? '已连接' : '重新连接') : '连接钱包';
+    $('license-stage').hidden = !ready || finished || signing;
+    $('licenses').disabled = busy || !choosing || !hasLicense;
+    $('refresh').disabled = busy || !ready || finished;
+    $('choose').hidden = !choosing;
+    $('choose').disabled = busy || !choosing || !hasLicense || !ready;
+    $('no-licenses').hidden = hasLicense;
+    $('sign-stage').hidden = !signing;
+    $('authorize').disabled = busy || !signing || !ready || current.grant.owner !== account;
+    $('cancel').hidden = !['connect', 'sign', 'waiting'].includes(type);
+    const offer = prepared?.quote ?? prepared?.order;
+    $('offer').textContent = offer ? '许可 #' + offer.tokenId + ' · 支付 ' + offer.price + ' DEV' : '载入后核对许可编号和支付金额。';
+    for (const id of tradeIds)
+        $(id).disabled = busy || !ready || finished || (['approve', 'buy'].includes(id) && !offer);
+    $('bundle').readOnly = busy;
+}
+
+function guide() {
+    if (current.type === 'offline') return $('status').textContent;
+    if (current.type === 'complete') return '游戏已完成本地核验。请返回游戏窗口，可以关闭本页。';
+    if (current.type === 'cancelled') return '如需重试，请返回游戏重新发起。已提交的链上交易不会撤回。';
+    if (current.type === 'waiting') return registered ? '登记已提交给游戏，请返回游戏窗口等待核验。' : '已选择许可，正在等待桌面游戏准备授权。';
+    if (!providers.size && discoveryDone) return '未发现钱包。请启用钱包扩展并刷新，或用手机钱包内置浏览器打开配对链接。';
+    if (!account) return '请选择购买许可时使用的钱包，并在钱包中确认本地网络。';
+    if (current.type === 'commerce') return '已连接。可在下方进行交易。验证设备请从桌面游戏发起。';
+    if (current.type === 'sign') return account === current.grant.owner ?
+        '请核对授权详情，再签名并确认登记交易。' : '当前账户与许可持有人不符，请使用持有人钱包。';
+    return $('licenses').options.length ? '钱包已连接。选择本次要激活的许可。' : '当前账户没有 OGOP Blocks 许可。';
+}
+
+function showRequest(next) {
+    if (current && current.type === next.type && current.id === next.id && current.grant_id === next.grant_id) return;
+    if (next.id !== current?.id || next.type === 'connect') {
+        boundRequest = false;
+        registered = false;
+    }
+    if (current?.type === 'sign') requestGeneration++;
+    if (['complete', 'cancelled'].includes(next.type)) boundRequest = false;
+    current = next;
+    revision++;
+    if (next.type === 'sign') {
+        const g = next.grant;
+        $('grant-license').textContent = 'OGOP Blocks #' + g.license_ref.token_id;
+        $('grant-owner').textContent = g.owner;
+        $('grant-expiry').textContent = new Date(Number(g.expires_at) * 1000).toLocaleString();
+        $('grant-device').textContent = g.device_key.public_key;
+        $('grant').textContent = JSON.stringify(g, null, 2);
+    }
+    if (next.type === 'commerce') $('tools').open = true;
+    render();
+    note(guide());
+}
+
+function clearAccount() {
+    account = null;
+    prepared = null;
+    $('licenses').replaceChildren();
+    $('account').textContent = '尚未连接';
+    $('recipient').value = '';
+    $('funds').textContent = '连接钱包后查看余额和待领取分成。';
+    $('trade-notice').hidden = true;
+    $('state').textContent = '连接钱包后读取';
+}
+
+$('bundle').addEventListener('input', () => {
+    prepared = null;
+    render();
+});
+$('pair-link').addEventListener('click', () => $('pair-link').select());
+$('wallet').addEventListener('change', () => {
+    if (!account) return;
+    clearAccount();
+    render();
+    note(guide());
+});
+
+const parse = await fetch('/v1/request', {headers : {'x-ogop-session' : token}})
+    .then(r => r.json()).catch(() => ({error: '请确认桌面游戏和钱包服务仍在运行，再刷新本页。'}));
 if (parse.error) {
-    note(parse.error === 'SESSION_EXPIRED' || parse.error === 'SESSION_TOKEN_REQUIRED'
+    current = {type: 'offline'};
+    render();
+    note(['SESSION_EXPIRED', 'SESSION_TOKEN_REQUIRED'].includes(parse.error)
         ? '请在电脑游戏中重新发起钱包连接，打开此次配对的新链接。' : parse.error);
     throw new Error(parse.error);
 }
+showRequest(parse.request);
 const deployment = parse.deployment;
 const walletRpc = parse.wallet_rpc_url ?? deployment.rpc_url;
 $('wallet-rpc').textContent = walletRpc;
@@ -55,8 +169,11 @@ async function api(route, body)
         body : body === undefined ? undefined : JSON.stringify(body)
     });
     const result = await response.json();
-    if (!response.ok)
+    if (!response.ok) {
+        if (result.error === 'QUOTE_UNAVAILABLE') throw new Error('报价过期、已成交或停售，请返回商店核对并重新获取报价。');
+        if (result.error === 'CHAIN_TIME_OUT_OF_RANGE') throw new Error('本地链时间异常，请检查电脑时间并重启配套开发链。');
         throw new Error(result.error ?? 'Request failed');
+    }
     return result;
 }
 // Use the browser-wallet discovery event so multiple extensions can coexist.
@@ -66,12 +183,15 @@ window.addEventListener('eip6963:announceProvider', event => {
     if (!info?.uuid || typeof walletProvider?.request !== 'function' || providers.has(info.uuid) || [...providers.values()].includes(walletProvider))
         return;
     // Store the announced provider separately from its display label.
+    if (!providers.size) $('wallet').replaceChildren();
     providers.set(info.uuid, walletProvider);
     const option = document.createElement('option');
     option.value = info.uuid;
     // Display plain text rather than interpreting wallet or chain data as HTML.
     option.textContent = info.name;
     $('wallet').append(option);
+    render();
+    if (providers.size === 1 && !account) note(guide());
 });
 // Use the browser-wallet discovery event so multiple extensions can coexist.
 window.dispatchEvent(new Event('eip6963:requestProvider'));
@@ -85,12 +205,21 @@ function discoverMobileWallet() {
         option.value = 'legacy';
         // Display plain text rather than interpreting wallet or chain data as HTML.
         option.textContent = '浏览器钱包';
-        $('wallet').append(option);
+        $('wallet').replaceChildren(option);
+        render();
+        if (!account) note(guide());
     }
 }
 window.addEventListener('ethereum#initialized', discoverMobileWallet);
 window.addEventListener('pageshow', discoverMobileWallet);
-setTimeout(discoverMobileWallet, 500);
+setTimeout(() => {
+    discoveryDone = true;
+    discoverMobileWallet();
+    if (!providers.size && !['offline', 'complete', 'cancelled'].includes(current.type)) {
+        $('wallet').options[0].textContent = '未发现钱包扩展';
+        note(guide());
+    }
+}, 500);
 // Check the selected wallet network before preparing any transaction.
 async function chain()
 {
@@ -116,7 +245,11 @@ async function context()
 async function state()
 {
     await context();
+    const generation = requestGeneration;
     const data = await api('state?owner=' + encodeURIComponent(account));
+    if (generation !== requestGeneration || data.owner !== account) throw new Error('钱包已改变，请重新连接。');
+    $('funds').textContent = '余额 ' + data.balance + ' DEV · 待领取 ' + data.claimable + ' DEV';
+    const selectedId = $('licenses').value;
     // Display plain text rather than interpreting wallet or chain data as HTML.
     $('state').textContent = JSON.stringify(data, null, 2);
     // Clear the old displayed options before showing the fresh state.
@@ -129,6 +262,7 @@ async function state()
         option.textContent = `许可 ${l.token_id}${l.fixture ? '（预置开发许可）' : ''}`;
         $('licenses').append(option);
     }
+    if (data.licenses.some(item => item.token_id === selectedId)) $('licenses').value = selectedId;
     return data;
 }
 // Retire requests tied to an account or chain that has changed.
@@ -136,16 +270,14 @@ function invalidate()
 {
     // Track whether the wallet context changed while an asynchronous prompt was open.
     requestGeneration++;
+    if (['complete', 'cancelled', 'offline'].includes(current.type)) return;
     // Account permission and the initial switch to the local chain normally emit these events.
     // Distinguish normal first-connection events from later account or network changes.
     if (connecting)
         return;
-    prepared = null;
-    // Reflect availability in the UI; the native gate still checks the real action.
-    $('authorize').disabled = true;
-    account = null;
-    // Display plain text rather than interpreting wallet or chain data as HTML.
-    $('account').textContent = '钱包账户或网络已改变，请重新连接';
+    clearAccount();
+    render();
+    note('钱包账户或网络已改变，请重新连接');
     // Cancel the pending game request, so signatures from this context cannot cross sessions.
     // Remember whether the selected wallet is already tied to the native game's request.
     if (boundRequest || current?.type === 'sign')
@@ -217,34 +349,35 @@ function on(id, fn)
 {
     $(id).addEventListener('click', async () => {
         // Ignore another action while a wallet operation is already awaiting its result.
-        if (busy)
-            return;
-        // Hold the UI action guard until the operation finishes, including error cleanup.
+        if (busy || $(id).disabled) return;
         busy = true;
-        const button = $(id);
-        // Reflect availability in the UI; the native gate still checks the real action.
-        button.disabled = true;
+        activeAction = id;
+        render();
         try
         {
             await fn();
         }
         catch (e)
         {
-            note(e.message ?? String(e));
+            if (id === 'connect') clearAccount();
+            note(e.code === 4001 ? '已取消钱包确认。核对内容后可重试。' : e.message ?? String(e));
         }
         // Always release UI busy state after a success or a rejected wallet prompt.
         finally
         {
+            activeAction = '';
             busy = false;
-            // Show or accept only the action that belongs to the current native request phase.
-            button.disabled = id === 'authorize' && current?.type !== 'sign';
+            render();
         }
     });
 }
 // Connect the selected extension, then confirm its account and local network.
 on('connect', async () => {
     // Distinguish normal first-connection events from later account or network changes.
+    clearAccount();
     connecting = true;
+    render();
+    note('请在钱包中确认账户和本地网络。');
     try
     {
         const selected = providers.get($('wallet').value);
@@ -294,8 +427,9 @@ on('connect', async () => {
         // Display plain text rather than interpreting wallet or chain data as HTML.
         $('account').textContent = account;
         $('recipient').value = account;
-        $('buyer').value = deployment.player_b;
+        $('buyer').value = deployment.player_b ?? '';
         await state();
+        note(guide());
     }
     // Always release UI busy state after a success or a rejected wallet prompt.
     finally
@@ -304,7 +438,10 @@ on('connect', async () => {
         connecting = false;
     }
 });
-on('refresh', state);
+on('refresh', async () => {
+    await state();
+    note(guide());
+});
 // Return the selected license to the native game; this click itself does not unlock anything.
 on('choose', async () => {
     await context();
@@ -314,13 +451,15 @@ on('choose', async () => {
     const tokenId = $('licenses').value;
     if (!tokenId)
         throw new Error('当前钱包没有本游戏许可');
-    // Remember whether the selected wallet is already tied to the native game's request.
-    // Bind this browser context to the native activation conversation.
+    const req = current;
     boundRequest = true;
-    // Reflect availability in the UI; the native gate still checks the real action.
-    $('connect').disabled = true;
-    await api('result', {type : 'connected', id : current.id, owner : account, token_id : tokenId});
-    note('已将选择交给游戏内核，等待设备授权');
+    try {
+        await api('result', {type : 'connected', id : req.id, owner : account, token_id : tokenId});
+        if (current === req) showRequest({type: 'waiting', id: req.id});
+    } catch (error) {
+        boundRequest = false;
+        throw error;
+    }
 });
 // Ask the license owner to sign, register on chain, then return the receipt hash for native rechecking.
 on('authorize', async () => {
@@ -334,7 +473,9 @@ on('authorize', async () => {
     // Track whether the wallet context changed while an asynchronous prompt was open.
     // Remember the current wallet context before opening an asynchronous prompt.
     const generation = requestGeneration;
+    note('请在钱包中签署本次设备授权。');
     const signature = await sign(req.typed);
+    if (generation !== requestGeneration || req !== current) throw new Error('设备请求已更新，请重新核对。');
     // Match this response to the current request ID so old replies cannot cross sessions.
     // Ask the bridge to ABI-encode the native grant and the owner signature.
     const tx = await api('register', {id : req.id, signature});
@@ -343,10 +484,15 @@ on('authorize', async () => {
     if (generation !== requestGeneration)
         throw new Error('请求已取消');
     // Wait for successful registration before reporting its hash to the game.
+    note('签名已完成。请在钱包中确认登记交易。');
     const txHash = await send(tx);
     // Match this response to the current request ID so old replies cannot cross sessions.
     await api('result', {type : 'registered', id : req.id, tx_hash : txHash});
-    note('登记结果已交给原生游戏重新核验。请返回游戏窗口。');
+    if (current === req || (current.type === 'waiting' && current.id === req.id)) {
+        registered = true;
+        if (current === req) showRequest({type: 'waiting', id: req.id});
+        else note(guide());
+    }
 });
 // Let the player cancel activation without pretending to undo a transaction already submitted.
 $('cancel').addEventListener('click', async () => {
@@ -358,10 +504,11 @@ $('cancel').addEventListener('click', async () => {
     }
     // Track whether the wallet context changed while an asynchronous prompt was open.
     requestGeneration++;
+    const req = current;
     try
     {
-        await api('result', {type : 'cancel', id : current.id});
-        note('激活已取消；已提交的链上交易不会撤回');
+        await api('result', {type : 'cancel', id : req.id});
+        if (current === req) showRequest({type: 'cancelled', id: req.id});
     }
     catch (e)
     {
@@ -370,17 +517,24 @@ $('cancel').addEventListener('click', async () => {
 });
 // Load the issuer-signed demo quote; the token is minted only when the purchase executes.
 on('primary', async () => {
-    prepared = {kind : 'primary', ...await api('primary', {})};
+    prepared = null;
+    await context();
+    const offer = await api('primary', {owner: account});
+    await context();
+    prepared = {kind: 'primary', ...offer};
+    $('token').value = prepared.quote.tokenId;
     // Serialize the structured data for display, export, or the agreed local wire format.
     $('bundle').value = JSON.stringify(prepared, null, 2);
-    note('已载入首购报价：100 测试单位，仅供指定买方');
+    note('已载入许可 ' + prepared.quote.tokenId + ' 的 100 DEV 报价，有效至 ' +
+         new Date(Number(prepared.quote.deadline) * 1000).toLocaleString());
 });
 // Approve only this prepared quote/order's exact ERC20 price.
 on('approve', async () => {
     if (!prepared)
         throw new Error('先载入报价或订单');
     const amount = prepared.kind === 'primary' ? prepared.quote.price : prepared.order.price;
-    await send(await api('transaction', {action : 'approve', owner : account, amount}));
+    const offer = prepared.kind === 'primary' ? prepared : {};
+    await send(await api('transaction', {...offer, action : 'approve', owner : account, amount}));
     await state();
 });
 // Submit the prepared primary or resale purchase as a separate wallet transaction.
@@ -388,6 +542,7 @@ on('buy', async () => {
     if (!prepared)
         throw new Error('先载入报价或订单');
     await send(await api('transaction', {...prepared, action : prepared.kind, owner : account}));
+    prepared = null;
     await state();
 });
 // Let the current license owner sign the buyer-specific resale order.
@@ -407,7 +562,10 @@ on('order', async () => {
 // Load a copied resale order for the designated buyer to inspect and purchase.
 on('load', async () => {
     // Parse the received JSON; its contents still need the checks around this call.
-    const input = JSON.parse($('bundle').value);
+    prepared = null;
+    let input;
+    try { input = JSON.parse($('bundle').value); }
+    catch { throw new Error('无法读取订单。请粘贴完整的转售订单。'); }
     if (input.kind !== 'resale' || !input.order || !input.signature)
         throw new Error('无效转售订单');
     prepared = {kind : 'resale', order : input.order, signature : input.signature};
@@ -430,49 +588,22 @@ on('stop', async () => {
     await send(await api('transaction', {action : 'stopMinting', owner : account}));
     await state();
 });
-// Poll the local bridge for the native game's next request.
-async function poll()
-{
-    try
-    {
+// Ignore an in-flight poll when a local action has already advanced the request.
+async function poll() {
+    if (['cancelled', 'complete', 'offline'].includes(current.type)) return;
+    const before = revision;
+    try {
         const result = await api('request');
-        current = result.request;
-        // Show or accept only the action that belongs to the current native request phase.
-        // Show each new native-prepared grant once, without reopening wallet prompts automatically.
-        if (current.type === 'sign' && lastRequest !== current.id + current.grant_id)
-        {
-            lastRequest = current.id + current.grant_id;
-            // Display plain text rather than interpreting wallet or chain data as HTML.
-            $('grant').textContent = JSON.stringify(current.grant, null, 2);
-            // Reflect availability in the UI; the native gate still checks the real action.
-            $('authorize').disabled = false;
-        }
-        // Show or accept only the action that belongs to the current native request phase.
-        // The native parent has accepted the result; this page can now be closed.
-        if (current.type === 'complete')
-        {
-            // Display plain text rather than interpreting wallet or chain data as HTML.
-            $('grant').textContent = '游戏已完成本地核验。可以关闭本页。';
-            // Reflect availability in the UI; the native gate still checks the real action.
-            $('authorize').disabled = true;
-        }
-        // Show or accept only the action that belongs to the current native request phase.
-        // Keep a cancelled native request visibly retired.
-        if (current.type === 'cancelled')
-        {
-            // Display plain text rather than interpreting wallet or chain data as HTML.
-            $('grant').textContent = '本次激活已取消，请返回游戏重新发起。';
-            // Reflect availability in the UI; the native gate still checks the real action.
-            $('authorize').disabled = true;
+        if (before === revision) showRequest(result.request);
+    } catch (error) {
+        if (before === revision) {
+            current = {type: 'offline'};
+            requestGeneration++;
+            render();
+            note('无法继续获取游戏请求。请返回桌面游戏检查状态，必要时重新连接。');
+            return;
         }
     }
-    catch (e)
-    {
-        note(e.message);
-        return;
-    }
-    // Schedule a later check or cleanup without blocking this event loop.
     setTimeout(poll, 750);
 }
-// Start the request-display loop; wallet signing still requires an explicit button click.
 poll();

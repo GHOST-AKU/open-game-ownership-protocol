@@ -2,7 +2,7 @@
 
 日期：2026-09-06。用户要求控制研究时间与计算资源；封面方向“待会说”，本次暂停封面工作。
 
-**本次已采用轻量的开放研究稿方案：代码 Apache-2.0，规范／白皮书等原创文档 CC BY 4.0，名称与 Logo 单独说明。** 不成立工作组、不引入 CLA 服务、不创建新的治理平台。生效范围见根目录 `LICENSE.md`、`CONTRIBUTING.md` 与 `TRADEMARKS.md`；完整标准原文保存在 `LICENSES/`。
+**本次已采用轻量的开放研究稿方案：代码 Apache-2.0，规范／白皮书等原创文档 CC BY 4.0，名称与 Logo 单独说明。** 不成立工作组、不引入 CLA 服务、不创建新的治理平台。生效范围见根目录 [README 许可说明](../../README.md#仓库许可)、`CONTRIBUTING.md` 与 `TRADEMARKS.md`；完整标准原文保存在 根目录的 [LICENSE](../../LICENSE) 和 [LICENSE-CC-BY-4.0.txt](../../LICENSE-CC-BY-4.0.txt)。
 
 必须说清一个边界：**CC BY 4.0 开放规范文本，但不授予实现规范所需的专利权。** 若准备把 OGOP 作为供独立实现者正式采用的标准，或接收外部核心规范贡献，应在该节点明确专利承诺方案；不能把文档开放称为已经完成标准专利政策。[CC BY 4.0 §2(b)(2)](https://creativecommons.org/licenses/by/4.0/legalcode.en)
 
@@ -33,7 +33,7 @@ Community Specification 1.0 实际包含贡献协议、Scope、Notices、许可�
 | OGO／OGOP 名称、Logo、品牌图像 | 不随上述版权许可授权作为他人品牌；另列标志使用范围 |
 | 外部评审原文、第三方图片／文本、引用材料 | 不擅自重新许可；逐项保持来源及原权利状态 |
 
-落地只需两份许可原文，加三份短说明：`LICENSE.md` 解释适用路径，`CONTRIBUTING.md` 解释贡献按相同许可进入，`TRADEMARKS.md` 说明真实描述兼容关系与冒充官方的区别。接受外部代码贡献时可加入 DCO 1.1 原文及 sign-off 规则，不必部署机器人；DCO 证明提交者有权贡献，不是额外的规范专利许可。[Linux Foundation DCO 指引](https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-dco.html)
+落地只需两份许可原文，加三份短说明：[README 许可说明](../../README.md#仓库许可) 解释适用路径，`CONTRIBUTING.md` 解释贡献按相同许可进入，`TRADEMARKS.md` 说明真实描述兼容关系与冒充官方的区别。接受外部代码贡献时可加入 DCO 1.1 原文及 sign-off 规则，不必部署机器人；DCO 证明提交者有权贡献，不是额外的规范专利许可。[Linux Foundation DCO 指引](https://bestpractices.linuxfoundation.org/ip/contribution-mechanisms-dco.html)
 
 说明应保留以下限制：实际授权来自有权的个人或实体，不假定 OGO 品牌已是注册法人；不得标成注册商标或声称所有商标已核准；名称的合理提及与引用不等于获得官方认证。别人按许可使用、修改、商用代码／文档可以，不能因此冒充 OGO。
 

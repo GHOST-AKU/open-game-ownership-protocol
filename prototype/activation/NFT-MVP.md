@@ -6,11 +6,11 @@
 
 - 系列：`OGOP Blocks License`，符号 `OGOP-BLOCKS`。
 - 游戏／版本：`ogo.blocks`／`native-mvp`。
-- 作品：Block Garden，1024 × 1536 PNG，约 2.23 MiB。
-- 已铸造测试许可：Token `1`，发到公开测试钱包 A。
-- Token `2`：仍由首购演示发行，没有预先铸造来冒充购买。
+- 作品：[Block Garden 封面与来源](assets/nft/README.md)，1024 × 1536 PNG，约 2.23 MiB。
+- 全新部署预置 Token `1`，发到公开测试钱包 A。
+- Token `2` 从首购流程发行，部署时不预铸。
 
-实际部署地址和持有人以 `runtime/nft/collection.json` 为准；重新部署会生成新的部署身份，不能只凭相同的 Token ID 识别许可。
+`runtime/nft/collection.json` 记录导出时的部署和持有人。转售后应查询对应合约的当前持有人，或重新导出核对。不同部署可能使用相同的 Token ID。
 
 ## 合约与展示格式
 
@@ -92,6 +92,6 @@ Token 2 真正完成购买后，可以执行 `npm run mvp:nft:export -- 2`，导
 
 ## 与现有游戏的关系
 
-本轮新合约产生新地址、代码哈希和部署身份；部署脚本已同步生成新的 `embedded_deployment.h`。现有 DLL／EXE 仍绑定旧部署，必须重新编译后才能识别这个新许可，旧包不会自动升级。
+每次部署都会生成 `embedded_deployment.h`，用于把合约地址、代码哈希和部署身份编入原生模块。为旧部署编译的游戏不会自动信任新部署。自行重新部署后，请按[开发入口](README.md)重建配套模块。
 
-本轮重点是完成测试 NFT。真实钱包激活、离线重启、到期和转售仍需运行验收；没有把 artwork、接口声明或合约编译当作游戏验证闭环已通过的证据。
+Windows 预发布包的配套构建见[发行记录](../../implementation/releases/ogop-blocks-v0.2.0-alpha.2.md)。钱包激活、离线重启、到期和转售的验收进展见[当前实施状态](../../implementation/current-status.md)。

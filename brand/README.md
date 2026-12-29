@@ -6,6 +6,8 @@
 
 ### 动态标志
 
+[首页轮播 SVG](motion/OGOP-Cycle.svg) 依次播放下列三套动效，每套 6 秒。开启减少动态效果时保留静态标志。
+
 OGOP 正式采用以下三套动效。它们共用[彩色 SVG](ogop-cover-logo.svg) 的字形、配色和透明镂空，定格时均显示完整的 OGOP 标志与英文全称。
 
 | [Key Exchange](motion/SVG/01-Key-Exchange.svg) | [Hard Drop](motion/SVG/02-Hard-Drop.svg) | [Particle Orbit](motion/SVG/03-Particle-Orbit.svg) |
@@ -83,6 +85,8 @@ OGOP 正式采用以下三套动效。它们共用[彩色 SVG](ogop-cover-logo.s
 静态与动态品牌资产用于项目识别、数字展示和白皮书出版。收录这些文件不自动授予商标、认证或背书权限，详见[商标说明](../TRADEMARKS.md)。
 
 ## English
+
+The [README cycle](motion/OGOP-Cycle.svg) plays the three identities below for six seconds each. Reduced motion keeps a static logo.
 
 ### Motion identities
 

@@ -119,7 +119,7 @@ the game: the native verifier checks ownership and grant evidence separately.
 |---|---|
 | [`node.mjs`](../prototype/activation/scripts/node.mjs) | Starts Anvil at the local endpoint and preserves its development state. |
 | [`compile.mjs`](../prototype/activation/scripts/compile.mjs) | Compiles the two contracts with the existing settings and emits artifacts. |
-| [`deploy.mjs`](../prototype/activation/scripts/deploy.mjs) | Deploys locally, issues fixture Token 1, prepares a Token 2 quote, and writes deployment identity. |
+| [`deploy.mjs`](../prototype/activation/scripts/deploy.mjs) | Deploys locally, issues fixture Token 1 and writes deployment identity. |
 | [`TestAsset.sol`](../prototype/activation/contracts/TestAsset.sol) | Supplies zero-decimal practice payment tokens with no real-world value. |
 | [`export-evidence.mjs`](../prototype/activation/scripts/export-evidence.mjs) | Exports observable local state; an export is not an end-to-end acceptance result. |
 | [`CMakeLists.txt`](../native/activation-core/CMakeLists.txt) | Links game rules, verifier, dependencies, and Godot bindings into the native module. |
@@ -128,8 +128,7 @@ The MVP trusts its explicitly operated local node to select the chain head.
 Merkle proofs check facts against that head; they do not establish production
 consensus or finality. Ordinary players are not being asked to mine blocks.
 
-Fixture Token 1 is issued for development without a purchase. A quote for Token 2
-does not mint it; a successful primary purchase does. ERC20 payment allowance,
+Fixture Token 1 is issued for development without a purchase. The shop prepares a buyer-specific quote on demand. A successful primary purchase mints the quoted token. Use the actual Token ID from the receipt. ERC20 payment allowance,
 NFT approval, and a DeviceGrant are separate permissions. The seller receives net proceeds directly in the sale transaction. The developer
 share is fully funded in the contract and credited as a protected claimable
 balance in that same transaction; the developer later withdraws it with `claim()`.

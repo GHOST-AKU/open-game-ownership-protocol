@@ -86,7 +86,7 @@
 ### OGOP-DEC-0013：开源与商标
 
 - 状态：Accepted (lightweight policy, 2026-09-06)
-- 决定：代码和可复用实现材料采用 Apache-2.0；原创规范、白皮书和研究文本采用 CC BY 4.0；名称与 Logo 由 `TRADEMARKS.md` 单独说明。`LICENSE.md`、`LICENSES/` 与 `CONTRIBUTING.md` 为现行仓库说明。
+- 决定：代码和可复用实现材料采用 Apache-2.0；原创规范、白皮书和研究文本采用 CC BY 4.0；名称与 Logo 由 `TRADEMARKS.md` 单独说明。[仓库许可](README.md#仓库许可)、两个根目录许可证原文与 `CONTRIBUTING.md` 为现行仓库说明。
 - 边界：CC BY 不覆盖规范实现专利；当前不采用 CLA、DCO 服务或 Community Specification 流程。正式标准采用／外部核心规范贡献节点再明确实际权利人的专利承诺。第三方评审、品牌图像、依赖和引用材料不因该决定被重新许可。
 
 ### OGOP-DEC-0014：外部评审状态
@@ -338,7 +338,7 @@ This document preserves approval rationales, supersession relationships, and his
 ### OGOP-DEC-0013: Open source and trademarks
 
 - Status: Accepted (lightweight policy, 2026-09-06)
-- Decision: code and reusable implementation materials use Apache-2.0; original specification, whitepaper, and research text use CC BY 4.0; names and logos are addressed separately by `TRADEMARKS.md`. `LICENSE.md`, `LICENSES/`, and `CONTRIBUTING.md` are the current repository notices.
+- Decision: code and reusable implementation materials use Apache-2.0; original specification, whitepaper, and research text use CC BY 4.0; names and logos are addressed separately by `TRADEMARKS.md`. [Repository licensing](README.en.md#repository-licensing), the two root license texts and `CONTRIBUTING.md` are the current repository notices.
 - Boundary: CC BY does not cover patents needed to implement the specification; the project currently does not adopt a CLA, DCO service, or Community Specification process. At the point of formal-standard adoption or external core-specification contributions, the patent commitments of the actual rights holders will be specified. Third-party reviews, brand images, dependencies, and cited material are not relicensed by this decision.
 
 ### OGOP-DEC-0014: External-review status

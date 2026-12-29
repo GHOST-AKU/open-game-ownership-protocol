@@ -67,7 +67,7 @@ OGOP by ExampleCorp <实现版本>
 
 ### 5. 名称使用与技术要求的边界
 
-代码和文档的使用许可，与名称、Logo、认证标识的使用规则分别适用，具体见 [仓库许可](../LICENSE.md)与[品牌使用说明](../TRADEMARKS.md)。本规范不授予认证标识或 OGO Logo 使用许可。
+代码和文档的使用许可，与名称、Logo、认证标识的使用规则分别适用，具体见 [仓库许可](../README.md#仓库许可)与[品牌使用说明](../TRADEMARKS.md)。本规范不授予认证标识或 OGO Logo 使用许可。
 
 本规范确立身份与声明义务，不通过名称隐含新增迁移、导入导出、序列化或 Core 状态转换要求。这些能力按声明所依据的技术规范判定；已生效的兼容要求不因本文未重复列出而失效。
 
@@ -140,7 +140,7 @@ A derivative protocol that makes incompatible changes to the protocol MUST use a
 
 ### 5. Boundary Between Name Use and Technical Requirements
 
-Licenses for use of code and documentation apply separately from rules for use of names, Logos, and certification marks. See the [Repository License](../LICENSE.md#english) and [Brand Usage Guidelines](../TRADEMARKS.md#english). This specification does not grant permission to use certification marks or the OGO Logo.
+Licenses for use of code and documentation apply separately from rules for use of names, Logos, and certification marks. See the [Repository License](../README.en.md#repository-licensing) and [Brand Usage Guidelines](../TRADEMARKS.md#english). This specification does not grant permission to use certification marks or the OGO Logo.
 
 This specification establishes identity and declaration obligations. It does not implicitly add migration, import/export, serialization, or Core state-conversion requirements through a name. Those capabilities are evaluated under the technical specifications on which the declaration relies; compatibility requirements already in force do not cease to apply merely because they are not repeated here.
 

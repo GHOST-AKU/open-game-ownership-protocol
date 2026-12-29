@@ -1,8 +1,8 @@
 # OGOP 游戏运行库与接入范例设计
 
-> 当前实现见[实施状态](../../../implementation/current-status.md)与[原生激活设计](../../../implementation/game-activation-design.md)。本文是后续运行库接口重构参考方案，不能当作现有公开 API 使用。
+> 待审阅的接口方案，尚未实施。当前接口见[原生激活设计](game-activation-design.md)与[原生内核](../native/activation-core/README.md)，进度见[实施状态](current-status.md)。
 
-日期：2026-10-19。状态：待审阅的设计，尚未实施。用户已确认范围：C++17 运行库、Godot 适配、俄罗斯方块接入范例。本文定义参考实现的接口，不是新协议标准或兼容性声明。
+2026-10-19 的设计范围包括 C++17 运行库、Godot 适配和俄罗斯方块接入范例。方案只涉及参考实现，不增加协议标准或兼容性声明。
 
 基线：`work` 分支，HEAD `f1a924078d988309f4f74734bf5868e7fd4b7b6c`，包含未提交的游戏、授权内核、合约、工具及文档。现有 Windows ZIP 对应此前实现，不代表本设计已实现。
 
@@ -16,7 +16,7 @@
 2. Godot 4.6 适配：转换引擎类型和运行库类型，不决定授权是否成立。
 3. 俄罗斯方块：独立的规则实现和显式调用运行库的原生会话层。
 
-首版继续使用本地开发链映射。Core 的规则、错误语义与其适用边界分别见 [Core §7–9](../../../specification/core.md#7-chainevidence本地派生与运行验证)；部署和 sale-only 偏差仍按现有本地映射披露。结构整理不构成对现有验证器的安全认证。
+首版继续使用本地开发链映射。规则、错误语义与适用边界见 [Core §7–9](../specification/core.md#7-chainevidence本地派生与运行验证)。部署和 sale-only 偏差见[本地映射](local-activation-profile.md)。现有验证器仍需独立安全审查。
 
 ## 2. 方案取舍
 

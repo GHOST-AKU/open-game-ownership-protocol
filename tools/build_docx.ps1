@@ -17,10 +17,13 @@ Push-Location $whitepaperDir
 try {
     & $pandoc "open-game-ownership-protocol-whitepaper.md" `
         --from "markdown+smart" `
+        --data-dir $PSScriptRoot `
+        --toc-depth=1 `
         --to docx `
         --standalone `
         --citeproc `
         --lua-filter (Join-Path $PSScriptRoot "publication-links.lua") `
+        --lua-filter (Join-Path $PSScriptRoot "whitepaper-tables.lua") `
         --bibliography "references.bib" `
         --csl "ogop-numeric.csl" `
         --resource-path "." `

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="216" viewBox="0 0 800 216" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">OGOP 的登记与本地验证</title>
+  <desc id="arch-desc">发行方登记许可。持有人签署授权、撤销和转让请求。设备从公共登记簿取得证据，在本地核对条款、派生凭证并验证启动请求。</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="black"/>
+    </marker>
+  </defs>
+  <g fill="white" stroke="black" stroke-width="1.5">
+    <rect x="2" y="12" width="134" height="64"/>
+    <rect x="2" y="140" width="134" height="64"/>
+    <rect x="276" y="12" width="178" height="192"/>
+    <rect x="584" y="12" width="214" height="80"/>
+    <rect x="584" y="140" width="214" height="64"/>
+    <path d="M136 44H275" marker-end="url(#tip)"/>
+    <path d="M136 172H275" marker-end="url(#tip)"/>
+    <path d="M454 52H583" marker-end="url(#tip)"/>
+    <path d="M691 92V139" marker-end="url(#tip)"/>
+  </g>
+  <g fill="black" text-anchor="middle" font-family="Source Han Sans CN,Microsoft YaHei,sans-serif" font-size="19">
+    <text x="69" y="51">发行方</text>
+    <text x="69" y="179">持有人</text>
+    <text x="365" y="63">公共登记簿</text>
+    <text x="691" y="43">本地验证器</text>
+    <text x="691" y="166">游戏启动</text>
+    <g font-size="16">
+      <text x="205" y="34">许可与条款摘要</text>
+      <text x="205" y="162">授权、撤销、转让</text>
+      <text x="365" y="100">确定交易顺序</text>
+      <text x="365" y="129">更新持有人</text>
+      <text x="365" y="158">记录设备授权</text>
+      <text x="519" y="42">已确认的证据</text>
+      <text x="691" y="72">核对条款与登记状态</text>
+      <text x="738" y="121">限期凭证</text>
+      <text x="691" y="191">检查期限与设备签名</text>
+    </g>
+  </g>
+</svg>

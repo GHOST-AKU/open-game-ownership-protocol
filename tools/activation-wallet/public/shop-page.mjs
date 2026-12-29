@@ -4,12 +4,25 @@ import {translate, messages} from './shop-i18n.mjs';
 const $ = id => document.getElementById(id);
 // Section links also use fragments. Only a 32-byte launch secret may replace the saved session.
 const fragment = location.hash.slice(1);
-const session = /^[a-f0-9]{64}$/i.test(fragment) ? fragment : sessionStorage.getItem('ogop.shop.session') || '';
-sessionStorage.setItem('ogop.shop.session', session); // Let a reload keep this temporary local session.
+const memory = new Map();
+function remember(key, value) {
+    memory.set(key, value);
+    try {
+        if (value === null) sessionStorage.removeItem(key);
+        else sessionStorage.setItem(key, value);
+        return true;
+    } catch { return false; }
+}
+function recall(key) {
+    if (memory.has(key)) return memory.get(key);
+    try { return sessionStorage.getItem(key); } catch { return null; }
+}
+const session = /^[a-f0-9]{64}$/i.test(fragment) ? fragment : recall('ogop.shop.session') || '';
+if (session) remember('ogop.shop.session', session);
 history.replaceState(null, '', location.pathname); // Keep the session token out of the visible address.
 const providers = new Map();
 let provider, account, deployment, catalog, busy = false, connecting = false, generation = 0;
-let pending = null, walletRpc;
+let pending = null, walletRpc, lastAction;
 const localPairing = location.hostname === '127.0.0.1';
 $('pair-link').hidden = $('pair-label').hidden = !localPairing;
 if (localPairing && session) $('pair-link').value = location.origin + '/shop#' + session;
@@ -26,7 +39,18 @@ function messageText(message) {
     return t(message.key, parameters);
 }
 function renderNotices() {
-    $('status').textContent = messageText(currentNotice);
+    const message = messageText(currentNotice);
+    $('status').textContent = message;
+    const showInLibrary = ['copied', 'copyFallback', 'launched', 'confirmed', 'pendingNotice',
+        'refreshing', 'refreshed', 'GAME_NOT_BUNDLED', 'revertedPrevious'].includes(currentNotice.key)
+        || lastAction === 'refresh' || lastAction === 'play';
+    $('library-notice').hidden = !showInLibrary;
+    $('library-notice').textContent = showInLibrary ? message : '';
+    const checkoutNotice = ['buy', 'quote', 'faucet', 'watch-asset'].includes(lastAction);
+    $('payment-notice').hidden = !checkoutNotice;
+    $('payment-notice').textContent = checkoutNotice ? message : '';
+    $('paid-link').hidden = !checkoutNotice || (!pending && currentNotice.key !== 'confirmed');
+    $('paid-link').textContent = t(pending ? 'checkReceipt' : 'viewLibrary');
     $('activity').replaceChildren();
     for (const record of activity) {
         const item = document.createElement('li');
@@ -61,6 +85,7 @@ function localize() {
             node.setAttribute(attribute, t(node.dataset[property]));
     }
 }
+$('pair-link').addEventListener('click', () => $('pair-link').select());
 $('language').addEventListener('change', () => {
     language = $('language').value === 'en' ? 'en' : 'zh';
     try { localStorage.setItem('ogop.shop.language', language); } catch { /* Private browsing still gets both languages. */ }
@@ -101,11 +126,13 @@ function pendingKey(owner = account) {
 }
 function rememberPending(value) {
     pending = value;
-    if (value) sessionStorage.setItem(pendingKey(value.owner), JSON.stringify(value));
-    else sessionStorage.removeItem(pendingKey());
+    if (value) {
+        if (!remember(pendingKey(value.owner), JSON.stringify(value)))
+            note('volatilePending', {hash: value.hash}, value.hash);
+    } else remember(pendingKey(), null);
 }
 function loadPending() {
-    try { pending = JSON.parse(sessionStorage.getItem(pendingKey()) ?? 'null'); }
+    try { pending = JSON.parse(recall(pendingKey()) ?? 'null'); }
     catch { pending = null; }
 }
 
@@ -113,6 +140,13 @@ function render() {
     const state = catalog?.wallet;
     const licenses = state?.licenses ?? [];
     const ownsPurchase = licenses.some(license => !license.fixture);
+    const needsFunds = !state || BigInt(state.balance) < 100n || BigInt(state.gas_balance) === 0n;
+    const step = !state ? 'wallet-section' : needsFunds && !pending ? 'funding' : 'payment';
+    for (const id of ['wallet-section', 'funding', 'payment'])
+        $(id).className = id === step ? 'stage active' : 'stage';
+    $('funds').hidden = $('asset-options').hidden = !state;
+    $('next-link').hidden = !pending && !licenses.length;
+    $('next-link').textContent = t(pending ? 'checkReceipt' : 'viewLibrary');
     $('connect').disabled = busy || providers.size === 0 || !deployment;
     $('wallet').disabled = busy;
     $('connect').textContent = t(connecting ? 'connecting' : account ? 'reconnect' : 'connect');
@@ -120,11 +154,20 @@ function render() {
     for (const option of $('wallet').options) if (option.value === 'legacy') option.textContent = t('legacyWallet');
     $('refresh').disabled = busy || !account;
     $('watch-asset').disabled = busy || !account || !catalog?.asset || !deployment;
+    $('faucet-hint').hidden = Boolean(state?.faucet_complete);
+    $('watch-hint').hidden = !['assetUnsupported', 'assetUnconfirmed', 'assetError'].includes(currentNotice.key);
     $('faucet').disabled = busy || !account || !state || Boolean(state?.faucet_complete);
     $('faucet').textContent = t(state?.faucet_complete ? 'faucetDone' : 'faucet');
     // Each confirmed checkout buys one more license; existing NFTs do not close the counter.
     $('buy').disabled = busy || !account || !state || !catalog?.minting_open || Boolean(pending);
-    $('buy').textContent = t(pending ? 'buyPending' :
+    $('quote').disabled = $('buy').disabled;
+    $('buy').disabled ||= needsFunds;
+    const lowBalance = state && !pending && catalog.minting_open && needsFunds;
+    $('purchase-hint').textContent = t(lowBalance
+        ? state.faucet_complete ? 'fundsSpent' : BigInt(state.balance) < 100n ? 'INSUFFICIENT_DEV' : 'INSUFFICIENT_GAS'
+        : 'purchaseHint');
+    $('save-terms').disabled = !catalog;
+    $('buy').textContent = t(pending ? 'buyPending' : lowBalance ? 'fundsNeeded' :
         !account || !catalog ? 'buyDisconnected' : !catalog.minting_open ? 'buyClosed' :
         BigInt(state?.allowance ?? '0') >= 100n ? (ownsPurchase ? 'buyAgain' : 'buy') :
             (ownsPurchase ? 'approveAgain' : 'approveBuy'));
@@ -161,10 +204,16 @@ function render() {
 function invalidate() {
     generation++;
     if (connecting) return; // Account permission/network setup normally emits initial events.
-    account = null; pending = null;
+    account = null; pending = null; lastAction = undefined;
     if (catalog) catalog.wallet = null;
     render(); note('CONTEXT_CHANGED');
 }
+$('wallet').addEventListener('change', () => {
+    if (account && providers.get($('wallet').value) !== provider) {
+        lastAction = undefined;
+        invalidate();
+    }
+});
 function announce(id, name, wallet) {
     if (typeof wallet?.request !== 'function' || providers.has(id) || [...providers.values()].includes(wallet)) return;
     if (providers.size === 0) $('wallet').replaceChildren();
@@ -217,8 +266,8 @@ async function send(transaction, submitted) {
     if (transaction.from.toLowerCase() !== current.account || transaction.value)
         throw failure('TRANSACTION_MISMATCH');
     const hash = await current.provider.request({method: 'eth_sendTransaction', params: [transaction]});
-    submitted?.(hash); // Record a purchase hash before any later account/network-change error.
     note('submitted', {}, hash);
+    submitted?.(hash); // Record the hash before any later account/network-change error.
     for (let attempt = 0; attempt < 90; attempt++) {
         await context(current);
         const receipt = await current.provider.request({method: 'eth_getTransactionReceipt', params: [hash]});
@@ -234,6 +283,7 @@ async function send(transaction, submitted) {
 function action(id, run) {
     $(id).addEventListener('click', async () => {
         if (busy) return;
+        lastAction = id;
         busy = true; render();
         try { await run(); }
         catch (error) { note(explain(error)); }
@@ -262,14 +312,28 @@ action('connect', async () => {
         }
         account = (await provider.request({method: 'eth_accounts'}))[0]?.toLowerCase();
         if (!account) throw failure('ACCOUNT_NOT_AUTHORIZED');
-        generation++; await context(); loadPending(); await sync();
-        if (!pending) note('connected');
+        generation++; await context(); loadPending();
+        const hadPending = Boolean(pending);
+        await sync();
+        if (pending) note('pendingNotice');
+        else if (!hadPending) {
+            const {licenses, balance, gas_balance} = catalog.wallet;
+            if (licenses.length) note('held', {count: licenses.length});
+            else if (!catalog.minting_open) note('SALES_CLOSED');
+            else note(BigInt(balance) >= 100n && BigInt(gas_balance) > 0n ? 'funded' : 'connected');
+        }
     } catch (error) {
         account = null; pending = null; if (catalog) catalog.wallet = null;
         throw error;
     } finally { connecting = false; }
 });
-action('refresh', sync);
+action('refresh', async () => {
+    note('refreshing');
+    const hadPending = Boolean(pending);
+    await sync();
+    if (pending) note('pendingNotice');
+    else if (!hadPending) note('refreshed', {count: catalog.wallet.licenses.length});
+});
 action('watch-asset', async () => {
     // Borrow the same account, chain, and genesis checks used before checkout.
     const current = await context();
@@ -303,6 +367,26 @@ action('faucet', async () => {
     if (result.gas_tx) note('gasReceived', {}, result.gas_tx);
     note(result.already_claimed ? 'alreadyClaimed' : 'tokensReceived', {}, result.token_tx);
 });
+$('save-terms').addEventListener('click', () => {
+    if (!catalog) return;
+    const terms = {deployment_hash: catalog.deployment_hash, registry: deployment.registry,
+        rights_hash: deployment.rights_hash, code_hash: deployment.code_hash,
+        price_dev: catalog.product.price, original_terms: deployment.terms,
+        summary: ['zh', 'en'].map(lang => [translate(lang, 'licenseTerms'), translate(lang, 'saleTerms')])};
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(terms, null, 2)], {type: 'application/json'}));
+    a.download = 'ogop-terms-' + catalog.deployment_hash + '.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+});
+action('quote', async () => {
+    const current = await context();
+    await sync();
+    if (pending) throw failure('PURCHASE_PENDING');
+    const {quote} = await api('shop/quote', {owner: current.account});
+    await context(current);
+    note('quoteReady', {id: quote.tokenId, until: new Date(Number(quote.deadline) * 1000).toLocaleString()});
+});
 action('buy', async () => {
     const current = await context();
     await sync();
@@ -317,7 +401,7 @@ action('buy', async () => {
         throw failure('QUOTE_MISMATCH');
     if (BigInt(catalog.wallet.allowance) < 100n) {
         note('approvePrompt');
-        await send(await api('transaction', {action: 'approve', owner: current.account, amount: '100'}));
+        await send(await api('transaction', {...prepared, action: 'approve', owner: current.account, amount: '100'}));
         await context(current);
     }
     note('buyPrompt');
@@ -326,6 +410,7 @@ action('buy', async () => {
     if (tx.to.toLowerCase() !== deployment.registry) throw failure('REGISTRY_MISMATCH');
     await send(tx, hash => rememberPending({owner: current.account, hash, token_id: q.tokenId}));
     await sync(); // Confirm real ownership before showing the successful purchase state.
+    if (pending) note('pendingNotice');
 });
 action('play', async () => {
     await context(); await api('shop/launch', {});

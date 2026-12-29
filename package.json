@@ -11,7 +11,7 @@
     "mvp:wallet": "npm run start --workspace @ogop/activation-wallet",
     "mvp:mobile": "node tools/activation-wallet/mobile.mjs",
     "mvp:shop": "npm run shop --workspace @ogop/activation-wallet",
-    "mvp:evidence": "npm run evidence --workspace @ogop/local-chain",
+    "mvp:evidence": "npm run evidence --workspace @ogop/local-chain --",
     "mvp:nft": "npm run nft --workspace @ogop/local-chain",
     "mvp:nft:export": "npm run nft:export --workspace @ogop/local-chain --"
   }
