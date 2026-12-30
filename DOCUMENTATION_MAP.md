@@ -16,7 +16,7 @@
 
 以下文件以中文为维护基准：`DECISIONS.md`、`DOCUMENTATION_MAP.md`、`RELEASING.md`、`specification/core.md`、`specification/commerce.md`、`specification/marketplace.md`、`specification/naming.md`。
 
-[贡献说明](CONTRIBUTING.md)、[商标说明](TRADEMARKS.md)和[仓库许可](README.en.md#repository-licensing)以英文为维护基准。完整许可证原文位于根目录的 [LICENSE](LICENSE) 和 [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt)。
+[贡献说明](CONTRIBUTING.md)、[商标说明](TRADEMARKS.md)和[仓库许可](README.en.md#repository-licensing)以英文为维护基准。完整许可证原文位于根目录的 [LICENSE](LICENSE) 和 [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0)。
 
 ### 判定顺序
 
@@ -67,7 +67,7 @@ The [Chinese](README.md) and [English](README.en.md) home pages are separate fil
 
 The following files use Chinese as their maintenance source: `DECISIONS.md`, `DOCUMENTATION_MAP.md`, `RELEASING.md`, `specification/core.md`, `specification/commerce.md`, `specification/marketplace.md`, and `specification/naming.md`.
 
-The [contribution guide](CONTRIBUTING.md#english), [trademark guide](TRADEMARKS.md#english) and [repository licensing](README.en.md#repository-licensing) are maintained in English. Full texts are in [LICENSE](LICENSE) and [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt) at the root.
+The [contribution guide](CONTRIBUTING.md#english), [trademark guide](TRADEMARKS.md#english) and [repository licensing](README.en.md#repository-licensing) are maintained in English. Full texts are in [LICENSE](LICENSE) and [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0) at the root.
 
 ### Order of authority
 

@@ -12,7 +12,7 @@
 [![112 model cases](https://img.shields.io/badge/Core%20cases-112-17676B?style=flat-square)](validation/core-v0.2/report.md)
 [![Windows alpha.2](https://img.shields.io/badge/Windows-alpha.2-8A4C16?style=flat-square)](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md)
 [![Code · Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-286891?style=flat-square)](LICENSE)
-[![Docs · CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-545C68?style=flat-square)](LICENSE-CC-BY-4.0.txt)
+[![Docs · CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-545C68?style=flat-square)](LICENSE-CC-BY-4.0)
 
 **如果商店关了，换一台电脑还能玩买过的游戏吗？**
 
@@ -80,7 +80,7 @@ Apache-2.0 按其条款提供著作权许可和贡献相关的专利许可。它
 - 白皮书源文件及其生成的出版格式；
 - 本仓库中的原创解释性文本，除非文件另有说明。
 
-完整许可证文本见 [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt)。
+完整许可证文本见 [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0)。
 
 CC BY 4.0 要求在适用时提供署名、许可证链接并说明修改。它不授予专利权或商标权，也不会开放游戏内容、第三方材料或下游游戏的源代码。
 

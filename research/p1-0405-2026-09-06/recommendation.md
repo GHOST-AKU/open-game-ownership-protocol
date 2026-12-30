@@ -2,7 +2,7 @@
 
 日期：2026-09-06。用户要求控制研究时间与计算资源；封面方向“待会说”，本次暂停封面工作。
 
-**本次已采用轻量的开放研究稿方案：代码 Apache-2.0，规范／白皮书等原创文档 CC BY 4.0，名称与 Logo 单独说明。** 不成立工作组、不引入 CLA 服务、不创建新的治理平台。生效范围见根目录 [README 许可说明](../../README.md#仓库许可)、`CONTRIBUTING.md` 与 `TRADEMARKS.md`；完整标准原文保存在 根目录的 [LICENSE](../../LICENSE) 和 [LICENSE-CC-BY-4.0.txt](../../LICENSE-CC-BY-4.0.txt)。
+**本次已采用轻量的开放研究稿方案：代码 Apache-2.0，规范／白皮书等原创文档 CC BY 4.0，名称与 Logo 单独说明。** 不成立工作组、不引入 CLA 服务、不创建新的治理平台。生效范围见根目录 [README 许可说明](../../README.md#仓库许可)、`CONTRIBUTING.md` 与 `TRADEMARKS.md`；完整标准原文保存在 根目录的 [LICENSE](../../LICENSE) 和 [LICENSE-CC-BY-4.0](../../LICENSE-CC-BY-4.0)。
 
 必须说清一个边界：**CC BY 4.0 开放规范文本，但不授予实现规范所需的专利权。** 若准备把 OGOP 作为供独立实现者正式采用的标准，或接收外部核心规范贡献，应在该节点明确专利承诺方案；不能把文档开放称为已经完成标准专利政策。[CC BY 4.0 §2(b)(2)](https://creativecommons.org/licenses/by/4.0/legalcode.en)
 
