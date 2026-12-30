@@ -3,12 +3,12 @@
 **简体中文** · [English](README.en.md)
 
 <p align="center">
-  <a href="brand/README.md"><img src="brand/motion/OGOP-Cycle.svg" width="360" alt="OGOP — Key Exchange · Hard Drop · Particle Orbit"></a>
+  <a href="brand/README.md"><img src="brand/motion/OGOP-Cycle.svg" width="360" height="270" alt="OGOP 动态标志 · 钥匙归位、方块落位与粒子环绕，24 秒连续循环"></a>
 </p>
 
 [![Core 0.2 draft](https://img.shields.io/badge/Core-0.2%20draft-31579A?style=flat-square)](specification/core.md)
 [![Naming 1.0](https://img.shields.io/badge/Naming-1.0-007963?style=flat-square)](specification/naming.md)
-[![Whitepaper v0.3](https://img.shields.io/badge/Whitepaper-v0.3-6855A6?style=flat-square)](whitepaper/README.md)
+[![Whitepaper · ZH / EN](https://img.shields.io/badge/Whitepaper-ZH%20%2F%20EN-6855A6?style=flat-square)](whitepaper/README.md)
 [![112 model cases](https://img.shields.io/badge/Core%20cases-112-17676B?style=flat-square)](validation/core-v0.2/report.md)
 [![Windows alpha.2](https://img.shields.io/badge/Windows-alpha.2-8A4C16?style=flat-square)](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md)
 [![Code · Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-286891?style=flat-square)](LICENSE)
@@ -28,7 +28,7 @@ OGOP 是面向买断制电子游戏的开放协议，由 Open Gaming Oasis（OGO
 
 | 目的 | 入口 |
 |---|---|
-| 理解玩家购买了什么 | [白皮书编辑稿](whitepaper/open-game-ownership-protocol-whitepaper.md) · [PDF、DOCX 和 TeX](whitepaper/README.md) |
+| 理解玩家购买了什么 | [中文白皮书](whitepaper/ogop-independent-game-ownership.pdf) · [English PDF](whitepaper/ogop-independent-game-ownership.en.pdf) · [综合研究报告](whitepaper/README.md) |
 | 试用 Windows 预发布版 | [下载 OGOP Blocks alpha.2](https://github.com/GHOST-AKU/open-game-ownership-protocol/releases/tag/ogop-blocks-v0.2.0-alpha.2) · [安装与校验](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md) |
 | 运行 0.2.0-dev 源码 | [本地 MVP](prototype/activation/README.md) · [手机钱包配对](tools/activation-wallet/SHOP.md#手机钱包购买与游戏激活)仅在源码中提供，alpha.2 未包含 |
 | 查看已验证的功能和待办 | [当前实施状态](implementation/current-status.md) · [MVP 范围](implementation/mvp.md) · [商业验收计划](implementation/commerce-marketplace-plan.md) |
@@ -40,7 +40,7 @@ OGOP 是面向买断制电子游戏的开放协议，由 Open Gaming Oasis（OGO
 
 - **协议与依据**　`specification/` 保存规范正文。[提案](proposals/core-next.md)、[研究](research/README.md)、[白皮书](whitepaper/README.md)和[模型验证](validation/core-v0.2/scope.md)分别记录候选规则、依据、解释和证据。
 - **参考实现**　从 [implementation/ 源码导读](implementation/code-reading-guide.md)进入 [prototype/ 合约](prototype/activation/README.md)、[native/ 授权内核](native/activation-core/README.md)和 [games/ 示例游戏](games/tetris/README.md)。
-- **工具与资产**　`tools/` 包含[商店与钱包桥](tools/activation-wallet/SHOP.md)、[出版和检查工具](RELEASING.md)。[brand/](brand/README.md) 保存标志及[动态演示](brand/motion/OGOP-Motion-Reel.mp4)。
+- **工具与资产**　`tools/` 包含[商店与钱包桥](tools/activation-wallet/SHOP.md)、[出版和检查工具](RELEASING.md)。[品牌资产](brand/README.md)包括[首页透明循环 SVG（24 秒）](brand/motion/OGOP-Cycle.svg)和[原版 MP4 合辑（15 秒）](brand/motion/OGOP-Motion-Reel.mp4)。
 
 ## 验证边界
 

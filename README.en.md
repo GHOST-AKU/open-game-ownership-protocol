@@ -3,12 +3,12 @@
 [简体中文](README.md) · **English**
 
 <p align="center">
-  <a href="brand/README.md#english"><img src="brand/motion/OGOP-Cycle.svg" width="360" alt="OGOP — Key Exchange · Hard Drop · Particle Orbit"></a>
+  <a href="brand/README.md#english"><img src="brand/motion/OGOP-Cycle.svg" width="360" height="270" alt="OGOP — Key Exchange, Hard Drop and Particle Orbit in a continuous 24-second loop"></a>
 </p>
 
 [![Core 0.2 draft](https://img.shields.io/badge/Core-0.2%20draft-31579A?style=flat-square)](specification/core.md#english)
 [![Naming 1.0](https://img.shields.io/badge/Naming-1.0-007963?style=flat-square)](specification/naming.md#english)
-[![Whitepaper v0.3](https://img.shields.io/badge/Whitepaper-v0.3-6855A6?style=flat-square)](whitepaper/README.md#english)
+[![Whitepaper · ZH / EN](https://img.shields.io/badge/Whitepaper-ZH%20%2F%20EN-6855A6?style=flat-square)](whitepaper/README.md#english)
 [![112 model cases](https://img.shields.io/badge/Core%20cases-112-17676B?style=flat-square)](validation/core-v0.2/report.md)
 [![Windows alpha.2](https://img.shields.io/badge/Windows-alpha.2-8A4C16?style=flat-square)](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md#english)
 [![Code · Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-286891?style=flat-square)](LICENSE)
@@ -28,7 +28,7 @@ Open Gaming Oasis (OGO) maintains OGOP, an open protocol for buy-to-own video ga
 
 | Goal | Entry point |
 |---|---|
-| Understand what a player buys | [Editorial draft](whitepaper/open-game-ownership-protocol-whitepaper.md) · [PDF, DOCX and TeX](whitepaper/README.md#english) |
+| Understand what a player buys | [English whitepaper](whitepaper/ogop-independent-game-ownership.en.pdf) · [中文 PDF](whitepaper/ogop-independent-game-ownership.pdf) · [Research report](whitepaper/README.md#english) |
 | Try the Windows prerelease | [Download OGOP Blocks alpha.2](https://github.com/GHOST-AKU/open-game-ownership-protocol/releases/tag/ogop-blocks-v0.2.0-alpha.2) · [Installation and checksums](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md) |
 | Run the 0.2.0-dev source | [Local MVP](prototype/activation/README.md) · [Mobile wallet pairing](tools/activation-wallet/SHOP.md#手机钱包购买与游戏激活) is available in source only and absent from alpha.2 |
 | Check progress and remaining work | [Current status](implementation/current-status.md#english) · [MVP scope](implementation/mvp.md) · [Commerce acceptance plan](implementation/commerce-marketplace-plan.md) |
@@ -40,7 +40,7 @@ The demo uses local test assets. After purchase, **use the wallet holding the li
 
 - **Protocol and evidence** — `specification/` contains the specifications. [Proposals](proposals/core-next.md), [research](research/README.md), the [whitepaper](whitepaper/README.md#english) and [model validation](validation/core-v0.2/scope.md) cover candidate rules, supporting research, explanations and evidence.
 - **Reference implementation** — Follow the [implementation/ code guide](implementation/code-reading-guide.md) to [prototype/ contracts](prototype/activation/README.md), the [native/ authorization core](native/activation-core/README.md) and the [games/ example](games/tetris/README.md).
-- **Tools and assets** — `tools/` includes the [shop and wallet bridge](tools/activation-wallet/SHOP.md) and [publishing and checking tools](RELEASING.md#english). [brand/](brand/README.md#english) contains logos and a [motion reel](brand/motion/OGOP-Motion-Reel.mp4).
+- **Tools and assets** — `tools/` includes the [shop and wallet bridge](tools/activation-wallet/SHOP.md) and [publishing and checking tools](RELEASING.md#english). [Brand assets](brand/README.md#english) include the [transparent 24-second README loop](brand/motion/OGOP-Cycle.svg) and the [original 15-second MP4 reel](brand/motion/OGOP-Motion-Reel.mp4).
 
 ## Validation Boundaries
 

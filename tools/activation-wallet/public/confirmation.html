@@ -18,33 +18,34 @@
   </header>
   <main>
     <div id="activation" class="verification-grid">
-      <div class="intro">
-        <h1>设备验证<span class="title-dot">.</span></h1>
-        <p class="lead">OGOP Blocks / Windows</p>
-        <p>用购买时的钱包为这台电脑授权。最后一步由桌面游戏完成核验。</p>
-        <ol class="progress" aria-label="验证进度">
+      <header class="intro">
+        <h1>OGOP Blocks<span class="title-dot">.</span></h1>
+
+
+        <ol class="progress" id="wizard-progress" aria-label="验证进度">
           <li id="step-wallet"><span>01</span>连接钱包</li>
           <li id="step-license"><span>02</span>选择许可</li>
           <li id="step-sign"><span>03</span>签署设备授权</li>
           <li id="step-game"><span>04</span>游戏核验</li>
         </ol>
-        <details class="mobile-guide">
-          <summary>使用手机签署设备授权</summary>
-          <p>将电脑上的会话地址粘贴到自己的配对终端。在 MetaMask 或 Rabby 的内置浏览器打开新链接，连接购买时的账户，再选择许可。</p>
-          <label id="pair-label" hidden>电脑会话地址（仅供自己的配对终端使用）<input id="pair-link" readonly></label>
-          <p>钱包网络 RPC <code id="wallet-rpc"></code></p>
-        </details>
-      </div>
+      </header>
       <section class="workflow" aria-labelledby="phase">
         <div class="phase-head"><h2 id="phase">正在获取游戏请求</h2><span class="block-motif" aria-hidden="true"></span></div>
         <p id="status" role="status" aria-live="polite">正在连接本地钱包服务…</p>
+        <div class="split" id="identity" hidden><code id="active-owner"></code><button class="text-button" id="change-account">更换钱包</button></div>
         <div class="stage" id="wallet-stage">
           <label for="wallet">浏览器钱包</label>
           <div class="wallet-controls">
             <select id="wallet" disabled><option value="">正在寻找钱包…</option></select>
             <button id="connect" type="button" disabled>连接钱包</button>
           </div>
-          <p class="account" id="account">尚未连接</p>
+          <details class="mobile-guide">
+          <summary>使用手机签署设备授权</summary>
+          <p>将电脑上的会话地址粘贴到自己的配对终端。在 MetaMask 或 Rabby 的内置浏览器打开新链接，连接购买时的账户，再选择许可。</p>
+          <label id="pair-label" hidden>电脑会话地址（仅供自己的配对终端使用）<input id="pair-link" readonly></label>
+          <p>钱包网络 RPC <code id="wallet-rpc"></code></p>
+        </details>
+      <p class="account" id="account">尚未连接</p>
         </div>
         <div class="stage" id="license-stage" hidden>
           <div class="split"><label for="licenses">用于激活的许可</label><button class="text-button" id="refresh">刷新许可与余额</button></div>
@@ -65,12 +66,15 @@
           <button class="full" id="authorize" disabled>签署设备授权并登记</button>
           <p id="sign-notice" class="hint" hidden></p>
         </div>
+        <div id="outcome" hidden><strong id="outcome-title"></strong><p id="outcome-text"></p></div>
         <button class="text-button" id="cancel" hidden>取消本次激活</button>
       </section>
     </div>
-    <details class="drawer" id="tools">
-      <summary>交易与管理</summary>
+    <section class="drawer" id="tools">
+      <a href="#activation">← 返回设备验证</a>
+      <h2>交易与管理</h2>
       <p>以下操作与日常激活分开进行。仅用于本地开发链，测试资产没有现实价值。每笔交易均需在钱包中确认。</p>
+      <a id="trade-connect" href="#activation">连接钱包后操作 →</a>
       <p class="notice" id="trade-notice" hidden></p>
       <div class="tools-grid">
         <section>
@@ -106,13 +110,13 @@
           <button id="stop">发行方停止新销售</button>
         </details>
       </div>
-    </details>
-    <details class="drawer" id="records">
-      <summary>操作记录与链上数据</summary>
+    </section>
+    <section class="drawer" id="records">
+      <a href="#activation">← 返回设备验证</a>
+      <h2>操作记录与链上数据</h2>
       <h3>最近操作</h3><pre id="history">暂无操作</pre>
       <h3>当前钱包的链上数据</h3><pre id="state">连接钱包后读取</pre>
-    </details>
+    </section>
   </main>
-  <footer><b>OGOP / VERIFY</b><p>本地开发链 · 测试资产没有现实价值。运行资格由桌面游戏核验。</p></footer>
 </body>
 </html>

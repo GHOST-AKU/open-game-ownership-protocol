@@ -66,7 +66,7 @@ async function page({licenses = [{token_id: '17'}], wallet = true, type = 'conne
     };
     await vm.runInNewContext('(async () => {' + source + '\n})()', sandbox);
     await new Promise(resolve => setImmediate(resolve));
-    return {nodes, events, requests, actions, click: id => nodes[id].handlers.click(),
+    return {location: sandbox.location, nodes, events, requests, actions, click: id => nodes[id].handlers.click(),
         discover: () => timers.get(500)(),
         update: async request => {session.request = {id: 'a', ...request}; await timers.get(750)();}};
 }
@@ -77,6 +77,8 @@ test('selecting a license and registering a grant still requires explicit game c
     assert.equal(n.authorize.disabled, true);
     await p.click('connect');
     assert.equal(n.choose.disabled, false);
+    assert.equal(n['wallet-stage'].hidden, true);
+    assert.equal(n['license-stage'].hidden, false);
     await p.click('choose');
     assert.equal(p.requests[0].token_id, '17');
     assert.equal(n.choose.disabled, true);
@@ -85,6 +87,8 @@ test('selecting a license and registering a grant still requires explicit game c
     assert.equal(n['grant-device'].textContent, grant.device_key.public_key);
     assert.match(n['grant-license'].textContent, /#17/);
     assert.equal(n.authorize.disabled, false);
+    assert.equal(n['license-stage'].hidden, true);
+    assert.equal(n['sign-stage'].hidden, false);
     await Promise.all([p.click('authorize'), p.click('authorize')]);
     assert.equal(p.actions.filter(m => m === 'eth_sendTransaction').length, 1);
     assert.equal(p.requests.at(-1).type, 'registered');
@@ -125,7 +129,7 @@ test('account changes remove old licenses and stop the previous signing flow', a
 test('editing a loaded resale order disables payment until reloaded', async () => {
     const p = await page({type: 'commerce'});
     await p.click('connect');
-    assert.equal(p.nodes.tools.open, true);
+    assert.equal(p.location.hash, '#tools');
     p.nodes.bundle.value = JSON.stringify({kind:'resale', order:{tokenId:'19', price:'80'}, signature:'s'});
     await p.click('load');
     assert.equal(p.nodes.buy.disabled, false);

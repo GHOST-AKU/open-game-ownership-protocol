@@ -13,7 +13,7 @@ try {
     else token = sessionStorage.getItem('ogop.activation.session') ?? '';
 } catch { /* A fresh link also works when wallet storage is unavailable. */ }
 // Remove that token from the visible address once this page has read it.
-history.replaceState(null, '', location.pathname);
+if (!['#tools','#records','#activation'].includes(location.hash)) history.replaceState(null, '', location.pathname);
 // Track whether the wallet context changed while an asynchronous prompt was open.
 // Keep the current native request, selected wallet, account, prepared trade, and busy state.
 let current, provider, account, prepared, busy = false, requestGeneration = 0;
@@ -61,17 +61,29 @@ function render() {
         else item.removeAttribute('aria-current');
         if (name !== 'game') $(name + '-stage').className = index === step ? 'stage active' : 'stage';
     });
-    $('wallet-stage').hidden = finished;
+    const wrongOwner = signing && ready && current.grant.owner !== account;
+    const waiting = type === 'waiting';
+    $('wallet-stage').hidden = finished || waiting || (ready && !wrongOwner);
+    $('identity').hidden = !ready || finished || waiting;
+    $('active-owner').textContent = account ?? '';
+    $('change-account').hidden = boundRequest || signing;
+    $('change-account').disabled = busy;
+    $('trade-connect').hidden = ready || finished;
+    $('outcome').hidden = !finished && !waiting;
+    $('outcome-title').textContent = type === 'complete' ? '✓' : waiting ? '…' : '—';
+    $('outcome-text').textContent = type === 'complete' ? 'OGOP Blocks / Windows' :
+        waiting ? (registered ? '04 / 04' : '03 / 04') : '';
+    $('wizard-progress').hidden = type === 'commerce';
     $('connect').disabled = busy || finished || !providers.size || (boundRequest && ready);
     $('wallet').disabled = $('connect').disabled;
     $('connect').textContent = connecting ? '连接中…' : ready ? (boundRequest ? '已连接' : '重新连接') : '连接钱包';
-    $('license-stage').hidden = !ready || finished || signing;
+    $('license-stage').hidden = !ready || !choosing;
     $('licenses').disabled = busy || !choosing || !hasLicense;
     $('refresh').disabled = busy || !ready || finished;
     $('choose').hidden = !choosing;
     $('choose').disabled = busy || !choosing || !hasLicense || !ready;
     $('no-licenses').hidden = hasLicense;
-    $('sign-stage').hidden = !signing;
+    $('sign-stage').hidden = !signing || !ready || wrongOwner;
     $('authorize').disabled = busy || !signing || !ready || current.grant.owner !== account;
     $('cancel').hidden = !['connect', 'sign', 'waiting'].includes(type);
     const offer = prepared?.quote ?? prepared?.order;
@@ -112,7 +124,7 @@ function showRequest(next) {
         $('grant-device').textContent = g.device_key.public_key;
         $('grant').textContent = JSON.stringify(g, null, 2);
     }
-    if (next.type === 'commerce') $('tools').open = true;
+    if (next.type === 'sign' || next.type === 'complete') location.hash = '#activation';
     render();
     note(guide());
 }
@@ -128,6 +140,12 @@ function clearAccount() {
     $('state').textContent = '连接钱包后读取';
 }
 
+$('change-account').addEventListener('click', () => {
+    if (busy || boundRequest) return;
+    clearAccount();
+    render();
+    note(guide());
+});
 $('bundle').addEventListener('input', () => {
     prepared = null;
     render();
@@ -429,6 +447,7 @@ on('connect', async () => {
         $('recipient').value = account;
         $('buyer').value = deployment.player_b ?? '';
         await state();
+        if (current.type === 'commerce') location.hash = '#tools';
         note(guide());
     }
     // Always release UI busy state after a success or a rejected wallet prompt.

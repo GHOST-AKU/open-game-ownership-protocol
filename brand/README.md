@@ -6,7 +6,9 @@
 
 ### 动态标志
 
-[首页轮播 SVG](motion/OGOP-Cycle.svg) 依次播放下列三套动效，每套 6 秒。开启减少动态效果时保留静态标志。
+[首页透明 SVG](motion/OGOP-Cycle.svg) 每 24 秒循环一次。钥匙归位后，完整标志拆成方块，重新落位，再散成 512 个环绕的粒子。粒子聚回字形后，钥匙退出，接回开场。
+
+首页沿用 [15 秒原版合辑](motion/OGOP-Motion-Reel.mp4)的六段编排，三次完整标志各多停留 1.4 秒，粒子多用 4.8 秒环绕一周。启用“减少动态效果”时显示静态全标。在仓库根目录运行 `python tools/build_motion_cycle.py` 可用下列三份独立 SVG 重新生成首页动画。
 
 OGOP 正式采用以下三套动效。它们共用[彩色 SVG](ogop-cover-logo.svg) 的字形、配色和透明镂空，定格时均显示完整的 OGOP 标志与英文全称。
 
@@ -86,7 +88,9 @@ OGOP 正式采用以下三套动效。它们共用[彩色 SVG](ogop-cover-logo.s
 
 ## English
 
-The [README cycle](motion/OGOP-Cycle.svg) plays the three identities below for six seconds each. Reduced motion keeps a static logo.
+The [transparent README animation](motion/OGOP-Cycle.svg) loops every 24 seconds. The key locks into place, the logo breaks into strips and drops back together, then dissolves into 512 orbiting particles. As they reassemble, the key slides out to meet the opening frame.
+
+The loop follows the six cuts of the [original 15-second reel](motion/OGOP-Motion-Reel.mp4). Each of the three full logo holds lasts 1.4 seconds longer, and the particles take an extra 4.8 seconds to complete a revolution. Reduced motion shows the static logo. Run `python tools/build_motion_cycle.py` from the repository root to rebuild the loop from the three standalone SVGs below.
 
 ### Motion identities
 

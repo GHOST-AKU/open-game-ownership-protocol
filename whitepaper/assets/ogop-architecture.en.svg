@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="216" viewBox="0 0 800 216" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">OGOP registration and local verification</title>
+  <desc id="arch-desc">The issuer registers a license. The holder signs grants, revocations, and transfers. The device obtains evidence from the registry, checks the terms, derives a credential, and verifies launches.</desc>
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="black"/>
+    </marker>
+  </defs>
+  <g fill="white" stroke="black" stroke-width="1.5">
+    <rect x="2" y="12" width="134" height="64"/>
+    <rect x="2" y="140" width="134" height="64"/>
+    <rect x="276" y="12" width="178" height="192"/>
+    <rect x="584" y="12" width="214" height="80"/>
+    <rect x="584" y="140" width="214" height="64"/>
+    <path d="M136 44H275" marker-end="url(#tip)"/>
+    <path d="M136 172H275" marker-end="url(#tip)"/>
+    <path d="M454 52H583" marker-end="url(#tip)"/>
+    <path d="M691 92V139" marker-end="url(#tip)"/>
+  </g>
+  <g fill="black" text-anchor="middle" font-family="Source Sans 3,Arial,sans-serif" font-size="17">
+    <text x="69" y="51">Issuer</text>
+    <text x="69" y="179">Holder</text>
+    <text x="365" y="63">Public registry</text>
+    <text x="691" y="43">Local verifier</text>
+    <text x="691" y="166">Launch</text>
+    <g font-size="12">
+      <text x="205" y="34">License + terms hash</text>
+      <text x="205" y="162">Grant, revoke, transfer</text>
+      <text x="365" y="100">Order transactions</text>
+      <text x="365" y="129">Update holder</text>
+      <text x="365" y="158">Register devices</text>
+      <text x="519" y="42">Finalized proof</text>
+      <text x="691" y="72">Check terms and records</text>
+      <text x="738" y="121">Credential</text>
+      <text x="691" y="191">Check expiry and signature</text>
+    </g>
+  </g>
+</svg>

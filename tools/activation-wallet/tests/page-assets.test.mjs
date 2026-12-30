@@ -22,14 +22,26 @@ for (const [name, moduleName] of [['shop.html','shop-page.mjs'], ['confirmation.
         }
 
         const controls = [{}], status = {}, links = [];
+        const node = () => ({
+            append() {}, replaceChildren(button) { this.firstElementChild = button; },
+            setAttribute() {}, addEventListener(event, fn) { this[event] = fn; }
+        });
+        const steps = name === 'shop.html' ? 3 : 4;
+        const rail = {children: Array.from({length: steps}, node)};
+        const elements = {status, wallet: {options: [{}]}, 'checkout-rail': rail, 'wizard-progress': rail};
         const document = {
             body: {classList: {contains: c => c === 'store' && name === 'shop.html'}},
             querySelectorAll: s => s.startsWith('button') ? controls : [],
-            getElementById: id => id === 'status' ? status : {options: [{}]},
-            createElement: () => ({}),
+            getElementById: id => elements[id] ??= node(),
+            createElement: node,
             querySelector: () => ({append: link => links.push(link)})
         };
         vm.runInNewContext(await readFile(new URL('./preview.js',file),'utf8'), {document});
+        const last = name === 'shop.html' ? 'payment' : 'outcome';
+        assert.equal(elements[last].hidden, true);
+        rail.children.at(-1).firstElementChild.click();
+        assert.equal(elements[last].hidden, false);
+        assert.equal(elements[name === 'shop.html' ? 'wallet-section' : 'wallet-stage'].hidden, true);
         assert.equal(controls[0].disabled, true);
         assert.match(status.textContent, /只读预览/);
         assert.equal(links[0].href, name === 'shop.html' ? './confirmation.html' : './shop.html');

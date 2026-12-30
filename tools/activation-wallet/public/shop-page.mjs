@@ -19,10 +19,27 @@ function recall(key) {
 }
 const session = /^[a-f0-9]{64}$/i.test(fragment) ? fragment : recall('ogop.shop.session') || '';
 if (session) remember('ogop.shop.session', session);
-history.replaceState(null, '', location.pathname); // Keep the session token out of the visible address.
+if (!['overview', 'library', 'checkout', 'how-to-play'].includes(fragment)) history.replaceState(null, '', location.pathname); // Keep the session token out of the visible address.
 const providers = new Map();
 let provider, account, deployment, catalog, busy = false, connecting = false, generation = 0;
-let pending = null, walletRpc, lastAction;
+let pending = null, walletRpc, lastAction, purchase;
+let manageFunds = false, libraryIntent = false;
+$('library-login').addEventListener('click', () => { libraryIntent = true; render(); });
+window.addEventListener('hashchange', () => {
+    if (location.hash !== '#checkout' && libraryIntent) { libraryIntent = false; render(); }
+});
+$('switch-wallet').addEventListener('click', () => {
+    if (!busy) invalidate();
+});
+$('manage-funds').addEventListener('click', () => {
+    $('order-funds').open = false;
+    manageFunds = true;
+    render();
+});
+$('resume').addEventListener('click', () => {
+    manageFunds = false;
+    render();
+});
 const localPairing = location.hostname === '127.0.0.1';
 $('pair-link').hidden = $('pair-label').hidden = !localPairing;
 if (localPairing && session) $('pair-link').value = location.origin + '/shop#' + session;
@@ -46,11 +63,6 @@ function renderNotices() {
         || lastAction === 'refresh' || lastAction === 'play';
     $('library-notice').hidden = !showInLibrary;
     $('library-notice').textContent = showInLibrary ? message : '';
-    const checkoutNotice = ['buy', 'quote', 'faucet', 'watch-asset'].includes(lastAction);
-    $('payment-notice').hidden = !checkoutNotice;
-    $('payment-notice').textContent = checkoutNotice ? message : '';
-    $('paid-link').hidden = !checkoutNotice || (!pending && currentNotice.key !== 'confirmed');
-    $('paid-link').textContent = t(pending ? 'checkReceipt' : 'viewLibrary');
     $('activity').replaceChildren();
     for (const record of activity) {
         const item = document.createElement('li');
@@ -141,9 +153,31 @@ function render() {
     const licenses = state?.licenses ?? [];
     const ownsPurchase = licenses.some(license => !license.fixture);
     const needsFunds = !state || BigInt(state.balance) < 100n || BigInt(state.gas_balance) === 0n;
-    const step = !state ? 'wallet-section' : needsFunds && !pending ? 'funding' : 'payment';
-    for (const id of ['wallet-section', 'funding', 'payment'])
-        $(id).className = id === step ? 'stage active' : 'stage';
+    $('summary').hidden = $('checkout-rail').hidden = libraryIntent;
+    $('access-intro').hidden = !libraryIntent;
+    const step = !state ? 0 : (needsFunds || manageFunds) && !pending ? 1 : 2;
+    ['wallet-section', 'funding', 'payment'].forEach((id, index) => {
+        $(id).className = index === step ? 'stage active' : 'stage';
+        $(id).hidden = index !== step;
+        const label = $(['rail-wallet','rail-funds','rail-pay'][index]);
+        label.className = index === step ? 'current' : index < step ? 'done' : '';
+        label.ariaCurrent = index === step ? 'step' : 'false';
+    });
+    $('order-user').hidden = $('order-funds').hidden = !state;
+    $('order-address').textContent = account ?? '';
+    $('order-balance').textContent = state ? state.balance + ' DEV' : '';
+    $('switch-wallet').disabled = $('manage-funds').disabled = $('resume').disabled = busy;
+    $('manage-funds').hidden = step !== 2 || Boolean(pending);
+    $('resume').hidden = step !== 1 || needsFunds;
+    $('library-login').hidden = Boolean(state);
+    $('another').hidden = !state || Boolean(pending) || !catalog.minting_open;
+    $('receipt').hidden = !purchase || !licenses.some(l => l.token_id === purchase.token_id);
+    $('receipt-token').textContent = purchase ? 'OGOP Blocks / #' + purchase.token_id + ' · 100 DEV' : '';
+    $('receipt-hash').textContent = purchase?.hash ?? '';
+    $('launch').hidden = !licenses.length;
+    $('refresh').hidden = !state;
+    $('library-owner').textContent = account ?? '';
+    $('buy-first').hidden = !state || licenses.length > 0 || Boolean(pending) || !catalog.minting_open;
     $('funds').hidden = $('asset-options').hidden = !state;
     $('next-link').hidden = !pending && !licenses.length;
     $('next-link').textContent = t(pending ? 'checkReceipt' : 'viewLibrary');
@@ -163,9 +197,9 @@ function render() {
     $('quote').disabled = $('buy').disabled;
     $('buy').disabled ||= needsFunds;
     const lowBalance = state && !pending && catalog.minting_open && needsFunds;
-    $('purchase-hint').textContent = t(lowBalance
-        ? state.faucet_complete ? 'fundsSpent' : BigInt(state.balance) < 100n ? 'INSUFFICIENT_DEV' : 'INSUFFICIENT_GAS'
-        : 'purchaseHint');
+    $('purchase-hint').textContent = lowBalance ? t(
+        state.faucet_complete ? 'fundsSpent' : BigInt(state.balance) < 100n ? 'INSUFFICIENT_DEV' : 'INSUFFICIENT_GAS'
+        ) : '';
     $('save-terms').disabled = !catalog;
     $('buy').textContent = t(pending ? 'buyPending' : lowBalance ? 'fundsNeeded' :
         !account || !catalog ? 'buyDisconnected' : !catalog.minting_open ? 'buyClosed' :
@@ -177,7 +211,7 @@ function render() {
     $('gas').textContent = state ? `${(Number(BigInt(state.gas_balance)) / 1e18).toFixed(6)} ETH` : '— ETH';
     $('collection-heading').textContent = t('collectionHeading', {count: licenses.length});
     $('empty').hidden = licenses.length > 0;
-    $('empty').textContent = t(account ? 'emptyConnected' : 'emptyDisconnected');
+    $('empty').textContent = t(pending ? 'pendingNotice' : account && !catalog.minting_open ? 'SALES_CLOSED' : account ? 'emptyConnected' : 'emptyDisconnected');
     $('licenses').replaceChildren();
     for (const license of licenses) {
         const row = document.createElement('li');
@@ -204,7 +238,7 @@ function render() {
 function invalidate() {
     generation++;
     if (connecting) return; // Account permission/network setup normally emits initial events.
-    account = null; pending = null; lastAction = undefined;
+    account = null; pending = null; lastAction = undefined; purchase = null; manageFunds = false;
     if (catalog) catalog.wallet = null;
     render(); note('CONTEXT_CHANGED');
 }
@@ -253,7 +287,9 @@ async function sync() {
         await context(current);
         if (receipt?.status === '0x0') { rememberPending(null); note('revertedPrevious'); }
         else if (receipt?.status === '0x1' && next.wallet.licenses.some(item => item.token_id === pending.token_id)) {
+            purchase = pending;
             const hash = pending.hash; rememberPending(null);
+            location.hash = '#library';
             note('confirmed', {count: next.wallet.licenses.length}, hash);
         }
     }
@@ -315,6 +351,7 @@ action('connect', async () => {
         generation++; await context(); loadPending();
         const hadPending = Boolean(pending);
         await sync();
+        if (libraryIntent) { location.hash = '#library'; libraryIntent = false; }
         if (pending) note('pendingNotice');
         else if (!hadPending) {
             const {licenses, balance, gas_balance} = catalog.wallet;
@@ -391,6 +428,7 @@ action('buy', async () => {
     const current = await context();
     await sync();
     if (pending) throw failure('PURCHASE_PENDING');
+    purchase = null;
     if (BigInt(catalog.wallet.balance) < 100n) throw failure('INSUFFICIENT_DEV');
     if (BigInt(catalog.wallet.gas_balance) === 0n) throw failure('INSUFFICIENT_GAS');
     const prepared = await api('shop/quote', {owner: current.account});
