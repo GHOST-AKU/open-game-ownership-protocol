@@ -12,7 +12,7 @@
 [![112 model cases](https://img.shields.io/badge/Core%20cases-112-17676B?style=flat-square)](validation/core-v0.2/report.md)
 [![Windows alpha.2](https://img.shields.io/badge/Windows-alpha.2-8A4C16?style=flat-square)](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md#english)
 [![Code · Apache-2.0](https://img.shields.io/badge/Code-Apache--2.0-286891?style=flat-square)](LICENSE)
-[![Docs · CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-545C68?style=flat-square)](LICENSE-CC-BY-4.0.txt)
+[![Docs · CC BY 4.0](https://img.shields.io/badge/Docs-CC%20BY%204.0-545C68?style=flat-square)](LICENSE-CC-BY-4.0)
 
 **If the store closes, can you still play a game you bought on a new computer?**
 
@@ -83,7 +83,7 @@ Attribution 4.0 International license (CC BY 4.0):
 - the whitepaper source and its generated publication formats;
 - original explanatory text in this repository unless a file says otherwise.
 
-The complete license text is in [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt).
+The complete license text is in [`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0).
 
 CC BY 4.0 requires attribution, a link to the license, and an indication of
 changes where applicable. It does not grant patent or trademark rights and does
