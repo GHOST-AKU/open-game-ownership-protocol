@@ -118,7 +118,7 @@ async function page({balance = 900, pending = false, mintingOpen = true, locale,
     elements.get('wallet').value = 'test-wallet';
     const click = id => elements.get(id).handlers.click();
     if (hasWallet && !requestError) await click('connect');
-    return {elements, state, storage, key, receipts, requests, walletRequests, click, document, preferences, localized,
+    return {location: sandbox.location, elements, state, storage, key, receipts, requests, walletRequests, click, document, preferences, localized,
         finishDiscovery: () => discoveryTimers.forEach(callback => callback())};
 }
 
@@ -322,19 +322,52 @@ test('a new account can fund, buy and launch without skipping desktop verificati
     const el = id => p.elements.get(id);
     assert.equal(el('buy').disabled, true);
     assert.equal(el('faucet').disabled, false);
+    assert.equal(el('wallet-section').hidden, true);
+    assert.equal(el('funding').hidden, false);
+    assert.equal(el('payment').hidden, true);
     assert.equal(el('play').disabled, true);
     await p.click('faucet');
+    assert.equal(el('funding').hidden, true);
+    assert.equal(el('payment').hidden, false);
     assert.equal(el('balance').textContent, '1000 DEV');
     assert.equal(el('faucet').disabled, true);
     assert.equal(el('buy').disabled, false);
     assert.equal(el('payment').className, 'stage active');
     await p.click('buy');
     assert.equal(el('balance').textContent, '900 DEV');
-    assert.equal(el('paid-link').hidden, false);
-    assert.match(el('payment-notice').textContent, /购买已确认/);
+    assert.equal(p.location.hash, '#library');
+    assert.equal(el('receipt').hidden, false);
+    assert.match(el('receipt-token').textContent, /#3/);
+    assert.match(el('receipt-hash').textContent, /^0x/);
+    assert.match(el('library-notice').textContent, /购买已确认/);
     assert.equal(el('play').disabled, false);
     await p.click('play');
     assert.equal(p.requests.filter(r => r.route === '/v1/shop/launch').length, 1);
     assert.match(el('library-notice').textContent, /同一钱包/);
     assert.ok(!p.walletRequests.some(r => r.method === 'eth_signTypedData_v4'));
+});
+
+test('library access never asks for an order and returns to the library after connection', async () => {
+    const p = await page();
+    await p.click('switch-wallet');
+    assert.equal(p.elements.get('library-login').hidden, false);
+    await p.click('library-login');
+    assert.equal(p.elements.get('summary').hidden, true);
+    assert.equal(p.elements.get('checkout-rail').hidden, true);
+    await p.click('connect');
+    assert.equal(p.location.hash, '#library');
+    assert.equal(p.elements.get('launch').hidden, false);
+    assert.equal(p.requests.filter(r => r.route.endsWith('/quote')).length, 0);
+    assert.equal(p.walletRequests.filter(r => r.method === 'eth_sendTransaction').length, 0);
+});
+
+test('funded wallets can inspect funding without signing or starting an order', async () => {
+    const p = await page();
+    const calls = p.walletRequests.length;
+    await p.click('manage-funds');
+    assert.equal(p.elements.get('funding').hidden, false);
+    assert.equal(p.elements.get('payment').hidden, true);
+    await p.click('resume');
+    assert.equal(p.elements.get('payment').hidden, false);
+    assert.equal(p.walletRequests.length, calls);
 });
