@@ -28,6 +28,7 @@ OGOP 是面向买断制电子游戏的开放协议，由 Open Gaming Oasis（OGO
 
 | 目的 | 入口 |
 |---|---|
+| 了解 OGOP | [官方网站](https://ghost-aku.github.io/ogop-site/) · [网站源码](https://github.com/GHOST-AKU/ogop-site) |
 | 理解玩家购买了什么 | [中文白皮书](whitepaper/ogop-independent-game-ownership.pdf) · [English PDF](whitepaper/ogop-independent-game-ownership.en.pdf) · [综合研究报告](whitepaper/README.md) |
 | 试用 Windows 预发布版 | [下载 OGOP Blocks alpha.2](https://github.com/GHOST-AKU/open-game-ownership-protocol/releases/tag/ogop-blocks-v0.2.0-alpha.2) · [安装与校验](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md) |
 | 运行 0.2.0-dev 源码 | [本地 MVP](prototype/activation/README.md) · [手机钱包配对](tools/activation-wallet/SHOP.md#手机钱包购买与游戏激活)仅在源码中提供，alpha.2 未包含 |
