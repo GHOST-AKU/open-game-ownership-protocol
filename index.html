@@ -6,6 +6,13 @@
   <title>OGOP — Open Game Ownership Protocol</title>
   <meta name="description" content="让玩家在数字时代真正拥有游戏。了解 OGOP 开放游戏所有权协议。">
   <style>
+    @font-face {
+      font-family: "OGOP Source Han Sans";
+      src: url("assets/fonts/SourceHanSansCN-site.woff") format("woff");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
     :root {
       color-scheme: dark;
       background: #000;
@@ -14,6 +21,9 @@
       -webkit-text-size-adjust: 100%;
     }
     * { box-sizing: border-box }
+    [lang="zh"], #language {
+      font-family: "OGOP Source Han Sans", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    }
     html:lang(zh) [lang="en"], html:lang(en) [lang="zh"] { display: none }
     ::selection { background: #fff; color: #000 }
     a:hover, button:hover, :focus-visible, .selected {
