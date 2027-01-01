@@ -1,6 +1,6 @@
-# OGOP Core v0.2 语义模型验证说明
+# OGOP Core v0.1 语义模型验证说明
 
-此目录验证 [Core v0.2](../../specification/core.md) 的 P0 信任／状态模型。它不是完整 Protocol Conformance Suite，也不是 SDK、合约、启动器或网络服务。
+此目录验证 [Core v0.1](../../specification/core.md) 的 P0 信任／状态模型。它不是完整 Protocol Conformance Suite，也不是 SDK、合约、启动器或网络服务。
 
 当前集合含 112 个显式预期案例：保留原 107 个案例，并增加 5 个管理操作与迁移目标边界案例；35 个预期接受，77 个预期拒绝。
 

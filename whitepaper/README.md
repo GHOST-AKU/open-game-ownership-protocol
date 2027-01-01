@@ -1,4 +1,4 @@
-# OGOP 白皮书 / Whitepaper
+# OGOP v0.1 白皮书 / Whitepaper
 
 [中文](#中文) | [English](#english)
 

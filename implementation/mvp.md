@@ -1,6 +1,6 @@
 # OGOP by OGO 验证型 MVP 范围
 
-日期：2026-09-14。状态：已批准的实施范围，尚未完成运行验收。依据：DEC-0028／0029、[Commerce](../specification/commerce.md)、[Marketplace](../specification/marketplace.md)、[Naming 1.0](../specification/naming.md)。
+日期：2026-09-14。状态：已批准的实施范围，尚未完成运行验收。依据：DEC-0028／0029、[Commerce](../specification/commerce.md)、[Marketplace](../specification/marketplace.md)、[Naming v0.1](../specification/naming.md)。
 
 实施进度、运行包与验证记录见[当前实施状态](current-status.md)。
 

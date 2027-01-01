@@ -4,11 +4,11 @@
 
 ## 中文
 
-文档 ID：`OGOP-PROFILE-MARKETPLACE-0001`。版本：`0.1-draft.4`。日期：2026-09-15。
+文档 ID：`OGOP-PROFILE-MARKETPLACE-0001`。版本：`v0.1`。日期：2027-01-01。
 
-状态：二级市场设计草案；结算最低保护、三类转移和赠与方向已确认，精确接口仍待实现，尚无生产合约或支付集成结果。本文件复用 [Commerce Adapter Specification](commerce.md) 的订单、对账、收费与首购历史规则。
+范围：二级交易、结算保护和赠与。支付接口与合约仍待实现。本文件复用 [Commerce Adapter Specification](commerce.md) 的订单、对账、收费与首购历史规则。
 
-本版为编辑修订：保留前版条款，增加分节、解释性核验表和未决索引。未增加字段、权限、收费参数或兼容等级。[文档地图](../DOCUMENTATION_MAP.md)说明文书关系；名称与兼容性声明见 [Naming 1.0](naming.md)。
+版本与兼容性声明见 [Naming v0.1](naming.md)。
 
 ### 1. 目标与兼容范围
 
@@ -16,7 +16,7 @@ Secondary Settlement Protection 保障约定资金与 License 交付正确对应
 
 经营二级交易并声明 `OGOP Compatible` 的市场须至少满足结算保护，公开所用 Core、ChainProfile、Marketplace Profile 版本、支持的支付资产／渠道及可复核证据。允许自行声明并接受市场监督，不以 OGO 上线审批为前提；声明限于实际验证的部署和流程，单一已支持渠道也可作限定声明。游戏和钱包按自己的角色声明兼容，无需成为支付处理商。声明格式、公开测试和不符合项复核工具由规范及开源实现逐步完善。
 
-Core 不接入支付处理服务或一般售后冻结接口。参考部署需要可组合执行、结果可验证的转移路径；收费组合在外层执行，有限赠与回收的权限和运行关系仍在[后续 Core 提案](../proposals/core-next.md)中讨论。仅支持 Core v0.2 的实现不能据此声称已执行首购条件、强制分成或赠与期限制。
+Core 不接入支付处理服务或一般售后冻结接口。参考部署需要可组合执行、结果可验证的转移路径；收费组合在外层执行，有限赠与回收的权限和运行关系仍在[后续 Core 提案](../proposals/core-next.md)中讨论。仅支持 Core v0.1 的实现不能据此声称已执行首购条件、强制分成或赠与期限制。
 
 ### 2. 最低结算保证
 
@@ -26,7 +26,7 @@ Core 不接入支付处理服务或一般售后冻结接口。参考部署需要
 4. 每一笔资金移动和最终转移有可复核依据。未知结果保持可见，市场标签不能替代实际事实。后台重试、故障和停止服务后的退出／补偿路径须可测试。
 5. 最终结算后，原卖家没有该笔交易的普通退款、撤销或回收权。支付争议按资金与合同轨道处理；市场和发行方没有据此冻结、销毁或强制追回买家及下游 License 的权限。
 
-保证是基于明确假设的交割安全与失败处理责任。非原子模式还依赖资金保障方履约和系统可用性，须披露信用、托管、停机和破产风险；单纯承诺“客服会处理”不满足本草案。无保护的“先向陌生卖家付款，再等其手动转 NFT”可以是私人安排，但不属于兼容市场结算流程。
+保证是基于明确假设的交割安全与失败处理责任。非原子模式还依赖资金保障方履约和系统可用性，须披露信用、托管、停机和破产风险；单纯承诺“客服会处理”不满足本规范。无保护的“先向陌生卖家付款，再等其手动转 NFT”可以是私人安排，但不属于兼容市场结算流程。
 
 ### 3. 最小状态模型
 
@@ -108,7 +108,7 @@ SETTLED 关闭本次 ordinary secondary settlement refund（普通结算失败�
 
 此模式以有期限的执行与具名资金保障代替跨系统原子性。仅有 capture 或等待一个固定天数不足以消除拒付；Stripe 的支付生命周期区分处理中与成功，其分离收款／转账文档也要求分别处理退款和转账回退。[支付生命周期](https://docs.stripe.com/payments/paymentintents/lifecycle)，[分离收款与转账](https://docs.stripe.com/connect/separate-charges-and-transfers)。这些是渠道行为例证，不是对某服务可用于游戏转售或法律 escrow 的批准。
 
-本草案优先采用资金侧托管／保障、延迟最终 License 转移的流程：
+本规范优先采用资金侧托管／保障、延迟最终 License 转移的流程：
 
 1. MATCHED 固定双方、规则、收款及接收地址。卖方提交有限执行授权，License 暂留卖方。资金进入已披露的支付／托管路径，明确谁保管、谁承担失败、谁有权返还。
 2. SETTLING 中，适配器取得经验证的资金确认。PSP 状态不确定时继续核验，不放行最终 License 转移。已知付款仍可能日后拒付的风险，由预先签约且有资金支持的市场／PSP／保障方承担并披露。
@@ -188,18 +188,17 @@ SETTLED 关闭本次 ordinary secondary settlement refund（普通结算失败�
 
 | 版本 | 日期 | 修订性质 |
 |---|---|---|
-| 0.1-draft.4 | 2026-09-15 | 编辑修订；保留 draft.3 条款，细分状态、原子／非原子、退货及赠与章节，增加结果核对表和接口缺口说明 |
-| 0.1-draft.3 | 2026-09-14 | 同步 DEC-0028 的 S 内分成、实际首购基数及足额待领取；首版实施范围遵循 DEC-0029 |
+| v0.1 | 2027-01-01 | 采用 OGOP 统一版本号 |
 
-没有新增冻结、支付接入或生产兼容结论。早期版本变化保留于 Git 历史。
+[统一编号前的修订记录](https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/0a643ccc79c8426aeafc86bc515f204baefe8bb1/specification/marketplace.md)
 
 ## English
 
-Document ID: `OGOP-PROFILE-MARKETPLACE-0001`. Version: `0.1-draft.4`. Date: 2026-09-15.
+Document ID: `OGOP-PROFILE-MARKETPLACE-0001`. Version: `v0.1`. Date: 2027-01-01.
 
-Status: secondary-market design draft; minimum settlement protection and the direction for the three transfer types and gifts have been confirmed, while precise interfaces remain to be implemented and there are not yet any results from production contracts or payment integrations. This document reuses the order, reconciliation, fee, and original-purchase-history rules in the [Commerce Adapter Specification](commerce.md#english).
+Scope: secondary sales, settlement safeguards and gifts. Payment interfaces and contracts await implementation. This document reuses the order, reconciliation, fee, and original-purchase-history rules in the [Commerce Adapter Specification](commerce.md#english).
 
-This edition is an editorial revision: it preserves the provisions of the preceding edition while adding sections, an explanatory verification table, and an index of unresolved items. It adds no fields, permissions, fee parameters, or compatibility levels. The [documentation map](../DOCUMENTATION_MAP.md#english) explains the relationships among documents; see [Naming 1.0](naming.md#english) for naming and compatibility claims.
+See [Naming v0.1](naming.md#english) for version and compatibility declarations.
 
 ### 1. Purpose and compatibility scope
 
@@ -207,7 +206,7 @@ Secondary Settlement Protection ensures that the agreed funds and License delive
 
 A marketplace that operates secondary transactions and claims `OGOP Compatible` MUST at minimum satisfy settlement protection and publicly disclose the Core, ChainProfile, and Marketplace Profile versions it uses, the supported payment assets/channels, and reviewable evidence. Self-declaration subject to market oversight is allowed and does not require OGO approval before launch; the claim is limited to deployments and processes actually verified, and a scoped claim may be made for a single supported channel. Games and wallets claim compatibility according to their own roles and need not become payment processors. Claim formats, public tests, and tools for reviewing nonconformities will be improved progressively through the specifications and open-source implementations.
 
-Core does not integrate payment-processing services or a general after-sales freeze interface. A reference deployment needs a composable execution path with verifiable results; fee composition is executed in an outer layer, while the authority and runtime relationships for limited gift recall remain under discussion in the [subsequent Core proposal](../proposals/core-next.md). An implementation that supports only Core v0.2 cannot claim on that basis to have enforced original-purchase conditions, mandatory revenue share, or gift-period restrictions.
+Core does not integrate payment-processing services or a general after-sales freeze interface. A reference deployment needs a composable execution path with verifiable results; fee composition is executed in an outer layer, while the authority and runtime relationships for limited gift recall remain under discussion in the [subsequent Core proposal](../proposals/core-next.md). An implementation that supports only Core v0.1 cannot claim on that basis to have enforced original-purchase conditions, mandatory revenue share, or gift-period restrictions.
 
 ### 2. Minimum settlement guarantees
 
@@ -217,7 +216,7 @@ Core does not integrate payment-processing services or a general after-sales fre
 4. Every movement of funds and every final transfer has reviewable support. Unknown results remain visible, and marketplace labels cannot replace actual facts. Retry, failure, and exit/compensation paths after service shutdown MUST be testable.
 5. After final settlement, the former seller has no ordinary refund, cancellation, or recall right for that transaction. Payment disputes are handled through the funds and contract tracks; neither the marketplace nor the issuer thereby gains authority to freeze, destroy, or forcibly recover the buyer's or downstream License.
 
-The guarantee is responsibility for delivery safety and failure handling under explicit assumptions. Non-atomic mode also depends on performance by the funding-protection party and on system availability, and MUST disclose credit, custody, outage, and insolvency risks; a bare promise that “customer support will handle it” does not satisfy this draft. An unprotected arrangement in which a buyer first pays an unknown seller and then waits for that seller to transfer an NFT manually may be a private arrangement, but it is not a compatible marketplace settlement flow.
+The guarantee is responsibility for delivery safety and failure handling under explicit assumptions. Non-atomic mode also depends on performance by the funding-protection party and on system availability, and MUST disclose credit, custody, outage, and insolvency risks; a bare promise that “customer support will handle it” does not satisfy this specification. An unprotected arrangement in which a buyer first pays an unknown seller and then waits for that seller to transfer an NFT manually may be a private arrangement, but it is not a compatible marketplace settlement flow.
 
 ### 3. Minimal state model
 
@@ -299,7 +298,7 @@ Atomicity covers delivery within that chain transaction. It does not cover bank 
 
 This mode substitutes time-bounded execution and a named funding guarantor for cross-system atomicity. Capture alone, or waiting a fixed number of days, is not enough to eliminate chargebacks; Stripe's payment lifecycle distinguishes processing from success, and its separate-charges-and-transfers documentation likewise requires refunds and transfer reversals to be handled separately. [Payment lifecycle](https://docs.stripe.com/payments/paymentintents/lifecycle), [Separate charges and transfers](https://docs.stripe.com/connect/separate-charges-and-transfers). These are examples of channel behavior, not approval that a particular service may be used for game resale or legal escrow.
 
-This draft gives priority to a funds-side custody/protection flow that delays final License transfer:
+This specification gives priority to a funds-side custody/protection flow that delays final License transfer:
 
 1. MATCHED fixes the parties, rules, payment address, and recipient address. The seller supplies a limited execution authorization, while the License temporarily remains with the seller. Funds enter the disclosed payment/custody path, which identifies who holds them, who bears failure, and who is authorized to return them.
 2. In SETTLING, the adapter obtains verified confirmation of funds. While PSP status is uncertain, it continues verification and does not release the final License transfer. The risk that a known payment may later be charged back is borne and disclosed by a marketplace/PSP/protection party that is contracted and funded in advance.
@@ -379,7 +378,6 @@ Review through three entry points: License authority enters the [Core-next propo
 
 | Version | Date | Nature of revision |
 |---|---|---|
-| 0.1-draft.4 | 2026-09-15 | Editorial revision; preserves draft.3 provisions, subdivides the state, atomic/non-atomic, return, and gift sections, and adds the result-reconciliation table and interface-gap explanation |
-| 0.1-draft.3 | 2026-09-14 | Aligns the developer share within S, actual original-purchase basis, and fully funded claimable balances with DEC-0028; the initial implementation scope follows DEC-0029 |
+| v0.1 | 2027-01-01 | Adopted unified OGOP numbering |
 
-No new freeze, payment integration, or production-compatibility conclusion is added. Changes in earlier versions remain in Git history.
+[Revision history before unified numbering](https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/0a643ccc79c8426aeafc86bc515f204baefe8bb1/specification/marketplace.md#english)

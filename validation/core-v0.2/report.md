@@ -1,4 +1,4 @@
-# OGOP Core v0.2 semantic model validation report
+# OGOP Core v0.1 semantic model validation report
 
 模型验证结果：PASS
 
@@ -41,5 +41,5 @@ git diff -- validation/core-v0.2/vectors.json
 | model_python.py | `ad01bd031d544891c23b9e324869049e6be9929fb7f4d53a719dd76592152bcb` |
 | model_javascript.mjs | `c4a79cf6b16de59189db3977c6f89c3f0299493aace28ee822b92b85e4847237` |
 | build_vectors.py | `824cfc2f87aabd504b6240571691243a7d518d384fa3ffd8fce49ba6a9b34e8d` |
-| run_validation.py | `9c4cf2b4ff00a8a0ad7e4741cadebd0ed1b97aa1a89fc9a0ac1dbe74044c06c4` |
-| core.md | `af14f4848cce8e43833756ed829b4508b24b2602307cc3acad091172286c9473` |
+| run_validation.py | `9d6d614159b6c1ca7bea4cbdb37689f992858c3e234e44ee750be08fd317e7fa` |
+| core.md | `05e37cad01366dc749311c6e17164eee5268afc100ded7436ffc368dea8044cf` |

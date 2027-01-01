@@ -32,7 +32,7 @@ digests = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in
             ROOT / "run_validation.py", ROOT.parent.parent / "specification" / "core.md"]}
 accepted = sum(c["expected"]["result"] == "ACCEPT" for c in cases)
 report = "\n".join([
-    "# OGOP Core v0.2 semantic model validation report", "",
+    "# OGOP Core v0.1 semantic model validation report", "",
     "模型验证结果：PASS", "",
     f"- 显式预期案例：{len(cases)}；ACCEPT：{accepted}；拒绝：{len(cases)-accepted}。",
     f"- Python：{len(cases)}/{len(cases)} 与预先手工写定的预期一致。",

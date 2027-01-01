@@ -6,7 +6,7 @@
 
 ## 中文
 
-决定的适用范围见[文档地图](DOCUMENTATION_MAP.md)。DEC-0027 已由 [Naming 1.0](specification/naming.md)承接，DEC-0028 由 [Commerce §5](specification/commerce.md#53-首购基数计算与分配)承接，DEC-0029 由 [MVP 范围](implementation/mvp.md)承接。
+决定的适用范围见[文档地图](DOCUMENTATION_MAP.md)。DEC-0027 已由 [Naming v0.1](specification/naming.md)承接，DEC-0028 由 [Commerce §5](specification/commerce.md#53-首购基数计算与分配)承接，DEC-0029 由 [MVP 范围](implementation/mvp.md)承接。
 
 ### OGOP-DEC-0001：正式命名
 
@@ -211,7 +211,7 @@
 
 ## English
 
-See the [documentation map](DOCUMENTATION_MAP.md#english) for scope. DEC-0027 has been carried into [Naming 1.0](specification/naming.md#english), DEC-0028 into [Commerce §5](specification/commerce.md#53-primary-purchase-basis-calculation-and-allocation), and DEC-0029 into the [MVP scope](implementation/mvp.md).
+See the [documentation map](DOCUMENTATION_MAP.md#english) for scope. DEC-0027 has been carried into [Naming v0.1](specification/naming.md#english), DEC-0028 into [Commerce §5](specification/commerce.md#53-primary-purchase-basis-calculation-and-allocation), and DEC-0029 into the [MVP scope](implementation/mvp.md).
 
 ### OGOP-DEC-0001: Formal name
 

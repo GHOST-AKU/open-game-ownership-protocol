@@ -1,12 +1,12 @@
 # OGOP by OGO 本地 MVP 映射 0.1
 
-2026-10-18 制定，2026-10-19 补充 NFT 映射。本文记录本地开发配置与协议草案的差异。生产选链待定，配置不构成正式 ChainProfile 或兼容性认证。构建与验收证据见[当前实施状态](current-status.md)。
+2026-10-18 制定，2026-10-19 补充 NFT 映射。本文记录本地开发配置与协议规范的差异。生产选链待定，配置不构成正式 ChainProfile 或兼容性认证。构建与验收证据见[当前实施状态](current-status.md)。
 
 ## 固定范围
 
 单游戏 `ogo.blocks`、edition `native-mvp`、本地 EVM chain ID 31337、Anvil Cancun、EOA Owner、OWNER 角色、5 个 slot。W=86400、F=300、max_grant_seconds=2592000，均为本地开发配置。scope 仅 `["run"]`。不实现委托、智能账户、burn、迁移、退款或赠与；这些不能计入通过结果。
 
-采用 Core v0.2 的 JSON 字段、SHA-256/JCS 对象标识、双 epoch、Grant 登记与运行期限。签名采用 secp256k1；公钥为带 `04` 前缀的 65 字节小写十六进制，不带 `0x`。Owner 地址和 registry_id 为带 `0x` 的 20 字节小写十六进制。token ID 为 uint256 十进制字符串，其他整数为 u64 十进制字符串。
+采用 Core v0.1 的 JSON 字段、SHA-256/JCS 对象标识、双 epoch、Grant 登记与运行期限。签名采用 secp256k1；公钥为带 `04` 前缀的 65 字节小写十六进制，不带 `0x`。Owner 地址和 registry_id 为带 `0x` 的 20 字节小写十六进制。token ID 为 uint256 十进制字符串，其他整数为 u64 十进制字符串。
 
 ## 域与消息
 
@@ -24,7 +24,7 @@ EIP-712 domain 为 `{name:"OGOP Local MVP",version:"0.1",chainId:31337,verifying
 
 ## 销售子集映射
 
-License 有唯一编号、ERC-165／ERC-721／Metadata 接口及 name/symbol/tokenURI；所有权变化仅由本地原子销售函数执行，普通 transfer/safeTransferFrom 入口拒绝。approve/setApprovalForAll 维护标准审批记录，但不绕过销售限制、支付或 Owner 设备授权；转售清除 Token 单独审批。本映射与 Core v0.2 OPEN_TRANSFER 不同，不宣称完整 Core v0.2 兼容或任意市场可交易性；不改写旧规范。销售版本、部署、权利和费用参数固定在报价／订单域中。发布任何兼容性声明前仍需独立版本与规范决策。
+License 有唯一编号、ERC-165／ERC-721／Metadata 接口及 name/symbol/tokenURI；所有权变化仅由本地原子销售函数执行，普通 transfer/safeTransferFrom 入口拒绝。approve/setApprovalForAll 维护标准审批记录，但不绕过销售限制、支付或 Owner 设备授权；转售清除 Token 单独审批。本映射与 Core v0.1 OPEN_TRANSFER 不同，不宣称完整 Core v0.1 兼容或任意市场可交易性；不改写旧规范。销售版本、部署、权利和费用参数固定在报价／订单域中。发布任何兼容性声明前仍需独立版本与规范决策。
 
 NFT 展示 JSON 使用 name/description/image/attributes，properties.ogop 保存本地扩展版本、游戏／版本标识、完整 license_ref、rights_hash 与 artwork_sha256。内容由合约生成，以 data URI 返回；图片为无 Token 编号的共用封面，通过发行时固定的本地 URI 和 SHA-256 绑定。展示资料不替代任何授权证据。使用与范围见[测试 NFT 入口](../prototype/activation/NFT-MVP.md)。
 

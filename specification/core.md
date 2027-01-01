@@ -1,6 +1,7 @@
+<a id="ogop-core-specification-v01"></a>
 <a id="ogop-core-specification-v02"></a>
 
-# OGOP Core 规范 v0.2 / OGOP Core Specification v0.2
+# OGOP Core 规范 v0.1 / OGOP Core Specification v0.1
 
 [中文](#中文) | [English](#english)
 
@@ -12,17 +13,17 @@
 
 文档 ID：`OGOP-SPEC-CORE-0001`
 
-版本：`0.2-draft.1`
+版本：`v0.1`
 
-状态：P0 信任与状态模型规范草案；不是已审计或可部署标准。
+范围：许可、设备授权与本地运行的信任和状态模型。
 
 ### 1. 地位、范围和规范用语
 
-编辑注（2026-09-18）：文件名已简化，技术判据和组件版本不变。[文档地图](../DOCUMENTATION_MAP.md)说明文书关系；名称与兼容性声明以 [Naming 1.0](naming.md) 为准。
+版本与兼容性声明见 [Naming v0.1](naming.md)。
 
 设备登记、期限计算和迁移使用 [DECISIONS](../DECISIONS.md) 中的 Ownership 定义。
 
-在信任与状态模型方面，本规范取代白皮书 v0.1 的激活、本地凭证及无条件有界收敛描述。协议概览见[白皮书](../whitepaper/README.md)。
+OGOP v0.1 沿用既有消息格式。对象中的 `version: "0.2"`、哈希域前缀 `OGOP/0.2/` 和 `PRESERVATION-0.2` 是编码常量。签名与验证时须保留这些值。
 
 MUST / MUST NOT 表示模型一致性要求，SHOULD 表示有理由时可偏离的建议。时间区间均为左闭右开 `[start,end)`；恰好到期即无效。以下“有效”均指遵守此规范的验证器接受，不意味着无法修改本地游戏绕过验证。
 
@@ -114,7 +115,7 @@ RightsManifest {
 
 `product_id` 和 `edition_id` 是发行方命名空间内稳定的非空字符串；issuer_id 按 profile 识别。terms 按 language、sha256 排序，不允许同 language 重复。`sha256` 是**原始文件字节**的 SHA-256，不是 H；byte_length 必须匹配。locations 是非空 URI 字符串数组，顺序锁定。镜像可以另行发布，不得为了换 URL 更改现有 rights_hash。
 
-参数必须满足 `1 <= max_devices <= 1024`、`0 <= max_delegated_devices <= max_devices`、`1 <= refresh_age_seconds < max_offline_seconds <= max_grant_seconds`。有限数字是参考草案的资源边界，不是物理设备安全保证；30 天不具有协议特殊地位。allowed_scope 必须含 run，可选 verified_save；不能包含 transfer、mint 或 redelegate。
+参数必须满足 `1 <= max_devices <= 1024`、`0 <= max_delegated_devices <= max_devices`、`1 <= refresh_age_seconds < max_offline_seconds <= max_grant_seconds`。有限数字是参考规范的资源边界，不是物理设备安全保证；30 天不具有协议特殊地位。allowed_scope 必须含 run，可选 verified_save；不能包含 transfer、mint 或 redelegate。
 
 许可证锁定 rights_hash 及上述 policy 的完整哈希承诺；验证器必须验证其一致。产品介绍、可更新下载索引、截图等另置 ProductManifest，其哈希不替代 rights_hash。既有许可证的权利清单和策略不得被发行方静默更新。
 
@@ -172,7 +173,7 @@ Owner 签署完整 DeviceGrant 哈希及 ChainProfile 规定的签名域。devic
 
 #### 5.3 为什么登记上链
 
-纯离线 Owner 签名可以无限复制，多个无共享状态 verifier 不能凭本地 nonce 表执行全局设备配额。本草案因此选择**授权变更登记到公开链状态，日常 capability 在本地派生**。登记可代付、批量提交，但费用和链可用性必须披露；这是草案明确增加的工程成本。
+纯离线 Owner 签名可以无限复制，多个无共享状态 verifier 不能凭本地 nonce 表执行全局设备配额。本规范因此选择**授权变更登记到公开链状态，日常 capability 在本地派生**。登记可代付、批量提交，但费用和链可用性必须披露；这是规范明确增加的工程成本。
 
 不使用服务器维护隐藏的 consumed-nonce 数据库。DeviceGrant 重复提交由 grant_id 和 slot generation 处理；其他管理操作使用每 License 的 next_action_nonce；MintAuthorization 使用发行方独立的 nonce 空间。各 verifier 只读相同规范状态，不“消费”运行凭证。
 
@@ -293,7 +294,7 @@ ReleaseGrant/RevokeAll、设备泄露、钱包恢复、burn 和 migration 同样
 11. `CAPABILITY_MISMATCH`：提供的 body 与重算结果不同。
 12. `DEVICE_PROOF_INVALID`：会话持有证明不正确。
 
-成功为 `ACCEPT`。操作转换另有 `UNAUTHORIZED`、`NONCE_MISMATCH`、`SLOT_UNAVAILABLE`、`DELEGATE_LIMIT`、`GENERATION_MISMATCH` 和 `TERMINAL_STATE`；精确的模型输入／输出见 [Core v0.2 语义模型验证](../validation/core-v0.2/scope.md)。模型中的 proof 布尔值是已验证事实注入接口，**绝不能在网络 API 中让调用者自报 true**。
+成功为 `ACCEPT`。操作转换另有 `UNAUTHORIZED`、`NONCE_MISMATCH`、`SLOT_UNAVAILABLE`、`DELEGATE_LIMIT`、`GENERATION_MISMATCH` 和 `TERMINAL_STATE`；精确的模型输入／输出见 [Core v0.1 语义模型验证](../validation/core-v0.2/scope.md)。模型中的 proof 布尔值是已验证事实注入接口，**绝不能在网络 API 中让调用者自报 true**。
 
 ### 10. Signer 生命周期与发行方退出
 
@@ -318,7 +319,7 @@ signer 泄露可能在撤销前造成恶意 mint；不能承诺追溯无害化�
 - 最终性停止、sequencer 故障或证明无法获得：不能伪造新 evidence；已有能力用到原期限，License 不 burn。
 - 长期离线或 checkpoint 过期：按 profile 的公开重新引导流程恢复，不能信任随机 RPC 宣称的最新链。
 - 冲突的最终链：返回 CHAIN_CONFLICT，并明确已超出 profile 安全假设；不自动选择“OGO 宣布”的分支。
-- 源链永远无法执行：无法同时无信任地完成唯一销毁、所有者恢复和新链无双花迁移。本草案不提供管理员强制换链通道。恢复提案必须显式标为新信任/社会治理分叉，不能称为自动延续。
+- 源链永远无法执行：无法同时无信任地完成唯一销毁、所有者恢复和新链无双花迁移。本规范不提供管理员强制换链通道。恢复提案必须显式标为新信任/社会治理分叉，不能称为自动延续。
 
 #### 11.2 正常迁移的唯一性
 
@@ -345,9 +346,9 @@ signer 泄露可能在撤销前造成恶意 mint；不能承诺追溯无害化�
 
 ### 13. 依据与设计选择
 
-- [RFC 8785 — JCS](https://www.rfc-editor.org/rfc/rfc8785)：规范序列化；本草案进一步禁用数字类型并使用十进制字符串。
+- [RFC 8785 — JCS](https://www.rfc-editor.org/rfc/rfc8785)：规范序列化；本规范进一步禁用数字类型并使用十进制字符串。
 - [EIP-712](https://eips.ethereum.org/EIPS/eip-712)：EVM 结构化签名与域隔离；重放必须由应用的状态或幂等规则解决。
-- [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271)：智能账户签名判定可依赖执行时的账户状态；本草案采用登记时验证、后续证明登记状态的办法。
+- [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271)：智能账户签名判定可依赖执行时的账户状态；本规范采用登记时验证、后续证明登记状态的办法。
 - [EIP-1186](https://eips.ethereum.org/EIPS/eip-1186)：账户/存储证明的数据获取接口；需要另行验证最终 header 和 state root。
 - [外部评审原文](../research/peer-reviews/2026-09-04-external-peer-review-original.md)：问题来源，保留原文历史名称。
 
@@ -361,17 +362,17 @@ Maintainer: Open Gaming Oasis (OGO).
 
 Document ID: `OGOP-SPEC-CORE-0001`
 
-Version: `0.2-draft.1`
+Version: `v0.1`
 
-Status: Draft P0 trust and state model specification; not an audited or deployable standard.
+Scope: trust and state models for licenses, device authorization and local execution.
 
 ### 1. Status, Scope, and Normative Language
 
-Editor's note (2026-09-18): the filename has been simplified; the technical criteria and component version are unchanged. The [Documentation Map](../DOCUMENTATION_MAP.md#english) explains the relationships among documents; naming and compatibility claims are governed by [Naming 1.0](naming.md#english).
+See [Naming v0.1](naming.md#english) for version and compatibility declarations.
 
 Device registration, validity periods and migration use the definition of Ownership in [DECISIONS](../DECISIONS.md#english).
 
-For the trust and state model, this specification supersedes the descriptions of activation, local capabilities and unconditional bounded convergence in whitepaper v0.1. See the [whitepaper](../whitepaper/README.md#english) for an overview.
+OGOP v0.1 retains the existing message format. The object field `version: "0.2"`, hash domain prefix `OGOP/0.2/` and `PRESERVATION-0.2` are encoding constants. Signing and verification MUST preserve these values.
 
 MUST / MUST NOT denote model-consistency requirements; SHOULD denotes a recommendation that may be departed from when there is a reason. All time intervals are left-closed and right-open, `[start,end)`; validity ends exactly at expiry. “Valid” below means accepted by a verifier that follows this specification; it does not mean a locally modified game cannot bypass verification.
 
@@ -463,7 +464,7 @@ RightsManifest {
 
 `product_id` and `edition_id` are stable, non-empty strings within the issuer's namespace; issuer_id is identified according to the profile. terms are sorted by language and sha256, with no duplicate language. `sha256` is SHA-256 over the **raw file bytes**, not H; byte_length MUST match. locations is a non-empty array of URI strings whose order is locked. Additional mirrors may be published, but the existing rights_hash MUST NOT be changed merely to replace a URL.
 
-Parameters MUST satisfy `1 <= max_devices <= 1024`, `0 <= max_delegated_devices <= max_devices`, and `1 <= refresh_age_seconds < max_offline_seconds <= max_grant_seconds`. The finite numbers are resource bounds for the reference draft, not guarantees of physical-device security; 30 days has no special protocol status. allowed_scope MUST contain run, may contain verified_save, and MUST NOT contain transfer, mint, or redelegate.
+Parameters MUST satisfy `1 <= max_devices <= 1024`, `0 <= max_delegated_devices <= max_devices`, and `1 <= refresh_age_seconds < max_offline_seconds <= max_grant_seconds`. The finite numbers are resource bounds for the reference specification, not guarantees of physical-device security; 30 days has no special protocol status. allowed_scope MUST contain run, may contain verified_save, and MUST NOT contain transfer, mint, or redelegate.
 
 A License locks rights_hash and the complete hash commitment to the policy above; a verifier MUST check their consistency. Product descriptions, updateable download indexes, screenshots, and similar material belong in a separate ProductManifest, whose hash does not replace rights_hash. An issuer MUST NOT silently update the rights manifest or policy of an existing License.
 
@@ -521,7 +522,7 @@ On success, the full grant commitment, registration_time, and ACTIVE status are 
 
 #### 5.3 Why Registration Is On-Chain
 
-A purely offline Owner signature can be copied without limit, and multiple verifiers with no shared state cannot enforce a global device quota using local nonce tables. This draft therefore chooses to **register authorization changes in public chain state while deriving routine Capabilities locally**. Registration may be sponsored or batched, but fees and chain-availability requirements MUST be disclosed; these are explicit engineering costs introduced by the draft.
+A purely offline Owner signature can be copied without limit, and multiple verifiers with no shared state cannot enforce a global device quota using local nonce tables. This specification therefore chooses to **register authorization changes in public chain state while deriving routine Capabilities locally**. Registration may be sponsored or batched, but fees and chain-availability requirements MUST be disclosed; these are explicit engineering costs introduced by the specification.
 
 No server-maintained hidden consumed-nonce database is used. Duplicate DeviceGrant submissions are handled by grant_id and slot generation; other management operations use each License's next_action_nonce; MintAuthorization uses an independent issuer nonce space. Every verifier reads the same normative state and does not “consume” runtime credentials.
 
@@ -642,7 +643,7 @@ External input first undergoes strict parsing and signature/evidence verificatio
 11. `CAPABILITY_MISMATCH`: the supplied body differs from the recomputed result.
 12. `DEVICE_PROOF_INVALID`: session possession proof is invalid.
 
-Success is `ACCEPT`. Operation transitions also have `UNAUTHORIZED`, `NONCE_MISMATCH`, `SLOT_UNAVAILABLE`, `DELEGATE_LIMIT`, `GENERATION_MISMATCH`, and `TERMINAL_STATE`; exact model inputs/outputs are documented in [Core v0.2 Semantic Model Validation](../validation/core-v0.2/scope.md). The model's proof booleans are injection interfaces for already verified facts and **MUST NEVER allow a network API caller to self-report true**.
+Success is `ACCEPT`. Operation transitions also have `UNAUTHORIZED`, `NONCE_MISMATCH`, `SLOT_UNAVAILABLE`, `DELEGATE_LIMIT`, `GENERATION_MISMATCH`, and `TERMINAL_STATE`; exact model inputs/outputs are documented in [Core v0.1 Semantic Model Validation](../validation/core-v0.2/scope.md). The model's proof booleans are injection interfaces for already verified facts and **MUST NEVER allow a network API caller to self-report true**.
 
 ### 10. Signer Lifecycle and Issuer Exit
 
@@ -667,7 +668,7 @@ On exit, stopping sales and further issuance is product state and does not affec
 - Finality stops, the sequencer fails, or proof cannot be obtained: new evidence cannot be fabricated; existing Capabilities remain usable until their original expiry; the License is not burned.
 - Prolonged offline operation or checkpoint expiry: recover through the profile's public re-bootstrap procedure; do not trust a random RPC's claim about the latest chain.
 - Conflicting final chains: return CHAIN_CONFLICT and explicitly state that the profile's security assumptions have been exceeded; do not automatically select the branch “announced by OGO.”
-- Source chain can never execute again: unique destruction, Owner recovery, and no-double-spend migration to a new chain cannot all be completed trustlessly. This draft provides no administrator-forced chain-switch channel. A recovery proposal MUST be explicitly labeled a new-trust/social-governance fork and cannot be called automatic continuity.
+- Source chain can never execute again: unique destruction, Owner recovery, and no-double-spend migration to a new chain cannot all be completed trustlessly. This specification provides no administrator-forced chain-switch channel. A recovery proposal MUST be explicitly labeled a new-trust/social-governance fork and cannot be called automatic continuity.
 
 #### 11.2 Uniqueness of Normal Migration
 
@@ -694,9 +695,9 @@ Passing the models supports only the claim that “the rules are repeatable and 
 
 ### 13. Sources and Design Choices
 
-- [RFC 8785 — JCS](https://www.rfc-editor.org/rfc/rfc8785): normative serialization; this draft additionally forbids numeric types and uses decimal strings.
+- [RFC 8785 — JCS](https://www.rfc-editor.org/rfc/rfc8785): normative serialization; this specification additionally forbids numeric types and uses decimal strings.
 - [EIP-712](https://eips.ethereum.org/EIPS/eip-712): EVM structured signatures and domain separation; replay MUST be addressed by application state or idempotency rules.
-- [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271): smart-account signature decisions may depend on account state at execution; this draft verifies at registration and subsequently proves registration state.
+- [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271): smart-account signature decisions may depend on account state at execution; this specification verifies at registration and subsequently proves registration state.
 - [EIP-1186](https://eips.ethereum.org/EIPS/eip-1186): an interface for acquiring account/storage proof data; the final header and state root still need separate verification.
 - [Original external peer review](../research/peer-reviews/2026-09-04-external-peer-review-original.md): source of issues, preserving the historical name in the original text.
 

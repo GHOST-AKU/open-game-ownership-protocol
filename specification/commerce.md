@@ -4,11 +4,11 @@
 
 ## 中文
 
-文档 ID：`OGOP-SPEC-COMMERCE-0001`。版本：`0.1-draft.5`。日期：2026-09-16。
+文档 ID：`OGOP-SPEC-COMMERCE-0001`。版本：`v0.1`。日期：2027-01-01。
 
-状态：商业规则的版本化设计草案。已接受的首购、收费和分成原则在本文承接；工程映射仍待编码和验证。“须”表示本草案范围内的要求，不表示每项工程选择均已作为协议决策批准，也不表示生产 API、合同或 Core v0.2 扩展已经交付。
+范围：首购、退款、收费、分成和对账。工程映射待实现与验证。“须”表示本规范范围内的要求。
 
-本版纠正 §5.3.4 的最小单位算例歧义（Issue #6），不改变 DEC-0028 的公式、费率或政策。[文档地图](../DOCUMENTATION_MAP.md)说明文书关系；名称与兼容性声明见 [Naming 1.0](naming.md)。
+版本与兼容性声明见 [Naming v0.1](naming.md)。
 
 **阅读方法。** §2 定义普通首购退款及转让资格；§3–4 说明资金事实与许可权限的分离；§5 是费用与首购基数的判定入口；§6 独立处理首购赠礼。§8 汇总尚未固定的参数和映射。解释表用于核对正文，不是新状态、字段或错误码。
 
@@ -17,9 +17,9 @@
 | 层次 | 本次职责 | 版本边界 |
 |---|---|---|
 | Whitepaper | 说明首购、结算、可选售后的关系及参与方价值 | 解释性文本 |
-| Core Specification | Owner 权限、Transfer、Burn/Redeem、设备授权、迁移 | v0.2 保持原义；尚未进入当前 Core 的扩展见[后续提案](../proposals/core-next.md) |
-| Commerce Adapter Specification | 原订单、普通首购退款、首购赠礼、收费与额度、资金履行和对账 | 本草案 |
-| Marketplace Profile | 二级交易结算最低保证、支付参考流程、可选退货 | [市场草案](marketplace.md)复用本文件的资金规则 |
+| Core Specification | Owner 权限、Transfer、Burn/Redeem、设备授权、迁移 | v0.1 保持原义；尚未进入当前 Core 的扩展见[后续提案](../proposals/core-next.md) |
+| Commerce Adapter Specification | 原订单、普通首购退款、首购赠礼、收费与额度、资金履行和对账 | 本规范 |
+| Marketplace Profile | 二级交易结算最低保证、支付参考流程、可选退货 | [市场规范](marketplace.md)复用本文件的资金规则 |
 | 实施计划 | 接口缺口、试点顺序、待实现的验收条件 | [实施与验收计划](../implementation/commerce-marketplace-plan.md) |
 
 **Primary Refund** 是原始玩家与发行商／首购商店之间的普通首购退款流程。**Secondary Settlement Protection** 是买家与当前 License Owner／市场之间的交易履行保护。**Secondary Return Policy** 是成交完成后的可选退货安排。后两者均不继承原订单的普通首购退款资格。
@@ -63,7 +63,7 @@ AND 不存在有效的 Owner 退款处理中限制
 
 #### 2.4 转售、赠与、恢复与迁移
 
-所有普通转让入口使用同一资格判定，并按销售、赠与或豁免赠与完成。原生转让、operator、批量调用和 self-transfer 不成为绕过入口；恢复与迁移采用明确定义的例外映射。适配器的可变订单回复不足以实现全局约束，因此这些资格事实须纳入后续版本可验证状态。现有 v0.2 的固定字段和 [112 个模型案例](../validation/core-v0.2/scope.md)均未覆盖它们，不向已发行许可追加强制新政策。
+所有普通转让入口使用同一资格判定，并按销售、赠与或豁免赠与完成。原生转让、operator、批量调用和 self-transfer 不成为绕过入口；恢复与迁移采用明确定义的例外映射。适配器的可变订单回复不足以实现全局约束，因此这些资格事实须纳入后续版本可验证状态。现有 v0.1 的固定字段和 [112 个模型案例](../validation/core-v0.2/scope.md)均未覆盖它们，不向已发行许可追加强制新政策。
 
 普通转让以后，原订单路径保持关闭；A→B→A、二级退货、重新上架均不恢复。礼物可以没有二级销售订单，但不是绕过转让资格的入口。免费发行且没有普通首购退款承诺的 License 须在发行记录中明确该事实，仍遵守已承诺的产品转售时间。
 
@@ -90,7 +90,7 @@ AND 不存在有效的 Owner 退款处理中限制
 
 市场在自己的交易记录中引用支付证据、License 转移证据、双方条款版本和结算责任。Core 不接收 PSP webhook、银行卡争议状态、商店内部审核结果或支付“最终性”证明来决定运行资格。
 
-本草案不新增 Core 原子支付接口。部署型 ChainProfile 须提供可组合、失败可判定的 Transfer 映射，具体市场合约在外层组合资金与许可操作。若某个部署无法将两腿置于同一事务，就只能声明经验证的非原子模式，不能冒充原子参考流程。
+本规范不新增 Core 原子支付接口。部署型 ChainProfile 须提供可组合、失败可判定的 Transfer 映射，具体市场合约在外层组合资金与许可操作。若某个部署无法将两腿置于同一事务，就只能声明经验证的非原子模式，不能冒充原子参考流程。
 
 次级交易的状态闭合、资金保障、可选退货和披露要求以 [Marketplace Profile](marketplace.md) 为准。完整字段编码、支付渠道映射、真实托管安排及兼容性测试的发布是后续实施工作。
 
@@ -126,7 +126,7 @@ AND 不存在有效的 Owner 退款处理中限制
 
 额度以玩家钱包为基础，周期性取得，可用于 P2P 赠与及正常恢复、迁移，销售不能消耗额度来免除分成。Gas 另行支付，赠与回收也不返还已付赠与费或已消耗额度。按“需要支付 Gas 的一方”归属额度与豁免权益，普通自付交易据此记账；代付、relayer 和多步交易须明确识别真正归属方，不能默认免费 Gas 或自动扣用 relayer 的额度。
 
-发放周期、数量、是否累计、过期、跨游戏范围及新钱包领取条件保留可配置空间。具体 profile 在使用前公布参数、规则版本及生效范围；多钱包领取的处理与限制也需披露，不声称钱包等于唯一自然人。额度不足时恢复／迁移的收费或执行方式尚待定义，本草案不自行承诺无限免费恢复。
+发放周期、数量、是否累计、过期、跨游戏范围及新钱包领取条件保留可配置空间。具体 profile 在使用前公布参数、规则版本及生效范围；多钱包领取的处理与限制也需披露，不声称钱包等于唯一自然人。额度不足时恢复／迁移的收费或执行方式尚待定义，本规范不自行承诺无限免费恢复。
 
 托管钱包允许托管方为内部用户记账，须说明账本、Gas 归属及使用记录的责任主体。内部账户额度不是 Core 已直接验证的事实；托管额度如何与链上执行对应、如何退出托管，属于托管 profile 和实现工作。
 
@@ -272,19 +272,17 @@ D = min(K, max(P, L))
 
 | 版本 | 日期 | 修订性质 |
 |---|---|---|
-| 0.1-draft.5 | 2026-09-16 | 最小单位算例纠错；CF-01 与 CF-03 统一；公式及经济政策不变 |
-| 0.1-draft.4 | 2026-09-15 | 编辑修订；保留 draft.3 正文条款，拆分费用章节，补充单位演算、授权／结果核验及未决索引；没有新增协议决策 |
-| 0.1-draft.3 | 2026-09-14 | 纳入 DEC-0028 的实际首购报价／B 核验及足额待领取判据；相关实施范围由 DEC-0029 和 MVP 文档管理 |
+| v0.1 | 2027-01-01 | 采用 OGOP 统一版本号 |
 
-更早版本及逐行变化由 Git 历史保存；本表不追溯为早期工程选择补记批准。文档版本递增不代表编码冻结或实现已通过验收。
+[统一编号前的修订记录](https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/0a643ccc79c8426aeafc86bc515f204baefe8bb1/specification/commerce.md)
 
 ## English
 
-Document ID: `OGOP-SPEC-COMMERCE-0001`. Version: `0.1-draft.5`. Date: 2026-09-16.
+Document ID: `OGOP-SPEC-COMMERCE-0001`. Version: `v0.1`. Date: 2027-01-01.
 
-Status: versioned design draft for commerce rules. The accepted principles for primary purchases, fees, and revenue shares are carried forward here; engineering mappings remain to be encoded and validated. “MUST” denotes a requirement within the scope of this draft; it does not mean that every engineering choice has been approved as a protocol decision, nor does it mean that a production API, contract, or Core v0.2 extension has been delivered.
+Scope: primary purchases, refunds, fees, revenue sharing and reconciliation. Engineering mappings await implementation and validation. “MUST” denotes a requirement within this specification.
 
-This version corrects ambiguity in the smallest-unit example in §5.3.4 (Issue #6) without changing the formula, rates, or policy in DEC-0028. The [Documentation Map](../DOCUMENTATION_MAP.md#english) explains the relationships among documents; see [Naming 1.0](naming.md#english) for naming and compatibility declarations.
+See [Naming v0.1](naming.md#english) for version and compatibility declarations.
 
 **How to read this document.** §2 defines ordinary primary-purchase refunds and transfer eligibility; §§3–4 explain the separation between funding facts and License authority; §5 is the decision point for fees and the primary-purchase basis; §6 handles primary-purchase gifts separately. §8 summarizes parameters and mappings that have not yet been fixed. Explanatory tables are provided to check the body text; they do not create new states, fields, or error codes.
 
@@ -293,9 +291,9 @@ This version corrects ambiguity in the smallest-unit example in §5.3.4 (Issue #
 | Layer | Responsibility here | Version boundary |
 |---|---|---|
 | Whitepaper | Explain the relationship among primary purchase, settlement, optional after-sale arrangements, and participant value | Explanatory text |
-| Core Specification | Owner authority, Transfer, Burn/Redeem, device authorization, and migration | v0.2 retains its original meaning; extensions not yet in the current Core appear in the [follow-up proposal](../proposals/core-next.md) |
-| Commerce Adapter Specification | Original orders, ordinary primary-purchase refunds, primary-purchase gifts, fees and allowances, funding performance, and reconciliation | This draft |
-| Marketplace Profile | Minimum guarantees for secondary-transaction settlement, payment reference flows, and optional returns | The [marketplace draft](marketplace.md#english) reuses the funding rules in this document |
+| Core Specification | Owner authority, Transfer, Burn/Redeem, device authorization, and migration | v0.1 retains its original meaning; extensions not yet in the current Core appear in the [follow-up proposal](../proposals/core-next.md) |
+| Commerce Adapter Specification | Original orders, ordinary primary-purchase refunds, primary-purchase gifts, fees and allowances, funding performance, and reconciliation | This specification |
+| Marketplace Profile | Minimum guarantees for secondary-transaction settlement, payment reference flows, and optional returns | The [marketplace specification](marketplace.md#english) reuses the funding rules in this document |
 | Implementation plan | Interface gaps, pilot sequence, and acceptance conditions still to be implemented | [Implementation and Acceptance Plan](../implementation/commerce-marketplace-plan.md) |
 
 **Primary Refund** is the ordinary primary-purchase refund flow between the original player and the issuer or primary store. **Secondary Settlement Protection** is performance protection for a transaction between a buyer and the current License Owner or marketplace. **Secondary Return Policy** is an optional return arrangement after a trade has completed. Neither of the latter two inherits eligibility for the ordinary primary-purchase refund on the original order.
@@ -339,7 +337,7 @@ In a non-atomic refund, withdrawal of the protocol application by the Owner or e
 
 #### 2.4 Resale, Gifts, Recovery, and Migration
 
-All ordinary transfer entry points use the same eligibility test and complete as a sale, gift, or allowance-exempt gift. Native transfer, operator, batched calls, and self-transfer do not become bypasses; recovery and migration use explicitly defined exception mappings. A mutable order response from an adapter is insufficient to enforce a global constraint, so these eligibility facts MUST be incorporated into verifiable state in a later version. The fixed fields and [112 model cases](../validation/core-v0.2/scope.md) of existing v0.2 do not cover them, and mandatory new policy is not imposed retroactively on issued Licenses.
+All ordinary transfer entry points use the same eligibility test and complete as a sale, gift, or allowance-exempt gift. Native transfer, operator, batched calls, and self-transfer do not become bypasses; recovery and migration use explicitly defined exception mappings. A mutable order response from an adapter is insufficient to enforce a global constraint, so these eligibility facts MUST be incorporated into verifiable state in a later version. The fixed fields and [112 model cases](../validation/core-v0.2/scope.md) of existing v0.1 do not cover them, and mandatory new policy is not imposed retroactively on issued Licenses.
 
 After an ordinary transfer, the original-order path remains closed; A→B→A, a secondary return, or relisting does not restore it. A gift MAY have no secondary-sale order, but it is not an entry point for bypassing transfer eligibility. A License issued for free with no ordinary primary-purchase refund commitment MUST explicitly record that fact in its issuance record and still comply with the committed product resale time.
 
@@ -366,7 +364,7 @@ A dispute by the original payer does not automatically freeze, Burn, or roll bac
 
 In its own transaction record, the marketplace references payment evidence, License-transfer evidence, the terms version accepted by both parties, and settlement responsibility. Core does not accept PSP webhooks, card-dispute status, internal store-review results, or payment “finality” proofs to determine runtime eligibility.
 
-This draft does not add an atomic Core payment interface. A deployment-specific `ChainProfile` MUST provide a composable Transfer mapping with determinable failure, and a concrete marketplace contract composes the funding and License operations in an outer layer. If a deployment cannot place both legs in the same transaction, it can declare only a validated non-atomic mode and MUST NOT present it as the atomic reference flow.
+This specification does not add an atomic Core payment interface. A deployment-specific `ChainProfile` MUST provide a composable Transfer mapping with determinable failure, and a concrete marketplace contract composes the funding and License operations in an outer layer. If a deployment cannot place both legs in the same transaction, it can declare only a validated non-atomic mode and MUST NOT present it as the atomic reference flow.
 
 Closure of secondary-transaction states, funding safeguards, optional returns, and disclosure requirements are governed by the [Marketplace Profile](marketplace.md#english). Publication of complete field encodings, payment-channel mappings, real custody arrangements, and compatibility tests is follow-up implementation work.
 
@@ -402,7 +400,7 @@ In a same-chain sale, price allocation, the developer share, and License transfe
 
 Allowances are wallet-based and granted periodically. They MAY be used for P2P gifts and ordinary recovery or migration; a sale cannot consume an allowance to exempt the developer share. Gas is paid separately. Recovery of a gift does not refund a paid gift fee or a consumed allowance. The allowance and exemption belong to the “party required to pay Gas,” and ordinary self-funded transactions are accounted for on that basis. Sponsored, relayed, and multistep transactions MUST explicitly identify the true entitled party; they cannot assume free Gas or automatically consume the relayer's allowance.
 
-The grant period, quantity, accumulation, expiration, cross-game scope, and eligibility conditions for new wallets remain configurable. Before use, a concrete profile publishes the parameters, rules version, and effective scope. Handling and limits for multi-wallet claims must also be disclosed without claiming that a wallet is equivalent to a unique natural person. Charging or execution when allowances are insufficient for recovery/migration remains to be defined; this draft does not independently promise unlimited free recovery.
+The grant period, quantity, accumulation, expiration, cross-game scope, and eligibility conditions for new wallets remain configurable. Before use, a concrete profile publishes the parameters, rules version, and effective scope. Handling and limits for multi-wallet claims must also be disclosed without claiming that a wallet is equivalent to a unique natural person. Charging or execution when allowances are insufficient for recovery/migration remains to be defined; this specification does not independently promise unlimited free recovery.
 
 A custodial wallet MAY allow the custodian to account internally for its users and MUST identify the party responsible for the ledger, Gas attribution, and usage records. An internal-account allowance is not a fact directly validated by Core. How a custodial allowance corresponds to on-chain execution and how users exit custody are matters for a custody profile and implementation work.
 
@@ -500,7 +498,7 @@ The formula's minimum fee is truncated by `K`; as `S` approaches zero, `D` also 
 
 #### 6.1 Purchase and Exit Before Acceptance
 
-The giver MUST be the payer. The recipient address is designated at purchase, and delivery is directed to the recipient rather than first issuing to the giver and disguising the transaction as a secondary gift. Before the recipient explicitly accepts, the system distinguishes a pending-acceptance gift from a License for which ordinary disposition authority has been acquired. If the gift remains unaccepted for thirty days, it is automatically refunded and the corresponding License is canceled under the terms committed in advance, with funds returned to the payer account. The exact event from which the thirty days begins MUST be specified in the final order rules; the current draft does not choose among payment, issuance, or notification time.
+The giver MUST be the payer. The recipient address is designated at purchase, and delivery is directed to the recipient rather than first issuing to the giver and disguising the transaction as a secondary gift. Before the recipient explicitly accepts, the system distinguishes a pending-acceptance gift from a License for which ordinary disposition authority has been acquired. If the gift remains unaccepted for thirty days, it is automatically refunded and the corresponding License is canceled under the terms committed in advance, with funds returned to the payer account. The exact event from which the thirty days begins MUST be specified in the final order rules; the current specification does not choose among payment, issuance, or notification time.
 
 At payment, the automatic-exit conditions, funds-return path, and basis for License disposition MUST be committed. A candidate implementation MAY use restricted claimable issuance or another arrangement authorized in advance, but the token-custody/minting point has not yet been selected. If no token has been minted, issuance is canceled. If a token has been created, there MUST be a cancellation basis limited at purchase; timeout cannot be interpreted as granting the store arbitrary Burn authority. The final design MUST prevent acceptance and timeout cancellation from both succeeding and MUST block late issuance for a canceled order.
 
@@ -548,8 +546,6 @@ This table lists gaps. It does not replace the sections that own them and does n
 
 | Version | Date | Nature of revision |
 |---|---|---|
-| 0.1-draft.5 | 2026-09-16 | Correction of the smallest-unit example; alignment of CF-01 and CF-03; formula and economic policy unchanged |
-| 0.1-draft.4 | 2026-09-15 | Editorial revision; retained the body provisions of draft.3, split the fee sections, and added unit calculations, authorization/result validation, and an open-items index; no new protocol decision |
-| 0.1-draft.3 | 2026-09-14 | Incorporated DEC-0028's validation of the actual primary-purchase quote/`B` and the fully funded claimable criterion; related implementation scope is managed by DEC-0029 and the MVP document |
+| v0.1 | 2027-01-01 | Adopted unified OGOP numbering |
 
-Earlier versions and line-by-line changes are preserved in Git history. This table does not retroactively record approval for earlier engineering choices. An increase in document version does not mean that encoding is frozen or that an implementation has passed acceptance.
+[Revision history before unified numbering](https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/0a643ccc79c8426aeafc86bc515f204baefe8bb1/specification/commerce.md#english)
