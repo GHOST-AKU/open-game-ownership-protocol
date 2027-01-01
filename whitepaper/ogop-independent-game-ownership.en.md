@@ -4,7 +4,7 @@
 
 GHOST_AKU · ghost.aku.ai@gmail.com
 
-29 December 2026 · Draft for review
+OGOP v0.1 · 1 January 2027
 
 **Abstract**  When a game store closes, players who reinstall a game on a new computer still need to establish that they hold a license. A receipt identifies the original buyer, but the license may have changed hands. The Open Game Ownership Protocol (OGOP) separates verification of license ownership from permission to run the game on a device. The game checks the current holder and the devices they have authorized against a public registry. It then derives a time-limited credential locally. The player can play offline while the credential remains valid.
 
@@ -282,9 +282,9 @@ Section 6 tests how a device decides once it has the records. A full interoperab
 
 | Paper | Specification | Subject |
 |---|---|---|
-| Sections 1 and 3 | Core v0.2 §§ 2–5, 10 [12] | Rights manifest, trust assumptions, device registration, and issuer exit |
-| Sections 4 and 5 | Core v0.2 §§ 5–8 [12] | Ownership counter, revocation, slot cooldown, and offline validity |
-| Section 6 | Core v0.2 §§ 3, 7–9, 11–12 [12] | Evidence, decision precedence, forks, and scope of verification |
+| Sections 1 and 3 | Core v0.1 §§ 2–5, 10 [12] | Rights manifest, trust assumptions, device registration, and issuer exit |
+| Sections 4 and 5 | Core v0.1 §§ 5–8 [12] | Ownership counter, revocation, slot cooldown, and offline validity |
+| Section 6 | Core v0.1 §§ 3, 7–9, 11–12 [12] | Evidence, decision precedence, forks, and scope of verification |
 | Section 7 | Commerce v0.1 §§ 2, 4–5 [13] and Marketplace v0.1 §§ 2–5 [14] | Transfer eligibility, revenue sharing, and settlement. Equations (6) and (7) are analytical models proposed in this paper. |
 
 ## References
@@ -313,8 +313,8 @@ Online sources accessed 29 December 2026. Materials for Section 6.5 are in `vali
 
 [11] B. Laurie, E. Messeri, R. Stradling. Certificate Transparency Version 2.0. IETF, RFC 9162, 2021-12, §§ 1, 2.1.4. <https://www.rfc-editor.org/rfc/rfc9162.html>
 
-[12] Open Gaming Oasis. OGOP Core Specification v0.2. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/573f98132a6731bc3f9a3faf9a9ac08ad4800dce/specification/core.md>
+[12] Open Gaming Oasis. OGOP Core Specification v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/8ef6f1ad62f12528983d6fd194f2f18f972da13b/specification/core.md>
 
-[13] Open Gaming Oasis. OGOP Commerce Adapter Specification v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/573f98132a6731bc3f9a3faf9a9ac08ad4800dce/specification/commerce.md>
+[13] Open Gaming Oasis. OGOP Commerce Adapter Specification v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/8ef6f1ad62f12528983d6fd194f2f18f972da13b/specification/commerce.md>
 
-[14] Open Gaming Oasis. OGOP Marketplace Profile v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/573f98132a6731bc3f9a3faf9a9ac08ad4800dce/specification/marketplace.md>
+[14] Open Gaming Oasis. OGOP Marketplace Profile v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/8ef6f1ad62f12528983d6fd194f2f18f972da13b/specification/marketplace.md>
