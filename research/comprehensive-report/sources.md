@@ -2,15 +2,15 @@
 
 各条文献的版本与访问日期见 [references.bib](references.bib)。本页同时收录早期版本使用的来源。
 
-## v0.2 增补与核验范围
+## 早期白皮书 v0.2 增补与核验范围
 
-- 技术基线为 [Core v0.2](../../specification/core.md)，验证结果见[双模型报告](../../validation/core-v0.2/report.md)。
+- 技术基线为 [Core v0.1](../../specification/core.md)，验证结果见[双模型报告](../../validation/core-v0.2/report.md)。
 - Valist、Madine 等、ERC-4907／5643 与 FlexNet BORROW 的精确源码版本和材料范围见 [P1 来源记录 T01–T11](../p1-2026-09-06/sources.md)。未运行这些项目的实验或进行穷尽新颖性检索。
 - 美国法典、Nintendo、Tom Kabinet、法国 Valve/UFC、2011/83 与 2023/2673 修正、CFPB 的定位见同一记录 L01–L11；2019/770、UsedSoft、Vernor 和 ReDigi 也在该研究中重新核对。
 - 法律分析采用已读的 2022 合并文本及 2023/2673 修正原文，未声称核验完整的 2026 各国实施法。
-- RFC 8785 与 EIP-1186 沿用 Core 的已核对依据；JCS 的进一步整数／字段限制属于 OGOP 草案，EIP-1186 证明包本身不证明最终性。
-- v0.2 删除旧图中与新模型不一致的激活／收敛表达，使用正文步骤和对照表；旧 PNG 仍作为历史资产保存，但不再嵌入当前白皮书。
-- v0.2 的经济示例是明确假设，没有把供应商实时费率、政策回应或单篇 DRM 研究写成协议安全／收益证据。
+- RFC 8785 与 EIP-1186 沿用 Core 的已核对依据；JCS 的进一步整数／字段限制属于 OGOP 规范，EIP-1186 证明包本身不证明最终性。
+- 早期白皮书 v0.2 删除旧图中与新模型不一致的激活／收敛表达，使用正文步骤和对照表；旧 PNG 仍作为历史资产保存，但不再嵌入当前白皮书。
+- 早期白皮书 v0.2 的经济示例是明确假设，没有把供应商实时费率、政策回应或单篇 DRM 研究写成协议安全／收益证据。
 
 新增 BibTeX 键：valistlicenses、valistunity、valistarchitecture、valistcode、madine2023、madinecode、erc4907、erc5643、flexnetborrow、rfc8785、eip1186、usc17chapter1、nintendo2014、tomkabinet2019、valveufc2024、eu2011consumer、eu2023withdrawal、cfpbdispute。
 

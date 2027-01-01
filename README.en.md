@@ -6,8 +6,7 @@
   <a href="brand/README.md#english"><img src="brand/motion/OGOP-Cycle.svg" width="360" height="270" alt="OGOP — Key Exchange, Hard Drop and Particle Orbit in a continuous 24-second loop"></a>
 </p>
 
-[![Core 0.2 draft](https://img.shields.io/badge/Core-0.2%20draft-31579A?style=flat-square)](specification/core.md#english)
-[![Naming 1.0](https://img.shields.io/badge/Naming-1.0-007963?style=flat-square)](specification/naming.md#english)
+[![OGOP v0.1](https://img.shields.io/badge/OGOP-v0.1-31579A?style=flat-square)](DOCUMENTATION_MAP.md#english)
 [![Whitepaper · ZH / EN](https://img.shields.io/badge/Whitepaper-ZH%20%2F%20EN-6855A6?style=flat-square)](whitepaper/README.md#english)
 [![112 model cases](https://img.shields.io/badge/Core%20cases-112-17676B?style=flat-square)](validation/core-v0.2/report.md)
 [![Windows alpha.2](https://img.shields.io/badge/Windows-alpha.2-8A4C16?style=flat-square)](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md#english)
@@ -22,7 +21,9 @@ Open Gaming Oasis (OGO) maintains OGOP, an open protocol for buy-to-own video ga
 
 ## Current Status
 
-[Naming 1.0](specification/naming.md#english) is in effect. [Core 0.2](specification/core.md#english), [Commerce 0.1](specification/commerce.md#english) and [Marketplace 0.1](specification/marketplace.md#english) are drafts. The priority is a local demo and external feedback under [Issue #3](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3). The full game and wallet workflow still awaits acceptance.
+**OGOP v0.1** — [Core](specification/core.md#english) · [Commerce](specification/commerce.md#english) · [Marketplace](specification/marketplace.md#english) · [Naming](specification/naming.md#english)
+
+The priority is a local demo and external feedback under [Issue #3](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3). The full game and wallet workflow still awaits acceptance.
 
 ## Where to Start
 

@@ -1,4 +1,5 @@
 import unittest
+import re
 from unittest.mock import patch
 from contextlib import redirect_stdout
 from io import StringIO
@@ -17,6 +18,20 @@ else:
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class ProtocolVersionChecks(unittest.TestCase):
+    def test_public_edition(self):
+        core = (ROOT / "specification/core.md").read_text(encoding="utf-8")
+        version = re.search(r"^版本：`(v[0-9]+[.][0-9]+(?:[.][0-9]+)?)`", core, re.M).group(1)
+        for name in ("core", "commerce", "marketplace", "naming"):
+            spec = (ROOT / "specification" / (name + ".md")).read_text(encoding="utf-8")
+            self.assertIn(f"版本：`{version}`", spec)
+            self.assertIn(f"Version: `{version}`", spec)
+        for name in ("README.md", "README.en.md", "DOCUMENTATION_MAP.md",
+                     "whitepaper/ogop-independent-game-ownership.md",
+                     "whitepaper/ogop-independent-game-ownership.en.md"):
+            self.assertIn(f"OGOP {version}", (ROOT / name).read_text(encoding="utf-8"), name)
 
 
 class CommerceArithmeticChecks(unittest.TestCase):

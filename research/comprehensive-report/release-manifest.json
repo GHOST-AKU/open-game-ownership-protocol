@@ -4,13 +4,13 @@
   "status": "research",
   "verification_scope": "current-inputs",
   "editorial_date": "2026-12-29",
-  "source_commit": "e29987446ef63c9e335ae480acbbf185c778661d",
+  "source_commit": "8ef6f1ad62f12528983d6fd194f2f18f972da13b",
   "source_path": "research/comprehensive-report/ogop-research-report.md",
-  "source_url": "https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/comprehensive-report/ogop-research-report.md",
+  "source_url": "https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/8ef6f1ad62f12528983d6fd194f2f18f972da13b/research/comprehensive-report/ogop-research-report.md",
   "build_command": "pwsh -File tools/build_release.ps1 -Pandoc <pandoc> -Python <python> -Tectonic <tectonic>",
   "check_command": "python tools/release_manifest.py verify",
   "inputs_sha256": {
-    "research/comprehensive-report/ogop-research-report.md": "1373a5367a29426aa841627aad3b2e8f87177748b1d546cc00d6a5982b842c8b",
+    "research/comprehensive-report/ogop-research-report.md": "b4e56af863c7c800f4edb0dc6806c28d7315261223f883fa68fdf050c7c06091",
     "research/comprehensive-report/references.bib": "b7ed3e14442a8192b66188386acb63c138dfdf29c3d83448b36151d7a144bc6f",
     "research/comprehensive-report/ogop-numeric.csl": "03d9f5ce6270e2244e50971744f6104d62edf266898ca6663678ccef93961477",
     "research/comprehensive-report/pandoc-latex-template.tex": "a3738ea8556f05f9b6301146fb0d3223b4b4cb03fdac889cc13146e2a4426ec4",
@@ -28,9 +28,9 @@
     "tools/release_manifest.py": "7dbfbf08dd7352a6cb16238910dd69eb59eb6b20e8d5ef38d8b384d6e337d776"
   },
   "outputs_sha256": {
-    "research/comprehensive-report/ogop-research-report.tex": "b15160b501f9a188ae7e5a232249d006bb76a7f4e625587db06572371eebb7a7",
-    "research/comprehensive-report/ogop-research-report.pdf": "d50dc8b94ff1958e0cc2387f7b6c138b97d8350cbc3488c3319f484fa8649bc9",
-    "research/comprehensive-report/ogop-research-report.docx": "f8fb4a967005d1b7b8dbae93eb4f54a8900d367d1e5191b3e21676220716830c"
+    "research/comprehensive-report/ogop-research-report.tex": "890eab0cf04be6e1695fcba8a855f07b0198522b6236b2caaffbbc970e497089",
+    "research/comprehensive-report/ogop-research-report.pdf": "8ae5a5084a58ddc6964faaa84fc8a770285eaa9778ab86313e6eb6eb9616a876",
+    "research/comprehensive-report/ogop-research-report.docx": "5c7ee48e46c545caa9ba8883531b2cf827f404ad216f07fbcfe9133b19f50384"
   },
   "tools": {
     "pandoc": "pandoc 3.9",
@@ -64,8 +64,8 @@
     "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/Variable/TTF/Subset/SourceHanSansCN-VF.ttf",
     "sha256": "25a01e41b5cc99893eb35a6cd2cc7611841dc19eb03cbaf7f0c1de8210f2ba0b",
     "subset_sha256": {
-      "Regular": "5ef99391da0aee940049c1bf8ccbc91ba9f924fbc16ed6c2e7667a50544e3fc6",
-      "Bold": "373b785062926e45bfab85fcb046f31a5d484c2c720058cea5d5101164567828"
+      "Regular": "c30b1577dad4ee9f4a0d9fe5aeaa8fd99737563f32587058deed0846752eab3c",
+      "Bold": "4dbc9a05aa6258ae997fe864cf45f5fc3142ffe285dbca30dc4acebddf4d83be"
     }
   },
   "reproducibility": "Same source and toolchain reproduce content; PDF/DOCX metadata and font/runtime versions can change output bytes. Hashes identify this build."

@@ -24,12 +24,14 @@
 
 ### 正式规范
 
-| 文书 | 版本与状态 | 负责内容 |
+**OGOP v0.1** · 2027-01-01。四份规范和[白皮书](whitepaper/README.md)统一编号。历史引用可查阅[原组件版本对照表](https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/0a643ccc79c8426aeafc86bc515f204baefe8bb1/DOCUMENTATION_MAP.md)。
+
+| 文书 | 版本 | 负责内容 |
 |---|---|---|
-| [Core](specification/core.md) | 0.2-draft.1，草案 | License、Owner、DeviceGrant、epoch、本地派生、运行、转移、撤销、退出和迁移 |
-| [Commerce](specification/commerce.md) | 0.1-draft.5，草案 | 首购退款、资金对账、成交价与首购基数、分成、豁免和首购赠礼 |
-| [Marketplace](specification/marketplace.md) | 0.1-draft.4，草案 | 二级交易状态、原子／非原子结算保护和可选退货 |
-| [Naming](specification/naming.md) | 1.0，正式生效 | 协议与实现身份、版本声明、兼容性声明和独立链命名 |
+| [Core](specification/core.md) | v0.1 | License、Owner、DeviceGrant、epoch、本地派生、运行、转移、撤销、退出和迁移 |
+| [Commerce](specification/commerce.md) | v0.1 | 首购退款、资金对账、成交价与首购基数、分成、豁免和首购赠礼 |
+| [Marketplace](specification/marketplace.md) | v0.1 | 二级交易状态、原子／非原子结算保护和可选退货 |
+| [Naming](specification/naming.md) | v0.1 | 协议与实现身份、版本声明、兼容性声明和独立链命名 |
 
 `specification/` 不保存 README、评审记录、测试代码、生成文件、清单或内部计划。
 
@@ -48,7 +50,7 @@
 | [validation/](validation/core-v0.2/scope.md) | 验证证据 | 保存模型、向量、运行方法和实际报告 |
 | [research/](research/README.md) | 研究 | 保存法源、经济分析、先例与不确定性 |
 
-Core v0.2 的 112 个案例是同一作者维护的内部语义模型验证：35 个接受、77 个拒绝。原 107 个保持不变，新增 5 个管理操作与迁移目标边界案例。它们不验证真实签名、Merkle proof、链最终性、生产合约、硬件、部署、退款、二级交易或跨团队互操作。
+Core v0.1 的 112 个案例是同一作者维护的内部语义模型验证：35 个接受、77 个拒绝。原 107 个保持不变，新增 5 个管理操作与迁移目标边界案例。它们不验证真实签名、Merkle proof、链最终性、生产合约、硬件、部署、退款、二级交易或跨团队互操作。
 
 ## English
 
@@ -70,12 +72,14 @@ The [contribution guide](CONTRIBUTING.md#english), [trademark guide](TRADEMARKS.
 
 ### Formal specifications
 
-| Document | Version and status | Responsibility |
+**OGOP v0.1** · 2027-01-01. The four specifications and the [whitepaper](whitepaper/README.md#english) share one version. See the [previous version table](https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/0a643ccc79c8426aeafc86bc515f204baefe8bb1/DOCUMENTATION_MAP.md#english) for historical references.
+
+| Document | Version | Responsibility |
 |---|---|---|
-| [Core](specification/core.md#english) | 0.2-draft.1, draft | License, Owner, DeviceGrant, epoch, local derivation, execution, transfer, revocation, publisher exit, and migration |
-| [Commerce](specification/commerce.md#english) | 0.1-draft.5, draft | Primary-purchase refunds, funds reconciliation, transaction price and initial-purchase basis, developer share, exemptions, and primary-purchase gifts |
-| [Marketplace](specification/marketplace.md#english) | 0.1-draft.4, draft | Secondary-transaction states, atomic and non-atomic settlement protection, and optional returns |
-| [Naming](specification/naming.md#english) | 1.0, effective | Protocol and implementation identities, version declarations, compatibility claims, and independent-chain naming |
+| [Core](specification/core.md#english) | v0.1 | License, Owner, DeviceGrant, epoch, local derivation, execution, transfer, revocation, publisher exit, and migration |
+| [Commerce](specification/commerce.md#english) | v0.1 | Primary-purchase refunds, funds reconciliation, transaction price and initial-purchase basis, developer share, exemptions, and primary-purchase gifts |
+| [Marketplace](specification/marketplace.md#english) | v0.1 | Secondary-transaction states, atomic and non-atomic settlement protection, and optional returns |
+| [Naming](specification/naming.md#english) | v0.1 | Protocol and implementation identities, version declarations, compatibility claims, and independent-chain naming |
 
 `specification/` does not contain a README, review records, test code, generated files, manifests, or internal plans.
 
@@ -94,4 +98,4 @@ Current implementation facts are maintained in [current status](implementation/c
 | [validation/](validation/core-v0.2/scope.md) | Validation evidence | Preserves models, vectors, execution methods, and actual reports |
 | [research/](research/README.md) | Research | Preserves legal sources, economic analysis, precedent, and uncertainty |
 
-The 112 Core v0.2 cases are internal semantic-model validation maintained by the same author: 35 accepted and 77 rejected. The original 107 cases remain unchanged, and five boundary cases for administrative operations and migration targets were added. They do not validate real signatures, Merkle proofs, chain finality, production contracts, hardware, deployment, refunds, secondary transactions, or cross-team interoperability.
+The 112 Core v0.1 cases are internal semantic-model validation maintained by the same author: 35 accepted and 77 rejected. The original 107 cases remain unchanged, and five boundary cases for administrative operations and migration targets were added. They do not validate real signatures, Merkle proofs, chain finality, production contracts, hardware, deployment, refunds, secondary transactions, or cross-team interoperability.

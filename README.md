@@ -6,8 +6,7 @@
   <a href="brand/README.md"><img src="brand/motion/OGOP-Cycle.svg" width="360" height="270" alt="OGOP 动态标志 · 钥匙归位、方块落位与粒子环绕，24 秒连续循环"></a>
 </p>
 
-[![Core 0.2 draft](https://img.shields.io/badge/Core-0.2%20draft-31579A?style=flat-square)](specification/core.md)
-[![Naming 1.0](https://img.shields.io/badge/Naming-1.0-007963?style=flat-square)](specification/naming.md)
+[![OGOP v0.1](https://img.shields.io/badge/OGOP-v0.1-31579A?style=flat-square)](DOCUMENTATION_MAP.md)
 [![Whitepaper · ZH / EN](https://img.shields.io/badge/Whitepaper-ZH%20%2F%20EN-6855A6?style=flat-square)](whitepaper/README.md)
 [![112 model cases](https://img.shields.io/badge/Core%20cases-112-17676B?style=flat-square)](validation/core-v0.2/report.md)
 [![Windows alpha.2](https://img.shields.io/badge/Windows-alpha.2-8A4C16?style=flat-square)](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md)
@@ -22,7 +21,9 @@ OGOP 是面向买断制电子游戏的开放协议，由 Open Gaming Oasis（OGO
 
 ## 当前状态
 
-[Naming 1.0](specification/naming.md) 已生效。[Core 0.2](specification/core.md)、[Commerce 0.1](specification/commerce.md) 和 [Marketplace 0.1](specification/marketplace.md) 仍是草案。当前重点是 [Issue #3](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3) 的本地演示和外部体验，完整游戏与钱包流程尚待验收。
+**OGOP v0.1**　[Core](specification/core.md) · [Commerce](specification/commerce.md) · [Marketplace](specification/marketplace.md) · [Naming](specification/naming.md)
+
+当前重点是 [Issue #3](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3) 的本地演示和外部体验，完整游戏与钱包流程尚待验收。
 
 ## 从哪里开始
 

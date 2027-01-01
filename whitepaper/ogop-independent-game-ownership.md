@@ -6,7 +6,7 @@
 
 GHOST_AKU · ghost.aku.ai@gmail.com
 
-2026-12-29 · 审阅稿
+OGOP v0.1 · 2027-01-01
 
 **摘要**　游戏商店关闭后，玩家在新电脑上重新安装游戏，仍需证明自己持有许可。购买收据记录了最初的买家，而许可此后可能已经转手。开放游戏所有权协议（OGOP）将许可归属与设备运行分开验证。游戏从公共登记簿核对当前持有人及其授权的设备，在本地生成有期限的运行凭证。此后，玩家可以在凭证有效期内离线游玩。
 
@@ -284,9 +284,9 @@ GHOST_AKU · ghost.aku.ai@gmail.com
 
 | 本文章节 | 规范条款 | 对应内容 |
 |---|---|---|
-| 第 1、3 节 | Core v0.2 §§ 2–5、10 [12] | 权利清单、信任条件、设备登记与发行方退出 |
-| 第 4、5 节 | Core v0.2 §§ 5–8 [12] | 持有序号、撤销、名额冷却与离线期限 |
-| 第 6 节 | Core v0.2 §§ 3、7–9、11–12 [12] | 证据、判定优先级、分叉与验证边界 |
+| 第 1、3 节 | Core v0.1 §§ 2–5、10 [12] | 权利清单、信任条件、设备登记与发行方退出 |
+| 第 4、5 节 | Core v0.1 §§ 5–8 [12] | 持有序号、撤销、名额冷却与离线期限 |
+| 第 6 节 | Core v0.1 §§ 3、7–9、11–12 [12] | 证据、判定优先级、分叉与验证边界 |
 | 第 7 节 | Commerce v0.1 §§ 2、4–5 [13] 及 Marketplace v0.1 §§ 2–5 [14] | 转让资格、分成与交割条件。式（6）、（7）为本文分析模型 |
 
 ## 参考文献
@@ -315,8 +315,8 @@ GHOST_AKU · ghost.aku.ai@gmail.com
 
 [11] B. Laurie, E. Messeri, R. Stradling. Certificate Transparency Version 2.0. IETF, RFC 9162, 2021-12, §§ 1, 2.1.4. <https://www.rfc-editor.org/rfc/rfc9162.html>
 
-[12] Open Gaming Oasis. OGOP Core Specification v0.2. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/573f98132a6731bc3f9a3faf9a9ac08ad4800dce/specification/core.md>
+[12] Open Gaming Oasis. OGOP Core Specification v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/8ef6f1ad62f12528983d6fd194f2f18f972da13b/specification/core.md>
 
-[13] Open Gaming Oasis. OGOP Commerce Adapter Specification v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/573f98132a6731bc3f9a3faf9a9ac08ad4800dce/specification/commerce.md>
+[13] Open Gaming Oasis. OGOP Commerce Adapter Specification v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/8ef6f1ad62f12528983d6fd194f2f18f972da13b/specification/commerce.md>
 
-[14] Open Gaming Oasis. OGOP Marketplace Profile v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/573f98132a6731bc3f9a3faf9a9ac08ad4800dce/specification/marketplace.md>
+[14] Open Gaming Oasis. OGOP Marketplace Profile v0.1. <https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/8ef6f1ad62f12528983d6fd194f2f18f972da13b/specification/marketplace.md>

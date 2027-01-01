@@ -1,14 +1,14 @@
 <a id="ogop-命名版本与兼容性声明规范"></a>
 
-# OGOP 命名、版本与兼容性声明规范 / OGOP Naming, Version, and Compatibility Declaration Specification
+# OGOP 命名、版本与兼容性声明规范 / OGOP Naming, Version, and Compatibility Declaration Specification v0.1
 
 [中文](#中文) | [English](#english)
 
 ## 中文
 
-版本：1.0。状态：正式生效。生效日期：2026-09-14。
+版本：`v0.1`。统一编号日期：2027-01-01。命名规则自 2026-09-14 起持续生效。
 
-本规范是 OGOP 的规范性组成部分，适用于协议名称、实现与发行版名称、版本标识、兼容性声明及独立链身份。本文中的“必须”“不得”为强制要求，“可以”为允许行为。本文版本仅标识本规范，不代表 OGOP 协议、Core 或实现升级。
+本规范是 OGOP 的规范性组成部分，适用于协议名称、实现与发行版名称、版本标识、兼容性声明及独立链身份。本文中的“必须”“不得”为强制要求，“可以”为允许行为。
 
 文档 ID：`OGOP-SPEC-NAMING-0001`。维护者：Open Gaming Oasis（OGO）。与其他文书的关系见[文档地图](../DOCUMENTATION_MAP.md)。
 
@@ -24,9 +24,9 @@
 
 `OGOP by XXX` 后直接附加的版本号必须解释为该提供者的实现或发行版版本。不同提供者独立维护版本序列，相同版本号不表示相同功能或兼容程度。
 
-实现版本与所遵循的协议规范版本必须分别声明。不得以白皮书版本代替技术规范版本，也不得因实现版本提高而暗示其所遵循的协议已经升级。声明多个规范组件时，必须分别标识其版本；如所依据的是草案，必须保留草案标识。
+OGOP v0.1 是首个统一编号的协议版本。Core、Commerce、Marketplace、Naming 和配套白皮书使用同一版本号。编辑修订递增补丁号（如 v0.1.1），协议语义变更递增次版本号（如 v0.2）。
 
-本规范不新增独立的 Core 版本序列，不重新解释已有 Core、白皮书或实现的历史编号。下例仅展示标识结构，不表示实际发布：
+实现与发行版独立编号。兼容性声明必须列明实现版本、适用的 OGOP 版本、所支持的组件及公开规范链接。引用早期版本时须保留原始标识。示例：
 
 ```text
 OGOP by ExampleCorp <实现版本>
@@ -77,9 +77,9 @@ OIP 与 ORC 的分类、编号、批准及修订机制不在本规范中设立�
 
 ## English
 
-Version: 1.0. Status: In force. Effective date: 2026-09-14.
+Version: `v0.1`. Unified numbering: 2027-01-01. The naming rules have been in force since 2026-09-14.
 
-This specification is a normative part of OGOP and applies to the protocol name, implementation and distribution names, version identifiers, compatibility declarations, and independent-chain identity. In this document, “MUST” and “MUST NOT” denote mandatory requirements, and “MAY” denotes permitted behavior. The version of this document identifies this specification only; it does not represent an upgrade of the OGOP protocol, Core, or any implementation.
+This specification is a normative part of OGOP and applies to the protocol name, implementation and distribution names, version identifiers, compatibility declarations, and independent-chain identity. In this document, “MUST” and “MUST NOT” denote mandatory requirements, and “MAY” denotes permitted behavior.
 
 Document ID: `OGOP-SPEC-NAMING-0001`. Maintainer: Open Gaming Oasis (OGO). See the [Documentation Map](../DOCUMENTATION_MAP.md#english) for the relationship to other documents.
 
@@ -95,9 +95,9 @@ Implementers MAY use an independent product name and separately declare OGOP com
 
 A version number appended directly to `OGOP by XXX` MUST be interpreted as the implementation or distribution version of that provider. Different providers maintain their version sequences independently; an identical version number does not indicate identical functionality or degree of compatibility.
 
-The implementation version and the protocol specification version followed MUST be declared separately. A whitepaper version MUST NOT substitute for a technical specification version, nor may an increased implementation version imply that the protocol it follows has been upgraded. When multiple specification components are declared, the version of each MUST be identified separately. If the basis is a draft, the draft designation MUST be retained.
+OGOP v0.1 is the first unified protocol edition. Core, Commerce, Marketplace, Naming and the accompanying whitepaper share one version. Editorial revisions increment the patch number (e.g. v0.1.1). Protocol changes increment the minor number (e.g. v0.2).
 
-This specification does not create an independent Core version sequence and does not reinterpret historical numbering of Core, the whitepaper, or implementations. The following example shows identification structure only and does not represent an actual release:
+Implementations and distributions are versioned independently. Compatibility declarations MUST identify the implementation version, OGOP version, supported components and public specification links. Historical references MUST retain their original identifiers. Example:
 
 ```text
 OGOP by ExampleCorp <implementation version>
