@@ -17,7 +17,7 @@ from docx.shared import Cm, Pt, RGBColor
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-DOCX_PATH = PROJECT_ROOT / "whitepaper" / "open-game-ownership-protocol-whitepaper.docx"
+DOCX_PATH = PROJECT_ROOT / "research/comprehensive-report" / "ogop-research-report.docx"
 SOURCE_PATH = DOCX_PATH.with_suffix(".md")
 source_text = SOURCE_PATH.read_text(encoding="utf-8")
 
@@ -25,7 +25,7 @@ source_text = SOURCE_PATH.read_text(encoding="utf-8")
 def source_metadata(key: str) -> str:
     match = re.search(rf'^{re.escape(key)}:\s*("[^\n]+")\s*$', source_text, re.MULTILINE)
     if match is None:
-        raise ValueError(f"Whitepaper source must declare quoted {key} metadata")
+        raise ValueError(f"Report source must declare quoted {key} metadata")
     return json.loads(match.group(1))
 
 

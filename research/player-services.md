@@ -2,9 +2,9 @@
 
 状态：research，非规范。迁移日期：2026-09-15。
 
-本文件保留白皮书 v0.3 在 `c5327ab07b969f57ca8661cd7830d1644396cd84` 中的分析；本次只迁移和分层，没有重新核验外部来源或改变已接受决定。PlayerBinding／Verified Save 是研究构想，不是新增 wire 对象或已交付服务。已接受产品要求的入口仍为 [Core-next](../proposals/core-next.md)。
+PlayerBinding／Verified Save 是研究构想，不是新增 wire 对象或已交付服务。已接受产品要求的入口仍为 [Core-next](../proposals/core-next.md)。
 
-引用键对应[统一文献库](../whitepaper/references.bib)，来源用途见[来源记录](../whitepaper/sources.md)。返回[研究入口](README.md)或[文档地图](../DOCUMENTATION_MAP.md)。
+引用键对应[统一文献库](comprehensive-report/references.bib)，来源用途见[来源记录](comprehensive-report/sources.md)。返回[研究入口](README.md)或[文档地图](../DOCUMENTATION_MAP.md)。
 
 ## 玩家身份、存档、成就与特殊内容
 

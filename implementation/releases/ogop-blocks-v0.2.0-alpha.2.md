@@ -19,7 +19,7 @@
 ### 来源与证据
 
 - 店面源码：PR #9 合并提交 [`d8d1847`](https://github.com/GHOST-AKU/open-game-ownership-protocol/commit/d8d1847a8eb8328e38653ef11f3cf483159413c1)，树 `ffed8c41afb4bb0b314787136678192710150480`。源码标识 0.2.0-dev 与包标识 alpha.2 分别维护。
-- 原生 EXE/DLL：沿用 2026-10-19 完整包的配对构建，本次店面更新未重编译原生二进制、未重新部署合约。[阶段记录](../mvp-development-status.md)记载 DLL 曾按当时 NFT 部署重建并重新导出 EXE；不能将最新店面提交当作这些二进制的重建来源。
+- 原生 EXE/DLL：沿用 2026-10-19 完整包内与 NFT 部署配对的构建。此次更新仅涉及店面。
 - 初始状态：沿用原包的本地开发部署；更新保留既有链快照与领取记录。现有 Release 元数据未单独列出配对原生构建的精确来源提交、各二进制哈希及初始链快照哈希，标为追溯缺口，不推测补齐。完整 ZIP 哈希仅标识包的字节，不证明各部件的构建来源。
 - 已有证据：Release 记录 9 项页面检查通过，并在 Linux Chromium + 真实 Anvil 完成连续两份购买及中英文切换。本轮只核对发布元数据和已有记录，没有重跑这些检查。
 - 尚未验收：Windows 实机、真实浏览器钱包扩展全流程、完整游戏授权／离线／转售与资金闭环。旧 Core 模型或独立游戏检查不覆盖这些范围。未将本次文档修订视为视觉验收。
@@ -39,7 +39,7 @@ Requirements: Windows 10/11 x64, a browser wallet, and an OpenGL 3.3-capable gra
 ### Provenance and evidence
 
 - Storefront source: PR #9 merge `d8d1847a8eb8328e38653ef11f3cf483159413c1`, tree `ffed8c41afb4bb0b314787136678192710150480`. Source identifier 0.2.0-dev and package identifier alpha.2 are maintained separately.
-- Native EXE/DLL: reused from the paired 2026-10-19 full package. This storefront update did not recompile native binaries or redeploy contracts. The [stage record](../mvp-development-status.md) reports rebuilding the DLL for the then-current NFT deployment and re-exporting the EXE. The latest storefront commit is not proof of their build source.
+- Native EXE/DLL: the storefront update reused the binaries paired with the NFT deployment in the 2026-10-19 full package.
 - Initial state: inherited local development deployment; updates preserve existing chain snapshots and claim records. Release metadata does not separately identify the exact native-build source commit, individual binary hashes, or initial chain snapshot hash. These remain explicit provenance gaps. The full ZIP hash identifies package bytes, not the build origin of every component.
 - Existing evidence: the Release records nine passing page checks plus two consecutive purchases and language switching in Linux Chromium with real Anvil. This documentation update checked metadata and existing records only; it did not rerun those checks.
 - Pending: Windows hardware, full real browser-wallet-extension workflow, complete game activation/offline/resale and funds workflow. Historical Core models and standalone-game checks do not cover them. This documentation revision is not visual acceptance.

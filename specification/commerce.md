@@ -4,8 +4,6 @@
 
 ## 中文
 
-本节中文文本是本规范的维护基准。后附英文为忠实翻译；翻译不改变本草案的版本、状态或政策，若两种语言存在差异，以中文为准。
-
 文档 ID：`OGOP-SPEC-COMMERCE-0001`。版本：`0.1-draft.5`。日期：2026-09-16。
 
 状态：商业规则的版本化设计草案。已接受的首购、收费和分成原则在本文承接；工程映射仍待编码和验证。“须”表示本草案范围内的要求，不表示每项工程选择均已作为协议决策批准，也不表示生产 API、合同或 Core v0.2 扩展已经交付。
@@ -281,8 +279,6 @@ D = min(K, max(P, L))
 更早版本及逐行变化由 Git 历史保存；本表不追溯为早期工程选择补记批准。文档版本递增不代表编码冻结或实现已通过验收。
 
 ## English
-
-The Chinese section is the maintained source of this specification. This English section is a faithful translation; the translation does not change the version, status, or policy of this draft, and the Chinese text controls in case of any discrepancy.
 
 Document ID: `OGOP-SPEC-COMMERCE-0001`. Version: `0.1-draft.5`. Date: 2026-09-16.
 

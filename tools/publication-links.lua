@@ -9,10 +9,12 @@ function Link(link)
     error('OGOP_SOURCE_COMMIT must identify the source commit')
   end
   local target = link.target
-  if target:match('^../') then
-    target = target:sub(4)
+  if target:match('^%.%./%.%./') then
+    target = target:sub(7)
+  elseif target:match('^%.%./') then
+    target = 'research/' .. target:sub(4)
   else
-    target = 'whitepaper/' .. target
+    target = 'research/comprehensive-report/' .. target
   end
   link.target = 'https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/' .. revision .. '/' .. target
   return link

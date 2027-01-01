@@ -75,7 +75,10 @@ def main():
     ap.add_argument('--pandoc',default='pandoc')
     ap.add_argument('--allow-pending-artifacts',action='store_true')
     args=ap.parse_args()
-    files=sorted(p for p in ROOT.rglob('*.md') if not any(x in {'.git','tmp','.codex','.agents','node_modules'} for x in p.relative_to(ROOT).parts))
+    paths = subprocess.check_output(
+        ['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z', '--', '*.md'],
+        cwd=ROOT).decode('utf-8').split('\0')
+    files = sorted(ROOT / p for p in paths if p and (ROOT / p).is_file())
     errors=[]; docs={}; links=0; citations=set()
     for path in files:
         content=path.read_text(encoding='utf-8')
@@ -102,7 +105,7 @@ def main():
                 if fence and mark[0]==fence[0] and len(mark)>=len(fence): fence=None
                 elif fence is None: fence=mark
         if fence: errors.append(f'{path.relative_to(ROOT)}: unclosed code fence')
-    pending={'whitepaper/release-manifest.json'} if args.allow_pending_artifacts else set()
+    pending={'research/comprehensive-report/release-manifest.json'} if args.allow_pending_artifacts else set()
     external=set()
     for path,(ast,anchors) in docs.items():
         for node in walk(ast):
@@ -117,12 +120,12 @@ def main():
             if not dest.is_relative_to(ROOT):
                 errors.append(f'{path.relative_to(ROOT)}: outside repository: {target}');continue
             rel=dest.relative_to(ROOT).as_posix()
-            if not dest.exists() and rel not in pending:
+            if (not dest.exists() or (dest.suffix == '.md' and dest not in docs)) and rel not in pending:
                 errors.append(f'{path.relative_to(ROOT)}: missing target: {target}')
             elif url.fragment and dest.suffix=='.md' and dest in docs:
                 if unquote(url.fragment) not in docs[dest][1]:
                     errors.append(f'{path.relative_to(ROOT)}: missing heading: {target}')
-    keys=set(re.findall(r'@\w+\s*\{\s*([^,]+),',(ROOT/'whitepaper/references.bib').read_text(encoding='utf-8')))
+    keys=set(re.findall(r'@\w+\s*\{\s*([^,]+),',(ROOT/'research/comprehensive-report/references.bib').read_text(encoding='utf-8')))
     for key in citations-keys:errors.append('Unresolved citation: '+key)
     commerce=(ROOT/'specification/commerce.md').read_text(encoding='utf-8')
     plan=(ROOT/'implementation/commerce-marketplace-plan.md').read_text(encoding='utf-8')

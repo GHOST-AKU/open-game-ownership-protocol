@@ -44,8 +44,8 @@ class CommerceArithmeticChecks(unittest.TestCase):
 
 
 class ReleaseManifestChecks(unittest.TestCase):
-    def test_release_metadata_comes_from_whitepaper_front_matter(self):
-        source = (ROOT / "whitepaper" / "open-game-ownership-protocol-whitepaper.md").read_text(encoding="utf-8")
+    def test_release_metadata_comes_from_report_front_matter(self):
+        source = (ROOT / "research/comprehensive-report" / "ogop-research-report.md").read_text(encoding="utf-8")
         metadata = source_metadata()
         self.assertIn(f'date: "{metadata["editorial_date"]}"', source)
         self.assertIn(f'version: "{metadata["display_version"]}"', source)

@@ -6,8 +6,6 @@
 
 ## 中文
 
-> 中文部分是本文件的现有维护基准；英文部分是对应译文。本次双语化仅增加翻译，不改变文档版本或状态。
-
 **OGOP — Open Game Ownership Protocol**
 
 维护者：Open Gaming Oasis（OGO）。
@@ -22,9 +20,9 @@
 
 编辑注（2026-09-18）：文件名已简化，技术判据和组件版本不变。[文档地图](../DOCUMENTATION_MAP.md)说明文书关系；名称与兼容性声明以 [Naming 1.0](naming.md) 为准。
 
-本文件落实 `OGOP-TASK-0001`。命名、电子游戏范围和 Ownership 语义继承 `DECISIONS.md`，不重新裁决。本文定义的设备登记机制、期限公式和迁移流程是本次工程草案，不应被误记为用户此前已冻结的细节。
+设备登记、期限计算和迁移使用 [DECISIONS](../DECISIONS.md) 中的 Ownership 定义。
 
-本文在信任/状态模型范围内取代白皮书 v0.1 的 Activation、LocalCapability 和无条件“有界收敛”描述。v0.1 白皮书可从版本库历史查阅；当前[白皮书](../whitepaper/open-game-ownership-protocol-whitepaper.md)为 v0.3 解释性审阅稿，不替代本文。法律补证、prior art、许可裁决、品牌和生产合约不在 P0 内。
+在信任与状态模型方面，本规范取代白皮书 v0.1 的激活、本地凭证及无条件有界收敛描述。协议概览见[白皮书](../whitepaper/README.md)。
 
 MUST / MUST NOT 表示模型一致性要求，SHOULD 表示有理由时可偏离的建议。时间区间均为左闭右开 `[start,end)`；恰好到期即无效。以下“有效”均指遵守此规范的验证器接受，不意味着无法修改本地游戏绕过验证。
 
@@ -347,8 +345,6 @@ signer 泄露可能在撤销前造成恶意 mint；不能承诺追溯无害化�
 
 ### 13. 依据与设计选择
 
-以下来源在本次起草中直接核对；工程选择属于 OGOP 草案，不是这些标准替 OGOP 背书。
-
 - [RFC 8785 — JCS](https://www.rfc-editor.org/rfc/rfc8785)：规范序列化；本草案进一步禁用数字类型并使用十进制字符串。
 - [EIP-712](https://eips.ethereum.org/EIPS/eip-712)：EVM 结构化签名与域隔离；重放必须由应用的状态或幂等规则解决。
 - [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271)：智能账户签名判定可依赖执行时的账户状态；本草案采用登记时验证、后续证明登记状态的办法。
@@ -358,8 +354,6 @@ signer 泄露可能在撤销前造成恶意 mint；不能承诺追溯无害化�
 本规范不作新颖性成立声明；prior-art comparison matrix 仍由 OGOP-TASK-0002 单独完成。
 
 ## English
-
-> The Chinese section is the existing maintenance source for this document; the English section is its corresponding translation. This bilingualization only adds a translation and does not change the document version or status.
 
 **OGOP — Open Game Ownership Protocol**
 
@@ -375,9 +369,9 @@ Status: Draft P0 trust and state model specification; not an audited or deployab
 
 Editor's note (2026-09-18): the filename has been simplified; the technical criteria and component version are unchanged. The [Documentation Map](../DOCUMENTATION_MAP.md#english) explains the relationships among documents; naming and compatibility claims are governed by [Naming 1.0](naming.md#english).
 
-This document implements `OGOP-TASK-0001`. Naming, videogame scope, and the semantics of Ownership are inherited from `DECISIONS.md` and are not re-adjudicated here. The device registration mechanism, duration formulas, and migration process defined here are engineering-draft choices for this iteration and must not be misrepresented as details previously frozen by the user.
+Device registration, validity periods and migration use the definition of Ownership in [DECISIONS](../DECISIONS.md#english).
 
-Within the trust/state-model scope, this document supersedes the Activation, LocalCapability, and unconditional “bounded convergence” descriptions in whitepaper v0.1. The v0.1 whitepaper remains available from repository history; the current [whitepaper](../whitepaper/open-game-ownership-protocol-whitepaper.md) is a v0.3 explanatory review draft and does not supersede this document. Further legal substantiation, prior art, licensing decisions, branding, and production contracts are outside P0.
+For the trust and state model, this specification supersedes the descriptions of activation, local capabilities and unconditional bounded convergence in whitepaper v0.1. See the [whitepaper](../whitepaper/README.md#english) for an overview.
 
 MUST / MUST NOT denote model-consistency requirements; SHOULD denotes a recommendation that may be departed from when there is a reason. All time intervals are left-closed and right-open, `[start,end)`; validity ends exactly at expiry. “Valid” below means accepted by a verifier that follows this specification; it does not mean a locally modified game cannot bypass verification.
 
@@ -699,8 +693,6 @@ Required traces: normal derivation/run, boundary expiry, rolling refresh, repeat
 Passing the models supports only the claim that “the rules are repeatable and consistent on these inputs.” It does not prove the security of the entire protocol, prove the absence of uncovered states, or constitute production interoperability completed by two independent teams. Before publication as a standard, chain-profile/wire fixtures, cryptographic implementations, a real adversarial prototype, an independent security review, and P1 legal/prior-art/licensing work remain necessary.
 
 ### 13. Sources and Design Choices
-
-The following sources were checked directly during this drafting cycle; the engineering choices are OGOP draft choices and do not imply that these standards endorse OGOP.
 
 - [RFC 8785 — JCS](https://www.rfc-editor.org/rfc/rfc8785): normative serialization; this draft additionally forbids numeric types and uses decimal strings.
 - [EIP-712](https://eips.ethereum.org/EIPS/eip-712): EVM structured signatures and domain separation; replay MUST be addressed by application state or idempotency rules.

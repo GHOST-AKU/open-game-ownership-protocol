@@ -1,14 +1,10 @@
 # OGOP by OGO 验证型 MVP 范围
 
-日期：2026-09-14。状态：已批准的实施范围，尚未完成运行验收。本文不是规范组件或实现发行版，也不修改 Core v0.2。依据：DEC-0028／0029、[Commerce](../specification/commerce.md)、[Marketplace](../specification/marketplace.md)、[Naming 1.0](../specification/naming.md)。
+日期：2026-09-14。状态：已批准的实施范围，尚未完成运行验收。依据：DEC-0028／0029、[Commerce](../specification/commerce.md)、[Marketplace](../specification/marketplace.md)、[Naming 1.0](../specification/naming.md)。
 
-实际签名编码、合约、游戏及验证仍属 #3。Issue #6 曾提出的独立 MVP Transfer Profile 未被采纳为正式组件；实施不能把未批准的映射写成既成协议。
+实施进度、运行包与验证记录见[当前实施状态](current-status.md)。
 
-产品体验、演示脚本与分阶段交付建议见 [MVP 产品策划草案](mvp-product-plan.md)。该草案供讨论，不替代本文已批准范围，也不代表新增技术选型或参数已经获批。
-
-实施进度、运行包与验证记录见[当前实施状态](current-status.md)。独立小游戏的历史启动检查不覆盖授权集成。
-
-验收分两步。先用已有许可证核对设备授权、固定期限离线运行、重启和到期，再用首购和转售检查资金与游戏权限是否同步变化。具体步骤见[激活设计](game-activation-design.md)和[实施任务](game-activation-plan.md)。两步都属于完整 MVP 范围。
+验收分两步。先用已有许可证核对设备授权、固定期限离线运行、重启和到期，再用首购和转售检查资金与游戏权限是否同步变化。具体步骤见[激活设计](game-activation-design.md)。
 
 ## 目标与范围
 

@@ -6,15 +6,13 @@
 
 ## 中文
 
-英文部分是本文件的维护基准；中文部分是对应译文，并按统一阅读顺序置于前面。如两部分出现歧义，以英文部分为准，直至译文得到修正。
-
 **OGOP** 指 **Open Game Ownership Protocol**。**OGO** 指 **Open Gaming Oasis**。这些名称、[静态与动态 Logo](brand/README.md) 和品牌美术用于识别本项目，不作为代码或文档依据 Apache-2.0 或 CC BY 4.0 获得许可。
 
 ### 允许的描述性使用
 
 你可以如实提及本项目、引用规范、链接到规范，或说明软件实现了某个已发布的明确 OGOP 版本或与之兼容。此类提及应保持描述性，并明确软件的实际发布者。不得暗示 OGO 对其进行了测试、认证、赞助或背书。
 
-**OGOP Compatible** 是接受公众和市场监督的自行声明，不是 OGO 认证。声明者须说明规范版本、组件、部署和支持的能力，并为声明提供可核验的证据。游戏、钱包或市场各自只对自己的范围作出声明；支持一种支付渠道并不表示支持所有渠道。交易保护要求见 [Marketplace Profile](specification/marketplace.md)。某项功能仅因其设计出现在本仓库中，不能被视为已经实现；仍被描述为未来工作的功能依然属于未实现范围。
+**OGOP Compatible** 是接受公众和市场监督的自行声明，不是 OGO 认证。声明者须说明规范版本、组件、部署和支持的能力，并为声明提供可核验的证据。游戏、钱包或市场各自只对自己的范围作出声明；支持一种支付渠道并不表示支持所有渠道。交易保护要求见 [Marketplace Profile](specification/marketplace.md)。
 
 ### 实现与独立链名称
 
@@ -28,11 +26,9 @@
 
 只有同时获得单独书面许可且符合适用的已发布计划，方可使用 OGO Logo、容易与其混淆的 Logo，或 **OGO Certified**、**OGOP Certified** 标识。不得以暗示官方商店、钱包、游戏、服务或背书的方式放置这些名称或美术。不得仅凭本仓库添加注册标志，也不得声称某一名称已获准使用或已经注册。
 
-本政策是项目使用声明，不是针对特定司法辖区的商标清查法律意见。现有第三方使用和未来注册问题记录在 `research/p1-0405-2026-09-06/`；公开发布或申请前，必须结合实际国家、商品和服务进行核查。
+公开发布或申请商标前，须按目标国家、商品和服务核查在先使用与注册情况。
 
 ## English
-
-The English section is the maintenance source for this file; the Chinese section is its corresponding translation and appears first to follow the repository's common reading order. If the two sections conflict, this English section controls until the translation is corrected.
 
 **OGOP** means **Open Game Ownership Protocol**. **OGO** means **Open Gaming
 Oasis**. The names, [static and animated logos](brand/README.md#english), and brand artwork identify the project and are not
@@ -51,8 +47,7 @@ deployment, and supported capabilities, and provide verifiable evidence for the
 claim. A game, wallet, or marketplace speaks for its own scope; support for one
 payment channel does not establish support for every channel. See the
 [Marketplace Profile](specification/marketplace.md#english) for transaction
-protection requirements. Features still described as future work are not
-implemented merely because their design appears in this repository.
+protection requirements.
 
 ### Implementation and independent-chain names
 
@@ -86,7 +81,4 @@ official store, wallet, game, service, or endorsement. Do not add a registration
 symbol or claim that a name has been cleared or registered on the basis of this
 repository.
 
-This policy is a project-use statement, not a jurisdiction-specific trademark
-clearance opinion. Existing third-party uses and future registration questions
-are recorded in `research/p1-0405-2026-09-06/` and must be checked for the actual
-countries, goods, and services before a public launch or application.
+Before a public launch or trademark application, check prior use and registrations for the relevant countries, goods and services.

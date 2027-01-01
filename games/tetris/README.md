@@ -45,7 +45,7 @@ OGOP Blocks 0.2.0-dev 使用 Godot 4.6.x 和 C++ 原生扩展。游戏需要与�
 
 ## 既有验证记录的边界
 
-[verification.json](verification.json)和 `tests/` 保存 0.1.0 独立游戏的历史材料，不覆盖当前授权版、C++ 规则迁移、链上合约或钱包联调。旧场景检查针对旧的无授权入口，不能直接当作 0.2.0 的通过结果。这些历史材料不能作为当前集成版的测试或视觉验收记录。
+[verification.json](verification.json) 和 `tests/` 记录 0.1.0 独立游戏的测试结果。
 
 当前完成度见[当前实施状态](../../implementation/current-status.md)。原生库和 EXE 不随源码提交；Windows 运行包通过 [alpha.2 预发布](../../implementation/releases/ogop-blocks-v0.2.0-alpha.2.md)提供。Windows 实机和真实钱包完整流程尚未验收。
 

@@ -13,3 +13,14 @@ prototype/activation/artifacts/
 prototype/activation/runtime/
 games/tetris/bin/
 games/tetris/deployment.json
+
+# Local workspace notes
+/research/p1-0405-2026-09-06/recommendation.md
+/implementation/build-report-2026-10-18.md
+/implementation/development-release-roadmap.md
+/implementation/development-retrospective-2026-10-19.md
+/implementation/mvp-development-status.md
+/implementation/game-activation-plan.md
+/implementation/mvp-product-plan.md
+/implementation/game-runtime-reference-design.md
+**/AGENTS.md

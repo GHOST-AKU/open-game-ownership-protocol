@@ -33,16 +33,15 @@ OGOP 正式采用以下三套动效。它们共用[彩色 SVG](ogop-cover-logo.s
 
 #### 白皮书封面（2026-09-07 确认）
 
-- 白色背景，使用用户提供的 OGOP 图片：`ogop-cover-logo.png`。
-- 来源：用户提供的 1448×1086 RGBA 原始 PNG，原样保存，未重绘或修改像素。
+- 白色背景，使用 OGOP 标志：`ogop-cover-logo.png`。
+- 来源：1448×1086 RGBA 原始 PNG，原样保存，未重绘或修改像素。
 - SHA-256：`C02753642F4B214DC3F635189641E456FE052E96E64D0B78BC1769278F1B0CE8`。
 - 封面不显示 `BY OGO`，去除“钱包控制 · License NFT · 限时本地能力 · 开放生态”口号。
 - 作者署名 `GHOST_AKU`，联系邮箱 `ghost.aku.ai@gmail.com`；保留白皮书标题、版本和日期。
-- 本次仅确认白皮书封面用途；原 OGO 母版、公开项目名称和组织关系不变。
 
 #### OGOP 黑色 Logo（2026-09-08）
 
-- `ogop-black-logo.png`：用户放入品牌目录的黑色 OGOP Logo，原样纳入 Git 保存。
+- `ogop-black-logo.png`：黑色 OGOP 标志。
 - 与彩色封面图片分别保留，不替换现有白皮书封面。
 
 #### OGOP SVG 精修版（2026-09-08）
@@ -55,7 +54,7 @@ OGOP 正式采用以下三套动效。它们共用[彩色 SVG](ogop-cover-logo.s
 
 ### OGO 项目内资产
 
-[`OGO1.0.png`](OGO1.0.png) 是项目内保留的 OGO 预览资产。原始可编辑母版和未纳入项目的素材不随仓库分发；后续修改应以用户确认的原始母版为准。
+[`OGO1.0.png`](OGO1.0.png) 是项目内保留的 OGO 预览资产。原始可编辑母版和未纳入项目的素材不随仓库分发；后续修改应以原始母版为准。
 
 #### 已确认资产
 
@@ -117,9 +116,9 @@ OGOP uses three official animations. Each preserves the lettering, colors, and t
 
 #### Whitepaper cover (approved 2026-09-07)
 
-The white cover uses the original 1448 × 1086 RGBA PNG supplied by the user, with no redrawing or pixel changes. Its SHA-256 is `C02753642F4B214DC3F635189641E456FE052E96E64D0B78BC1769278F1B0CE8`.
+The white cover uses the original 1448 × 1086 RGBA PNG, with no redrawing or pixel changes. Its SHA-256 is `C02753642F4B214DC3F635189641E456FE052E96E64D0B78BC1769278F1B0CE8`.
 
-The cover retains the whitepaper title, version, and author credit (GHOST_AKU, ghost.aku.ai@gmail.com). It omits “BY OGO” and the slogan “钱包控制 · License NFT · 限时本地能力 · 开放生态”. This approval covers the whitepaper only. The OGO master, public project name, and organizational relationship remain unchanged.
+The cover retains the whitepaper title, version, and author credit (GHOST_AKU, ghost.aku.ai@gmail.com). It omits “BY OGO” and the slogan “钱包控制 · License NFT · 限时本地能力 · 开放生态”.
 
 #### Black OGOP logo and vector artwork (2026-09-08)
 

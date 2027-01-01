@@ -23,9 +23,7 @@
 
 当前工程入口：[本地 MVP](../prototype/activation/README.md)、[游戏工程](../games/tetris/README.md)、[原生内核](../native/activation-core/README.md)、[源码导读](code-reading-guide.md)。[MVP 范围](mvp.md)与[商业验收计划](commerce-marketplace-plan.md)继续约束完整验收。本地 sale-only 映射见[本地契约](local-activation-profile.md)，不等同于完整 Core 兼容声明。
 
-[运行库参考设计](game-runtime-reference-design.md)是待审阅、尚未实施的接口重构方案；当前接口以现有内核源码与[激活设计](game-activation-design.md)为入口。
-
-历史证据：[2026-10-18 构建记录](build-report-2026-10-18.md)、[2026-10-18/19 阶段记录](mvp-development-status.md)、[2026-10-19 复盘](development-retrospective-2026-10-19.md)。历史记录中的“未提交”“未发布”只描述其当时状态。[路线图](development-release-roadmap.md)是计划，不是当前进度证明。
+原生接口见[内核源码说明](../native/activation-core/README.md)和[激活设计](game-activation-design.md)。
 
 ## English
 
@@ -48,6 +46,4 @@ See the [alpha.2 record](releases/ogop-blocks-v0.2.0-alpha.2.md#english) for dow
 
 Engineering entries: [local MVP](../prototype/activation/README.md), [game](../games/tetris/README.md), [native core](../native/activation-core/README.md), and [source tour](code-reading-guide.md). The [MVP scope](mvp.md) and [commerce acceptance plan](commerce-marketplace-plan.md) still govern full acceptance. The [local sale-only mapping](local-activation-profile.md) is not a full Core compatibility claim.
 
-The [runtime reference design](game-runtime-reference-design.md) proposes a future API refactor and is awaiting review, not implemented. Use the existing core source and [activation design](game-activation-design.md) for the current interface.
-
-Historical evidence: [2026-10-18 build record](build-report-2026-10-18.md), [2026-10-18/19 stage record](mvp-development-status.md), and [2026-10-19 retrospective](development-retrospective-2026-10-19.md). Statements about uncommitted or unpublished work describe those dates only. The [roadmap](development-release-roadmap.md) is a plan, not proof of current progress.
+See the [native core](../native/activation-core/README.md) and [activation design](game-activation-design.md) for the current API.

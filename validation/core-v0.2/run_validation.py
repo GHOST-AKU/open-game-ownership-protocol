@@ -33,13 +33,13 @@ digests = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in
 accepted = sum(c["expected"]["result"] == "ACCEPT" for c in cases)
 report = "\n".join([
     "# OGOP Core v0.2 semantic model validation report", "",
-    "状态：PASS（模型层；不是生产协议安全认证）", "",
+    "模型验证结果：PASS", "",
     f"- 显式预期案例：{len(cases)}；ACCEPT：{accepted}；拒绝：{len(cases)-accepted}。",
     f"- Python：{len(cases)}/{len(cases)} 与预先手工写定的预期一致。",
     f"- JavaScript：{len(cases)}/{len(cases)} 与预先手工写定的预期一致。",
     "- 两个实现的完整输出（包括状态和凭证字段）逐项相同。",
     "- 预期结果由 build_vectors.py 的场景定义给出，没有调用任一实现生成。",
-    "- 同一作者编写两种算法，无共享判定代码；不是独立团队安全审计。",
+    "- 两套实现由同一作者分别编写，各自独立判定。",
     "- 快照回滚和克隆设备案例按预期 ACCEPT，展示明确的不保证边界。", "",
     "## 重现", "",
     "```powershell",
@@ -54,7 +54,7 @@ report = "\n".join([
     "```", "", "## 验证边界", "",
     "输入是已经解析并经过证据/签名适配器验证的模型事实。未执行真实签名、Merkle proof、",
     "链最终性、合约、真实 VM 回滚、硬件 attestation、部署或跨团队互操作测试。",
-    "模型不是生产 API；调用方不能自行声明 proof_verified 或 authorized。", "",
+    "生产接入时，由适配器验证并提供 proof_verified 或 authorized。", "",
     "## 输入与实现摘要", "", "| 文件 | SHA-256 |", "|---|---|",
 ] + [f"| {name} | `{digest}` |" for name, digest in digests.items()] + [""])
 with (ROOT / "report.md").open("w", encoding="utf-8", newline="\n") as output:

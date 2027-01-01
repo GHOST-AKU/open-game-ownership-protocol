@@ -1,11 +1,11 @@
 # OGOP by OGO：资料来源与证据用途
 
-v0.1 来源访问日期为 2026-09-03；v0.2 增补材料核对日期为 2026-09-06。各条访问日期以 references.bib 为准。下方历史来源保留便于追溯，不表示它们全部仍被当前白皮书正文引用。2026-09-15 的编辑将部分分析和引用移至[研究层](../research/README.md)，不改变已有访问日期或声称重新核验来源。协议结构、状态机和分层方式属于本文提案，不应被误写成来源已经证明的事实。
+各条文献的版本与访问日期见 [references.bib](references.bib)。本页同时收录早期版本使用的来源。
 
 ## v0.2 增补与核验范围
 
-- 当前技术基线为 [Core v0.2](../specification/core.md)，验证边界见 [双模型报告](../validation/core-v0.2/report.md)。本次是文稿整合，未新增生产协议验证。
-- Valist、Madine 等、ERC-4907／5643 与 FlexNet BORROW 的精确源码版本和材料范围见 [P1 来源记录 T01–T11](../research/p1-2026-09-06/sources.md)。未运行这些项目的实验或进行穷尽新颖性检索。
+- 技术基线为 [Core v0.2](../../specification/core.md)，验证结果见[双模型报告](../../validation/core-v0.2/report.md)。
+- Valist、Madine 等、ERC-4907／5643 与 FlexNet BORROW 的精确源码版本和材料范围见 [P1 来源记录 T01–T11](../p1-2026-09-06/sources.md)。未运行这些项目的实验或进行穷尽新颖性检索。
 - 美国法典、Nintendo、Tom Kabinet、法国 Valve/UFC、2011/83 与 2023/2673 修正、CFPB 的定位见同一记录 L01–L11；2019/770、UsedSoft、Vernor 和 ReDigi 也在该研究中重新核对。
 - 法律分析采用已读的 2022 合并文本及 2023/2673 修正原文，未声称核验完整的 2026 各国实施法。
 - RFC 8785 与 EIP-1186 沿用 Core 的已核对依据；JCS 的进一步整数／字段限制属于 OGOP 草案，EIP-1186 证明包本身不证明最终性。

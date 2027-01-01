@@ -1,10 +1,10 @@
 # OGOP Blocks 原生激活与离线运行设计
 
-> 2026-10-18 的原生激活设计。本文说明玩家流程和模块职责，参数属于实现建议。当前进度见[实施状态](current-status.md)，构建过程见[历史记录](build-report-2026-10-18.md)。
+设计日期：2026-10-18。当前进度见[实施状态](current-status.md)。
 
 设备验证、离线计时和棋盘推进都在游戏进程内完成。钱包桥传递请求和证据，最终能否开局或继续游戏由原生内核决定。源码和运行步骤见[本地 MVP 入口](../prototype/activation/README.md)。
 
-规则依据：[白皮书 v0.3](../whitepaper/open-game-ownership-protocol-whitepaper.md)、[Core v0.2 第 6–8 节](../specification/core.md)。完整 MVP 范围继续以 [mvp.md](mvp.md)为准，实施任务见[激活实施计划](game-activation-plan.md)。
+运行规则见 [Core v0.2 第 6–8 节](../specification/core.md)，验收范围见 [MVP](mvp.md)。
 
 ## 1. 这一轮的完成点
 
