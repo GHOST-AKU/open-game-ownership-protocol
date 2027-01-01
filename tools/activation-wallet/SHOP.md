@@ -154,7 +154,7 @@ Windows 更新包提供 `start-shop.cmd`、`start-nft.cmd` 和新的 `start.cmd`
 
 ## 手机钱包购买与游戏激活
 
-手机负责钱包签名，电脑运行商店、开发链和游戏。以下步骤适用于提供 DApp 浏览器及自定义 EVM 网络的 MetaMask Mobile 和 Rabby Mobile。此入口随本次源码提供。已发布的 alpha.2 ZIP 早于本次改动。
+手机负责钱包签名，电脑运行商店、开发链和游戏。以下步骤适用于提供 DApp 浏览器及自定义 EVM 网络的 MetaMask Mobile 和 Rabby Mobile。手机入口需从源码运行，alpha.2 ZIP 尚未包含此功能。
 
 **Android USB 快速接入。** 电脑安装 Android SDK Platform Tools，按上面的步骤启动本地链和商店，在本次源码根目录执行 `npm ci`。手机开启 USB 调试，通过数据线连接并确认电脑指纹。运行 `adb devices` 确认只有一台已授权设备，再运行 `adb reverse tcp:9443 tcp:9443` 和 `npm run mvp:mobile -- --usb`，直接进行下面第 4–6 步。此模式的配对地址为 `http://127.0.0.1:9443`，仅通过 USB 转发，无需配置证书。结束后运行 `adb reverse --remove tcp:9443`。钱包若要求 HTTPS，请使用下列 Wi-Fi 方式。
 

@@ -6,11 +6,9 @@
 
 ## 中文
 
-中文部分是本文件的维护基准；英文部分是对应译文。两部分必须同步更新。中文在前、英文在后的展示顺序适用于下列双语文件，但不改变各文件标明的原始维护基准。
-
 ### 双语维护
 
-项目首页分为[中文](README.md)和[英文](README.en.md)两份文件，正文以中文为准，仓库许可说明以英文为准。两版白皮书也分别维护。其余双语文件在同一份 Markdown 中先中文后英文。译文必须保持文档 ID、版本、状态、规范力度、公式、边界和链接语义一致，不能独立新增规则。若两种语言暂时出现实质差异，以本页列出的维护基准为准，并应尽快修正另一语言。
+项目首页分为[中文](README.md)和[英文](README.en.md)两份文件，正文以中文为准，仓库许可说明以英文为准。两版白皮书也分别维护。其余双语文件在同一份 Markdown 中先中文后英文，两种语言同步更新。译文必须保持文档 ID、版本、状态、规范力度、公式、边界和链接语义一致，不能独立新增规则。若两种语言暂时出现实质差异，以本页列出的维护基准为准，并应尽快修正另一语言。
 
 以下文件以中文为维护基准：`DECISIONS.md`、`DOCUMENTATION_MAP.md`、`RELEASING.md`、`specification/core.md`、`specification/commerce.md`、`specification/marketplace.md`、`specification/naming.md`。
 
@@ -54,11 +52,9 @@ Core v0.2 的 112 个案例是同一作者维护的内部语义模型验证：35
 
 ## English
 
-The Chinese section is the maintenance source for this file; the English section is its corresponding translation. Both sections must be updated together. The Chinese-first, English-second display order applies to the bilingual files listed below, but it does not change the maintenance source identified for each file.
-
 ### Bilingual maintenance
 
-The [Chinese](README.md) and [English](README.en.md) home pages are separate files. Chinese governs the overview and English governs repository licensing. The whitepaper also has separate Chinese and English editions. Each other bilingual file listed below contains the complete Chinese text first and the complete English text second in the same Markdown file. A translation must preserve document IDs, versions, statuses, normative force, formulas, boundaries, and link semantics, and cannot independently add rules. If a material discrepancy temporarily exists between the two languages, the maintenance source identified for that file controls until the other language is corrected.
+The [Chinese](README.md) and [English](README.en.md) home pages are separate files. Chinese governs the overview and English governs repository licensing. The whitepaper also has separate Chinese and English editions. Update both languages together. Each other bilingual file listed below contains the complete Chinese text first and the complete English text second in the same Markdown file. A translation must preserve document IDs, versions, statuses, normative force, formulas, boundaries, and link semantics, and cannot independently add rules. If a material discrepancy temporarily exists between the two languages, the maintenance source identified for that file controls until the other language is corrected.
 
 The following files use Chinese as their maintenance source: `DECISIONS.md`, `DOCUMENTATION_MAP.md`, `RELEASING.md`, `specification/core.md`, `specification/commerce.md`, `specification/marketplace.md`, and `specification/naming.md`.
 

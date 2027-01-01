@@ -4,7 +4,7 @@
 
 ## 中文
 
-更新于 2026-12-29。主线基线为 `573f98132a6731bc3f9a3faf9a9ac08ad4800dce`（[PR #11](https://github.com/GHOST-AKU/open-game-ownership-protocol/pull/11) 合并提交）。以下区分主线、后续工作树与已发运行包。规范仍按[文档地图](../DOCUMENTATION_MAP.md)判定。
+更新于 2026-12-29。主线基线为 `573f98132a6731bc3f9a3faf9a9ac08ad4800dce`（[PR #11](https://github.com/GHOST-AKU/open-game-ownership-protocol/pull/11) 合并提交）。
 
 | 项目 | 当前事实与边界 |
 |---|---|
@@ -27,7 +27,7 @@
 
 ## English
 
-Updated 2026-12-29. Mainline baseline `573f98132a6731bc3f9a3faf9a9ac08ad4800dce` merged [PR #11](https://github.com/GHOST-AKU/open-game-ownership-protocol/pull/11). Mainline, subsequent working-tree changes and published bundles are tracked separately. The [documentation map](../DOCUMENTATION_MAP.md#english) governs specification authority.
+Updated 2026-12-29. Mainline baseline `573f98132a6731bc3f9a3faf9a9ac08ad4800dce` merged [PR #11](https://github.com/GHOST-AKU/open-game-ownership-protocol/pull/11).
 
 | Item | Current fact and boundary |
 |---|---|

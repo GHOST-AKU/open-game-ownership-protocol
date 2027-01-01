@@ -2,7 +2,7 @@
 
 状态：research，非规范。迁移日期：2026-09-15。
 
-PlayerBinding／Verified Save 是研究构想，不是新增 wire 对象或已交付服务。已接受产品要求的入口仍为 [Core-next](../proposals/core-next.md)。
+本文探讨 PlayerBinding 和 Verified Save 的设计。已确定的产品要求见 [Core-next](../proposals/core-next.md)。
 
 引用键对应[统一文献库](comprehensive-report/references.bib)，来源用途见[来源记录](comprehensive-report/sources.md)。返回[研究入口](README.md)或[文档地图](../DOCUMENTATION_MAP.md)。
 
