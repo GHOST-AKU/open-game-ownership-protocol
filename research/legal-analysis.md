@@ -2,9 +2,9 @@
 
 状态：research，非规范。迁移日期：2026-09-15。
 
-本文件保留白皮书 v0.3 在 `c5327ab07b969f57ca8661cd7830d1644396cd84` 中的分析；本次只迁移和分层，没有重新核验外部来源或改变已接受决定。所引法源及各国实施状态沿用原研究日期，不能作为当前法律意见；详细定位与上线缺项见 [P1 法律研究](p1-2026-09-06/legal-scope.md)。
+所引法源及各国实施状态沿用原研究日期，不能作为当前法律意见；详细定位与上线缺项见 [P1 法律研究](p1-2026-09-06/legal-scope.md)。
 
-引用键对应[统一文献库](../whitepaper/references.bib)，来源用途见[来源记录](../whitepaper/sources.md)。返回[研究入口](README.md)或[文档地图](../DOCUMENTATION_MAP.md)。
+引用键对应[统一文献库](comprehensive-report/references.bib)，来源用途见[来源记录](comprehensive-report/sources.md)。返回[研究入口](README.md)或[文档地图](../DOCUMENTATION_MAP.md)。
 
 ## 法律边界与主动转售授权
 

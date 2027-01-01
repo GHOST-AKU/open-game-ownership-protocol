@@ -1,0 +1,72 @@
+{
+  "document": "OGOP comprehensive research report",
+  "version": "2026-12",
+  "status": "research",
+  "verification_scope": "current-inputs",
+  "editorial_date": "2026-12-29",
+  "source_commit": "e29987446ef63c9e335ae480acbbf185c778661d",
+  "source_path": "research/comprehensive-report/ogop-research-report.md",
+  "source_url": "https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/comprehensive-report/ogop-research-report.md",
+  "build_command": "pwsh -File tools/build_release.ps1 -Pandoc <pandoc> -Python <python> -Tectonic <tectonic>",
+  "check_command": "python tools/release_manifest.py verify",
+  "inputs_sha256": {
+    "research/comprehensive-report/ogop-research-report.md": "1373a5367a29426aa841627aad3b2e8f87177748b1d546cc00d6a5982b842c8b",
+    "research/comprehensive-report/references.bib": "b7ed3e14442a8192b66188386acb63c138dfdf29c3d83448b36151d7a144bc6f",
+    "research/comprehensive-report/ogop-numeric.csl": "03d9f5ce6270e2244e50971744f6104d62edf266898ca6663678ccef93961477",
+    "research/comprehensive-report/pandoc-latex-template.tex": "a3738ea8556f05f9b6301146fb0d3223b4b4cb03fdac889cc13146e2a4426ec4",
+    "research/comprehensive-report/pandoc-print.html": "f6503272694d3bdac8713069cd0aa60782d132703c62accb81076035bbd01b25",
+    "tools/print_whitepaper.py": "825019687c27a73ae7f655dc86f3c936f93c26acecbd6be952dc1975bbd7e3b3",
+    "tools/publication_fonts.py": "b2b54f34d2e59618c6fabd9448ed5d628c097361e6ab429a4f65fd5605db05a9",
+    "tools/translations/zh.yaml": "3e355fe98f12f1f52dd7f68e3a0c1cab95f4169c7c3cdfbb3f737984929d66ee",
+    "brand/ogop-cover-logo.png": "c02753642f4b214dc3f635189641e456fe052e96e64d0b78bc1769278f1b0ce8",
+    "tools/whitepaper-tables.lua": "84a6f24686e41073aad1cef32e91c5e01c71f319a67d02fbe9bbc61dbeac317e",
+    "tools/publication-links.lua": "c38b36008f91fa7c6e042c9c1f68e413da443da619097d091c06ec2341c7239d",
+    "tools/style_docx.py": "625485531e8851f3f24ea304adac8ed46b7614a264407ce1ce94428539ae895c",
+    "tools/build_pdf.ps1": "4e7643a7201fee4b68042f4105781060f5dbafbdae46eae666078d2e73442c34",
+    "tools/build_docx.ps1": "8fba9b9da3385425b247ab07abd697c38656e45f8a0e4d926dc81224627193ce",
+    "tools/build_release.ps1": "dbd810780d5e7d9868a094134bd63953af913a38afca246f56ff543321801226",
+    "tools/release_manifest.py": "7dbfbf08dd7352a6cb16238910dd69eb59eb6b20e8d5ef38d8b384d6e337d776"
+  },
+  "outputs_sha256": {
+    "research/comprehensive-report/ogop-research-report.tex": "b15160b501f9a188ae7e5a232249d006bb76a7f4e625587db06572371eebb7a7",
+    "research/comprehensive-report/ogop-research-report.pdf": "d50dc8b94ff1958e0cc2387f7b6c138b97d8350cbc3488c3319f484fa8649bc9",
+    "research/comprehensive-report/ogop-research-report.docx": "f8fb4a967005d1b7b8dbae93eb4f54a8900d367d1e5191b3e21676220716830c"
+  },
+  "tools": {
+    "pandoc": "pandoc 3.9",
+    "tectonic": "Tectonic 0.17.0+20260731"
+  },
+  "python": "3.12.14",
+  "python_packages": {
+    "python-docx": "1.2.0",
+    "lxml": "6.1.1",
+    "fonttools": "4.69.1",
+    "playwright": "1.66.1",
+    "pypdf": "6.21.4"
+  },
+  "tagged_pdf": {
+    "chrome": "159.0.8154.109",
+    "pages": 19,
+    "chapters": 18,
+    "language": "zh-CN",
+    "contents_page": 2,
+    "tables": 4,
+    "heading_tags": {
+      "/H1": 18,
+      "/H2": 32,
+      "/H3": 0
+    }
+  },
+  "platform": "Windows-10-10.0.19045-SP0",
+  "fonts": {
+    "family": "Source Han Sans CN VF",
+    "version": "2.005",
+    "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/Variable/TTF/Subset/SourceHanSansCN-VF.ttf",
+    "sha256": "25a01e41b5cc99893eb35a6cd2cc7611841dc19eb03cbaf7f0c1de8210f2ba0b",
+    "subset_sha256": {
+      "Regular": "5ef99391da0aee940049c1bf8ccbc91ba9f924fbc16ed6c2e7667a50544e3fc6",
+      "Bold": "373b785062926e45bfab85fcb046f31a5d484c2c720058cea5d5101164567828"
+    }
+  },
+  "reproducibility": "Same source and toolchain reproduce content; PDF/DOCX metadata and font/runtime versions can change output bytes. Hashes identify this build."
+}

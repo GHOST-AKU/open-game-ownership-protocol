@@ -1,12 +1,12 @@
 ---
 title: "Open Game Ownership Protocol"
-subtitle: "面向买断制电子游戏的可携带数字使用权协议"
+subtitle: "开放游戏所有权协议综合研究报告"
 author: "GHOST_AKU"
 email: "ghost.aku.ai@gmail.com"
 date: "2026-12-29"
-cover-image: "../brand/ogop-cover-logo.png"
-version: "白皮书 v0.3 审阅稿"
-short-version: "v0.3 Review Draft"
+cover-image: "../../brand/ogop-cover-logo.png"
+version: "综合研究报告 · 2026 年 12 月版"
+short-version: "December 2026"
 lang: zh-CN
 documentclass: article
 geometry: margin=25mm
@@ -41,14 +41,14 @@ The holder signs a device authorization (DeviceGrant) with their wallet. The gam
 
 This path requires the game files, verification materials and the selected chain history. Offline expiry depends on the client enforcing clock and cache rules. A modified program or a restored snapshot may bypass those rules. Continued server access depends on the product’s arrangements and disclosures. Copyright stays with its rights holders. Applicable law governs consumer remedies.
 
-# 文档地位与阅读范围
+# 阅读指南
 
-这份 v0.3 审阅稿于 2026-12-29 修订，面向玩家、开发者和实现者。它在 v0.2 的基础上讨论转让、赠与和商业规则，吸收了此前的独立评审意见。白皮书和各项规范分别编号，阅读时先区分两类规则。
+本报告讨论玩家购买游戏后如何取得、转让和保留使用权。读者可按现有模型和后续设计两条线索阅读。
 
-- **现有模型**按 [Core v0.2-draft.1](../specification/core.md) 判断设备授权、运行和转让。
-- **后续设计**把销售、赠与和赠与回收带来的权限变化列入 [Core-next](../proposals/core-next.md)。订单、费用和交割分别见 [Commerce](../specification/commerce.md) 与 [Marketplace](../specification/marketplace.md)。这些变化尚未进入现有 Core 字段和案例，也不追溯改变旧许可证。
+- **现有模型**按 [Core v0.2-draft.1](../../specification/core.md) 判断设备授权、运行和转让。
+- **后续设计**把销售、赠与和赠与回收带来的权限变化列入 [Core-next](../../proposals/core-next.md)。订单、费用和交割分别见 [Commerce](../../specification/commerce.md) 与 [Marketplace](../../specification/marketplace.md)。这些变化尚未进入现有 Core 字段和案例，也不追溯改变旧许可证。
 
-[文档地图](../DOCUMENTATION_MAP.md)列出各文书的职责和冲突处理顺序。本文沿用 DEC-0028、DEC-0029 和组件规范已接受的语义。下表列出目前可以复核的材料及其限制。
+下表列出各项结论的依据和适用范围。
 
 | 材料 | 当前状态 | 后续验证范围 |
 |---|---|---|
@@ -92,7 +92,7 @@ Valist 的软件许可证与钱包门控、Madine 等的软件许可 NFT 及版�
 
 OGOP 把这些机制组合起来，回答一个具体问题。发行方退出后，谁还能给新设备授权？发行时锁定的许可条款约束后续持有人，登记记录区分每次换手和每批授权，离线期限从证据时间算起。支付争议单独处理。代价是设备登记费用、公开记录带来的关联风险，以及对链和验证资料的依赖。
 
-比较仅覆盖已审材料，未复现先例的部署、性能或安全实验；软件 token 可转移也不证明底层许可可依法转售。完整比较、源码快照和贡献限制见[既有机制分析](../research/related-work.md)与[P1 比较矩阵](../research/p1-2026-09-06/prior-art.md)。
+比较仅覆盖已审材料，未复现先例的部署、性能或安全实验；软件 token 可转移也不证明底层许可可依法转售。完整比较、源码快照和贡献限制见[既有机制分析](../related-work.md)与[P1 比较矩阵](../p1-2026-09-06/prior-art.md)。
 
 # 架构与信任根
 
@@ -185,7 +185,7 @@ OGOP 把这些机制组合起来，回答一个具体问题。发行方退出后
 
 例如，证据时间为周一上午九点，最长离线时长为二十四小时，设备授权周一下午六点到期。即使下午五点重装游戏或更换验证器，同一份证据仍只能用到下午六点，到点即拒绝。若想继续玩，这一次需要重新授权。
 
-普通离线启动可复用有效缓存。新生成凭证才要求足够新的证据。具体字段和计算见 [Core 的激活与本地派生规则](../specification/core.md)。赠与期另有逐次启动签名的设计。
+普通离线启动可复用有效缓存。新生成凭证才要求足够新的证据。具体字段和计算见 [Core 的激活与本地派生规则](../../specification/core.md)。赠与期另有逐次启动签名的设计。
 
 ## 运行验证与可解释结果
 
@@ -218,7 +218,7 @@ OGOP 把这些机制组合起来，回答一个具体问题。发行方退出后
 
 真实时间上的收敛上界依赖链时间与本地时钟误差有界、客户端持续遵守规则且不回滚状态。从提交交易计算，还需要计入最终性等待。恶意主机能够修改程序、回拨时钟或恢复快照，本文不保证其在有限时间内停止运行；也不保证删除旧文件、物理设备唯一或全球离线并发唯一。
 
-RevokeAll、恢复、Burn 和迁移沿用相应边界。跨多个持有阶段累积的旧副本总量不受当前设备配额约束。精确上界、前提与反例见 [Core §8](../specification/core.md)及[模型反例](../validation/core-v0.2/scope.md#反例的意义)。
+RevokeAll、恢复、Burn 和迁移沿用相应边界。跨多个持有阶段累积的旧副本总量不受当前设备配额约束。精确上界、前提与反例见 [Core §8](../../specification/core.md)及[模型反例](../../validation/core-v0.2/scope.md#反例的意义)。
 
 # 发行方退出与链迁移
 
@@ -244,7 +244,7 @@ Mint signer 只授权新发行。每笔授权绑定产品、权利承诺、接�
 
 Verified Save 的设想是认证存档提交者及其授权来源，而不是证明游戏状态诚实。设备密钥可被复制，本地状态也可被修改；高价值成就、排行与赛事仍需服务端验证。存档随许可交付须尊重用户选择与隐私，玩家身份上的作弊限制不变成商店处分 License 的权力。
 
-基础 License 包含所购游戏的未来更新；另付费 DLC、重制版等使用独立许可。不可独立交易的附属内容不拆成交易 token，其转售去向仍待确定。已接受产品要求由 [Core-next §2／4](../proposals/core-next.md)承载；[玩家服务研究](../research/player-services.md)保留 PlayerBinding 示例与存档构想，不表示已发布接口或原生家庭／身份系统。
+基础 License 包含所购游戏的未来更新；另付费 DLC、重制版等使用独立许可。不可独立交易的附属内容不拆成交易 token，其转售去向仍待确定。已接受产品要求由 [Core-next §2／4](../../proposals/core-next.md)承载；[玩家服务研究](../player-services.md)保留 PlayerBinding 示例与存档构想，不表示已发布接口或原生家庭／身份系统。
 
 # 商业适配与退款
 
@@ -271,7 +271,7 @@ Verified Save 的设想是认证存档提交者及其授权来源，而不是证
 
 退款限制须来自当前 Owner 的明确授权，有事先承诺的上限，取消和期限届满按公开规则处理。客服工单、支付未知状态或迟到回复不能变成无限冻结权。完整普通退款同时需要资金返回确认和 Owner 授权的 Burn/Redeem；非原子流程的资金进度与未回收风险单独记录。
 
-精确时序、授权、重试、竞态和恢复／迁移继承见 [Commerce §2–3](../specification/commerce.md)。这些要求需要后续 Core 映射，未纳入 v0.2 的 OPEN_TRANSFER 或现有向量。
+精确时序、授权、重试、竞态和恢复／迁移继承见 [Commerce §2–3](../../specification/commerce.md)。这些要求需要后续 Core 映射，未纳入 v0.2 的 OPEN_TRANSFER 或现有向量。
 
 ## 二级交易的结算保护
 
@@ -291,7 +291,7 @@ Verified Save 的设想是认证存档提交者及其授权来源，而不是证
 
 **销售时，开发者分成已包含在成交价里。** 市场成交和链上点对点销售都适用。市场服务费、网络执行费和税款另列，不改变分成基数。双方直接交易无需缴纳市场费，使用第三方服务时按事先披露的价格付费。
 
-开发者在首购前披露费率与最低费用规则，可以选择零收费，也可以日后降费。最低费以这份许可的实际首购价款为基础，最终分成受本次成交价的比例上限约束。这个上限保护低价交易，无法识别私下另付的价款。基数继承、免费发行、捆绑分配、整数舍入和支持资产见 [Commerce §5.1](../specification/commerce.md#51-已确认的收费约束) 及其配套规则。
+开发者在首购前披露费率与最低费用规则，可以选择零收费，也可以日后降费。最低费以这份许可的实际首购价款为基础，最终分成受本次成交价的比例上限约束。这个上限保护低价交易，无法识别私下另付的价款。基数继承、免费发行、捆绑分配、整数舍入和支持资产见 [Commerce §5.1](../../specification/commerce.md#51-已确认的收费约束) 及其配套规则。
 
 **卖方收款和开发者领取是两件事。** 以本地演示中一笔没有额外费用的交易为例，买家支付 80 DEV，卖家实际收到 72 DEV，另有 8 DEV 足额存入合约，绑定开发者的领取权。这 8 DEV 在领取前应显示为“已分配／待领取”。示例金额只说明这笔交易的去向。
 
@@ -333,7 +333,7 @@ OGOP 的许可承诺不能从 token 本身产生。其主要路线是由权利�
 
 普通首购退款通道关闭，不表示消费者放弃依法成立的撤回、未供给、不符合约定或其他合同请求。资金救济与当前 Owner 的处分授权分别处理，协议期限不替代法律期限。盗窃、越权铸造、破产和法院命令不由链状态自动裁决。
 
-[法律分析](../research/legal-analysis.md)保留原白皮书的法源、辖区限制和论证，[P1 法律研究](../research/p1-2026-09-06/legal-scope.md)列出具体定位及上线缺项。它们是带日期的研究，不是当前各国法律的全面核验或生产法律意见；本文不因文档重构增加法律结论。
+[法律分析](../legal-analysis.md)按辖区整理判例和法源。[专项研究](../p1-2026-09-06/legal-scope.md)列出商业发行前须核实的授权条件。
 
 # DRM 与工程风险
 
@@ -360,13 +360,13 @@ OGOP 的 DRM 目标是提高低成本绕过与持续版本维护的成本，而�
 
 替代首购较强、新增触达较强及两者混合的情景都可能出现。分成不一定弥补首购下降，低价和隐藏对价也限制观测。附属内容转售去向未定时，不能重复计算其价值。试点应公开样本、失败和敏感性，而不把演算示例当作市场效果。
 
-[经济分析](../research/economics.md)保留渠道公式、下载成本例子、净贡献模型和亏损情景；这些是研究工具。[Commerce §5](../specification/commerce.md#53-首购基数计算与分配)才是实际交易收费与舍入的判定来源。
+[经济分析](../economics.md)保留渠道公式、下载成本例子、净贡献模型和亏损情景；这些是研究工具。[Commerce §5](../../specification/commerce.md#53-首购基数计算与分配)才是实际交易收费与舍入的判定来源。
 
 # 验证结果与实施路线
 
 ## 已完成的模型证据
 
-[Core v0.2 的 112 个案例](../validation/core-v0.2/report.md)检查的是同一组授权事实能否得到一致判定。Python 和 JavaScript 两套模型由同一作者分别编写，判定代码相互独立。两套模型的完整输出逐项一致，也都符合事先手写的预期，35 个接受、77 个拒绝。
+[Core v0.2 的 112 个案例](../../validation/core-v0.2/report.md)检查的是同一组授权事实能否得到一致判定。Python 和 JavaScript 两套模型由同一作者分别编写，判定代码相互独立。两套模型的完整输出逐项一致，也都符合事先手写的预期，35 个接受、77 个拒绝。
 
 其中两个接受结果尤其值得注意。恢复旧快照的主机和复制了设备密钥的机器，都可能拿出模型认可的证据。这说明验证器能判断眼前的证据，却无法仅凭这些证据判断主机是否回滚，或密钥是否只存在于一台设备上。
 
@@ -374,7 +374,7 @@ OGOP 的 DRM 目标是提高低成本绕过与持续版本维护的成本，而�
 
 ## 本地原型已经跑通哪些交易
 
-在隔离的本地开发链上，开发账户完成了首购、转售和开发者领取。转售前把付款额度设得过低，交易整体回滚。足额授权后交易成功，重复领取被拒绝。重启后又核对了持有人、待领取余额和既有设备登记回执。环境和金额见[当前实施状态](../implementation/current-status.md)。
+在隔离的本地开发链上，开发账户完成了首购、转售和开发者领取。转售前把付款额度设得过低，交易整体回滚。足额授权后交易成功，重复领取被拒绝。重启后又核对了持有人、待领取余额和既有设备登记回执。环境和金额见[当前实施状态](../../implementation/current-status.md)。
 
 这些检查只覆盖本地销售路径。产品开放时间、首购退款限制、赠与回收、豁免和赠与期运行等扩展仍需各自的验收证据。
 
@@ -382,7 +382,7 @@ OGOP 的 DRM 目标是提高低成本绕过与持续版本维护的成本，而�
 
 生产部署还需要选定链的具体配置、真实签名与证明路径、合约和客户端的故障测试、跨团队互操作及独立安全审查。进入具体市场前，还要核对产品内容权利、适用法律和支付责任。
 
-[MVP 范围](../implementation/mvp.md)规定要交付什么，[实施及验收计划](../implementation/commerce-marketplace-plan.md)列出如何复核结果。
+[MVP 范围](../../implementation/mvp.md)规定要交付什么，[实施及验收计划](../../implementation/commerce-marketplace-plan.md)列出如何复核结果。
 
 ## 后续阶段
 
@@ -398,7 +398,7 @@ OGOP 的 DRM 目标是提高低成本绕过与持续版本维护的成本，而�
 
 采用顺序是玩家共识、独立开发者公测、参考生态，再到行业采用。面向玩家解释持有、激活、转让限制和发行方退出；面向开发者检验集成投入、维护责任和商业影响。钱包、NFT 和证明承担实现职责，理解权利不应依赖 Web3 术语。
 
-早期由独立游戏、小型发行方和愿意实验的商店跑通闭环，公开成功、失败与反对意见。试点关注玩家理解和完成率、钱包摩擦、接入与客服成本、退款互斥、交割一致性、等待与费用、收益变化，以及跨实现和退出路径。具体采集口径见[商业验收计划](../implementation/commerce-marketplace-plan.md#观察指标)。
+早期由独立游戏、小型发行方和愿意实验的商店跑通闭环，公开成功、失败与反对意见。试点关注玩家理解和完成率、钱包摩擦、接入与客服成本、退款互斥、交割一致性、等待与费用、收益变化，以及跨实现和退出路径。具体采集口径见[商业验收计划](../../implementation/commerce-marketplace-plan.md#观察指标)。
 
 测试币演示和小样本反馈不能证明普遍需求或转售收益。试点可以支持扩大采用，也可以暴露需要调整的成本或流程；调整已接受协议语义仍需明确决策，不由演示结果自动生效。
 
@@ -414,11 +414,11 @@ OGOP 是协议，OGO 是参与维护协议并提供实现的组织，OGOP by OGO
 
 商业公司另开独立链时，链须使用独立名称；新账本和独立维持历史的分叉都属于该范围。同一网络运行不同节点或客户端本身不构成独立开链。不兼容的衍生协议同样使用独立协议名称；兼容不证明同链身份或跨链 License 能互认。
 
-精确判定由正式生效的[命名、版本与兼容性声明规范 1.0](../specification/naming.md)负责。该规范不新增 Core 权限，OIP／ORC 编号本身也不表示提案已成为标准。
+精确判定由正式生效的[命名、版本与兼容性声明规范 1.0](../../specification/naming.md)负责。该规范不新增 Core 权限，OIP／ORC 编号本身也不表示提案已成为标准。
 
 ## 许可与采用条件
 
-当前仓库已采用[轻量许可](../README.md#仓库许可)：代码和可复用实现材料按 Apache-2.0，原创规范、白皮书和研究文本按 CC BY 4.0，名称使用须遵守命名规范，[静态与动态标志](../brand/README.md)及认证标识的使用受[品牌说明](../TRADEMARKS.md)约束。该政策不授予规范实现的全面专利权；正式的地区商标检索与审查 和正式标准阶段的专利承诺仍须在实际采用前分别完成。
+当前仓库已采用[轻量许可](../../README.md#仓库许可)：代码和可复用实现材料按 Apache-2.0，原创规范、白皮书和研究文本按 CC BY 4.0，名称使用须遵守命名规范，[静态与动态标志](../../brand/README.md)及认证标识的使用受[品牌说明](../../TRADEMARKS.md)约束。该政策不授予规范实现的全面专利权；正式的地区商标检索与审查和正式标准阶段的专利承诺仍须在实际采用前分别完成。
 
 # 结论
 
@@ -428,14 +428,14 @@ OGOP 是协议，OGO 是参与维护协议并提供实现的组织，OGOP by OGO
 
 # 附录 配套材料与复核路径
 
-[文档地图](../DOCUMENTATION_MAP.md)规定全部文件的职责、版本、权威性和冲突处理。按以下路径继续阅读：
+[文档地图](../../DOCUMENTATION_MAP.md)规定全部文件的职责、版本、权威性和冲突处理。按以下路径继续阅读：
 
-- 实现判定：[Core v0.2-draft.1](../specification/core.md)；后续权限与产品承诺：[Core-next 要求](../proposals/core-next.md)。
-- 交易规则：[Commerce 0.1-draft.5](../specification/commerce.md)与[Marketplace 0.1-draft.4](../specification/marketplace.md)。
-- 名称与声明：[NAMING 1.0](../specification/naming.md)；批准及取代历史：[DECISIONS](../DECISIONS.md)。
-- 实施和证据：[MVP](../implementation/mvp.md)、[商业验收计划](../implementation/commerce-marketplace-plan.md)、[112 案例报告](../validation/core-v0.2/report.md)。
-- 分析及法源：[研究入口](../research/README.md)；来源元数据：[文献库](references.bib)与[来源用途](sources.md)。
-- 发布追溯：[构建说明](../RELEASING.md)说明来源提交、输入哈希和分层检查；具体产物清单随发布文件分发。
+- 实现判定：[Core v0.2-draft.1](../../specification/core.md)；后续权限与产品承诺：[Core-next 要求](../../proposals/core-next.md)。
+- 交易规则：[Commerce 0.1-draft.5](../../specification/commerce.md)与[Marketplace 0.1-draft.4](../../specification/marketplace.md)。
+- 名称与声明：[NAMING 1.0](../../specification/naming.md)；批准及取代历史：[DECISIONS](../../DECISIONS.md)。
+- 实施和证据：[MVP](../../implementation/mvp.md)、[商业验收计划](../../implementation/commerce-marketplace-plan.md)、[112 案例报告](../../validation/core-v0.2/report.md)。
+- 分析及法源：[研究入口](../README.md)；来源元数据：[文献库](references.bib)与[来源用途](sources.md)。
+- 报告版本与构建方法见[构建说明](../../RELEASING.md)。
 
 ## 设备登记与证据复核
 
@@ -451,6 +451,4 @@ OGOP 是协议，OGO 是参与维护协议并提供实现的组织，OGOP by OGO
 
 ## 模型案例复核
 
-原有 107 个案例保持不变。新增 5 个案例覆盖未授权发行方退出、空接收方、RevokeAll nonce、Burn deadline 与空迁移目标。案例还检查期限端点、旧证据重复派生、转让及转回、授权登记幂等、设备名额冷却、委托配额、缺失清单、链冲突和迁移唯一性。详见[模型覆盖范围](../validation/core-v0.2/scope.md)。
-
-本文仍等待新的外部评审；历史评审结论不因本次编辑自动变成通过。PDF／DOCX／TeX 均为 Markdown 的生成产物。
+原有 107 个案例保持不变。新增 5 个案例覆盖未授权发行方退出、空接收方、RevokeAll nonce、Burn deadline 与空迁移目标。案例还检查期限端点、旧证据重复派生、转让及转回、授权登记幂等、设备名额冷却、委托配额、缺失清单、链冲突和迁移唯一性。详见[模型覆盖范围](../../validation/core-v0.2/scope.md)。

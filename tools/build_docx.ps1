@@ -7,15 +7,15 @@ $ErrorActionPreference = "Stop"
 $env:PYTHONUTF8 = "1"
 
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$whitepaperDir = Join-Path $projectRoot "whitepaper"
+$reportDir = Join-Path $projectRoot "research/comprehensive-report"
 if (-not $SourceCommit) { $SourceCommit = git -C $projectRoot rev-parse HEAD }
 if ($SourceCommit -notmatch '^[0-9a-f]{40}$') { throw "SourceCommit must be a full Git commit" }
 $previousCommit = $env:OGOP_SOURCE_COMMIT
 $env:OGOP_SOURCE_COMMIT = $SourceCommit
 
-Push-Location $whitepaperDir
+Push-Location $reportDir
 try {
-    & $pandoc "open-game-ownership-protocol-whitepaper.md" `
+    & $pandoc "ogop-research-report.md" `
         --from "markdown+smart" `
         --data-dir $PSScriptRoot `
         --toc-depth=1 `
@@ -29,7 +29,7 @@ try {
         --resource-path "." `
         --toc `
         --number-sections `
-        --output "open-game-ownership-protocol-whitepaper.docx"
+        --output "ogop-research-report.docx"
     if ($LASTEXITCODE -ne 0) {
         throw "Pandoc exited with code $LASTEXITCODE"
     }

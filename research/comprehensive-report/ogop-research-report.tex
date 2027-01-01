@@ -4,8 +4,8 @@
 \usepackage{xeCJK}
 \defaultfontfeatures{Ligatures=TeX}
 % Use the release fonts when present, or an installed Source Han Sans CN.
-\IfFileExists{../tmp/publication/fonts/SourceHanSansCN-Regular.ttf}{
-  \defaultfontfeatures+{Path=../tmp/publication/fonts/,Extension=.ttf,
+\IfFileExists{../../tmp/publication/fonts/SourceHanSansCN-Regular.ttf}{
+  \defaultfontfeatures+{Path=../../tmp/publication/fonts/,Extension=.ttf,
     UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Regular,
     ItalicFeatures={FakeSlant=0.16},BoldItalicFont=*-Bold}
   \setmainfont{SourceHanSansCN}
@@ -72,8 +72,8 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\sffamily\color{OGOPMuted} OGOP}
-\fancyhead[R]{\footnotesize\sffamily\color{OGOPMuted} Whitepaper v0.3
-Review Draft}
+\fancyhead[R]{\footnotesize\sffamily\color{OGOPMuted} Research Report December
+2026}
 \fancyfoot[C]{\footnotesize\sffamily\color{OGOPMuted}\thepage}
 \renewcommand{\headrulewidth}{0.25pt}
 
@@ -118,18 +118,18 @@ Review Draft}
 \color{OGOPInk}
 \centering
 \vspace*{6mm}
-\includegraphics[width=0.62\textwidth]{../brand/ogop-cover-logo.png}\par
+\includegraphics[width=0.62\textwidth]{../../brand/ogop-cover-logo.png}\par
 \vspace{2mm}
 {\sffamily\bfseries\fontsize{22}{28}\selectfont Open Game Ownership
 Protocol\par}
 \vspace{6mm}
-{\sffamily\fontsize{13}{19}\selectfont 面向买断制电子游戏的可携带数字使用权协议\par}
+{\sffamily\fontsize{13}{19}\selectfont 开放游戏所有权协议综合研究报告\par}
 \vfill
 {\sffamily\large GHOST\_AKU\par}
 \vspace{3mm}
 {\sffamily\normalsize\href{mailto:ghost.aku.ai@gmail.com}{\nolinkurl{ghost.aku.ai@gmail.com}}\par}
 \vspace{12mm}
-{\sffamily\large 白皮书 v0.3 审阅稿\par}
+{\sffamily\large 综合研究报告 · 2026 年 12 月版\par}
 \vspace{3mm}
 {\sffamily\normalsize 2026-12-29\par}
 \vfill
@@ -182,29 +182,26 @@ Applicable law governs consumer remedies.
 
 \Needspace{12\baselineskip}
 
-\section{文档地位与阅读范围}\label{ux6587ux6863ux5730ux4f4dux4e0eux9605ux8bfbux8303ux56f4}
+\section{阅读指南}\label{ux9605ux8bfbux6307ux5357}
 
-这份 v0.3 审阅稿于 2026-12-29 修订，面向玩家、开发者和实现者。它在 v0.2
-的基础上讨论转让、赠与和商业规则，吸收了此前的独立评审意见。白皮书和各项规范分别编号，阅读时先区分两类规则。
+本报告讨论玩家购买游戏后如何取得、转让和保留使用权。读者可按现有模型和后续设计两条线索阅读。
 
 \begin{itemize}
 \tightlist
 \item
   \textbf{现有模型}按
-  \href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/core.md}{Core
+  \href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/core.md}{Core
   v0.2-draft.1} 判断设备授权、运行和转让。
 \item
   \textbf{后续设计}把销售、赠与和赠与回收带来的权限变化列入
-  \href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/proposals/core-next.md}{Core-next}。订单、费用和交割分别见
-  \href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/commerce.md}{Commerce}
+  \href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/proposals/core-next.md}{Core-next}。订单、费用和交割分别见
+  \href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/commerce.md}{Commerce}
   与
-  \href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/marketplace.md}{Marketplace}。这些变化尚未进入现有
+  \href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/marketplace.md}{Marketplace}。这些变化尚未进入现有
   Core 字段和案例，也不追溯改变旧许可证。
 \end{itemize}
 
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/DOCUMENTATION_MAP.md}{文档地图}列出各文书的职责和冲突处理顺序。本文沿用
-DEC-0028、DEC-0029
-和组件规范已接受的语义。下表列出目前可以复核的材料及其限制。
+下表列出各项结论的依据和适用范围。
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -284,7 +281,7 @@ OGOP
 把这些机制组合起来，回答一个具体问题。发行方退出后，谁还能给新设备授权？发行时锁定的许可条款约束后续持有人，登记记录区分每次换手和每批授权，离线期限从证据时间算起。支付争议单独处理。代价是设备登记费用、公开记录带来的关联风险，以及对链和验证资料的依赖。
 
 比较仅覆盖已审材料，未复现先例的部署、性能或安全实验；软件 token
-可转移也不证明底层许可可依法转售。完整比较、源码快照和贡献限制见\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/research/related-work.md}{既有机制分析}与\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/research/p1-2026-09-06/prior-art.md}{P1
+可转移也不证明底层许可可依法转售。完整比较、源码快照和贡献限制见\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/related-work.md}{既有机制分析}与\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/p1-2026-09-06/prior-art.md}{P1
 比较矩阵}。
 
 \Needspace{12\baselineskip}
@@ -439,7 +436,7 @@ Core 的登记规则。
 例如，证据时间为周一上午九点，最长离线时长为二十四小时，设备授权周一下午六点到期。即使下午五点重装游戏或更换验证器，同一份证据仍只能用到下午六点，到点即拒绝。若想继续玩，这一次需要重新授权。
 
 普通离线启动可复用有效缓存。新生成凭证才要求足够新的证据。具体字段和计算见
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/core.md}{Core
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/core.md}{Core
 的激活与本地派生规则}。赠与期另有逐次启动签名的设计。
 
 \subsection{运行验证与可解释结果}\label{ux8fd0ux884cux9a8cux8bc1ux4e0eux53efux89e3ux91caux7ed3ux679c}
@@ -495,8 +492,8 @@ Owner，也不恢复旧设备授权。赠与期内的有限回收是新增、事
 
 RevokeAll、恢复、Burn
 和迁移沿用相应边界。跨多个持有阶段累积的旧副本总量不受当前设备配额约束。精确上界、前提与反例见
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/core.md}{Core
-§8}及\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/validation/core-v0.2/scope.md\#反例的意义}{模型反例}。
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/core.md}{Core
+§8}及\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/validation/core-v0.2/scope.md\#反例的意义}{模型反例}。
 
 \Needspace{12\baselineskip}
 
@@ -540,8 +537,8 @@ License 的权力。
 基础 License 包含所购游戏的未来更新；另付费
 DLC、重制版等使用独立许可。不可独立交易的附属内容不拆成交易
 token，其转售去向仍待确定。已接受产品要求由
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/proposals/core-next.md}{Core-next
-§2／4}承载；\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/research/player-services.md}{玩家服务研究}保留
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/proposals/core-next.md}{Core-next
+§2／4}承载；\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/player-services.md}{玩家服务研究}保留
 PlayerBinding 示例与存档构想，不表示已发布接口或原生家庭／身份系统。
 
 \Needspace{12\baselineskip}
@@ -594,7 +591,7 @@ entitlement 再最终 mint；临时资格与正式 License
 Owner 授权的 Burn/Redeem；非原子流程的资金进度与未回收风险单独记录。
 
 精确时序、授权、重试、竞态和恢复／迁移继承见
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/commerce.md}{Commerce
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/commerce.md}{Commerce
 §2--3}。这些要求需要后续 Core 映射，未纳入 v0.2 的 OPEN\_TRANSFER
 或现有向量。
 
@@ -626,7 +623,7 @@ Transfer，保持支付服务在运行信任根之外。
 市场成交和链上点对点销售都适用。市场服务费、网络执行费和税款另列，不改变分成基数。双方直接交易无需缴纳市场费，使用第三方服务时按事先披露的价格付费。
 
 开发者在首购前披露费率与最低费用规则，可以选择零收费，也可以日后降费。最低费以这份许可的实际首购价款为基础，最终分成受本次成交价的比例上限约束。这个上限保护低价交易，无法识别私下另付的价款。基数继承、免费发行、捆绑分配、整数舍入和支持资产见
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/commerce.md\#51-已确认的收费约束}{Commerce
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/commerce.md\#51-已确认的收费约束}{Commerce
 §5.1} 及其配套规则。
 
 \textbf{卖方收款和开发者领取是两件事。}
@@ -690,8 +687,7 @@ OGOP 的许可承诺不能从 token
 Owner
 的处分授权分别处理，协议期限不替代法律期限。盗窃、越权铸造、破产和法院命令不由链状态自动裁决。
 
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/research/legal-analysis.md}{法律分析}保留原白皮书的法源、辖区限制和论证，\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/research/p1-2026-09-06/legal-scope.md}{P1
-法律研究}列出具体定位及上线缺项。它们是带日期的研究，不是当前各国法律的全面核验或生产法律意见；本文不因文档重构增加法律结论。
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/legal-analysis.md}{法律分析}按辖区整理判例和法源。\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/p1-2026-09-06/legal-scope.md}{专项研究}列出商业发行前须核实的授权条件。
 
 \Needspace{12\baselineskip}
 
@@ -749,7 +745,7 @@ License；反过来，拥有 License 也不证明其游戏行为没有作弊。
 
 替代首购较强、新增触达较强及两者混合的情景都可能出现。分成不一定弥补首购下降，低价和隐藏对价也限制观测。附属内容转售去向未定时，不能重复计算其价值。试点应公开样本、失败和敏感性，而不把演算示例当作市场效果。
 
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/research/economics.md}{经济分析}保留渠道公式、下载成本例子、净贡献模型和亏损情景；这些是研究工具。\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/commerce.md\#53-首购基数计算与分配}{Commerce
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/economics.md}{经济分析}保留渠道公式、下载成本例子、净贡献模型和亏损情景；这些是研究工具。\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/commerce.md\#53-首购基数计算与分配}{Commerce
 §5}才是实际交易收费与舍入的判定来源。
 
 \Needspace{12\baselineskip}
@@ -758,7 +754,7 @@ License；反过来，拥有 License 也不证明其游戏行为没有作弊。
 
 \subsection{已完成的模型证据}\label{ux5df2ux5b8cux6210ux7684ux6a21ux578bux8bc1ux636e}
 
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/validation/core-v0.2/report.md}{Core
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/validation/core-v0.2/report.md}{Core
 v0.2 的 112 个案例}检查的是同一组授权事实能否得到一致判定。Python 和
 JavaScript
 两套模型由同一作者分别编写，判定代码相互独立。两套模型的完整输出逐项一致，也都符合事先手写的预期，35
@@ -771,7 +767,7 @@ JavaScript
 
 \subsection{本地原型已经跑通哪些交易}\label{ux672cux5730ux539fux578bux5df2ux7ecfux8dd1ux901aux54eaux4e9bux4ea4ux6613}
 
-在隔离的本地开发链上，开发账户完成了首购、转售和开发者领取。转售前把付款额度设得过低，交易整体回滚。足额授权后交易成功，重复领取被拒绝。重启后又核对了持有人、待领取余额和既有设备登记回执。环境和金额见\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/implementation/current-status.md}{当前实施状态}。
+在隔离的本地开发链上，开发账户完成了首购、转售和开发者领取。转售前把付款额度设得过低，交易整体回滚。足额授权后交易成功，重复领取被拒绝。重启后又核对了持有人、待领取余额和既有设备登记回执。环境和金额见\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/implementation/current-status.md}{当前实施状态}。
 
 这些检查只覆盖本地销售路径。产品开放时间、首购退款限制、赠与回收、豁免和赠与期运行等扩展仍需各自的验收证据。
 
@@ -779,8 +775,8 @@ JavaScript
 
 生产部署还需要选定链的具体配置、真实签名与证明路径、合约和客户端的故障测试、跨团队互操作及独立安全审查。进入具体市场前，还要核对产品内容权利、适用法律和支付责任。
 
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/implementation/mvp.md}{MVP
-范围}规定要交付什么，\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/implementation/commerce-marketplace-plan.md}{实施及验收计划}列出如何复核结果。
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/implementation/mvp.md}{MVP
+范围}规定要交付什么，\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/implementation/commerce-marketplace-plan.md}{实施及验收计划}列出如何复核结果。
 
 \subsection{后续阶段}\label{ux540eux7eedux9636ux6bb5}
 
@@ -808,7 +804,7 @@ DEC-0029，下一步要让两名玩家用两个真实密钥钱包，在同一条
 采用顺序是玩家共识、独立开发者公测、参考生态，再到行业采用。面向玩家解释持有、激活、转让限制和发行方退出；面向开发者检验集成投入、维护责任和商业影响。钱包、NFT
 和证明承担实现职责，理解权利不应依赖 Web3 术语。
 
-早期由独立游戏、小型发行方和愿意实验的商店跑通闭环，公开成功、失败与反对意见。试点关注玩家理解和完成率、钱包摩擦、接入与客服成本、退款互斥、交割一致性、等待与费用、收益变化，以及跨实现和退出路径。具体采集口径见\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/implementation/commerce-marketplace-plan.md\#观察指标}{商业验收计划}。
+早期由独立游戏、小型发行方和愿意实验的商店跑通闭环，公开成功、失败与反对意见。试点关注玩家理解和完成率、钱包摩擦、接入与客服成本、退款互斥、交割一致性、等待与费用、收益变化，以及跨实现和退出路径。具体采集口径见\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/implementation/commerce-marketplace-plan.md\#观察指标}{商业验收计划}。
 
 测试币演示和小样本反馈不能证明普遍需求或转售收益。试点可以支持扩大采用，也可以暴露需要调整的成本或流程；调整已接受协议语义仍需明确决策，不由演示结果自动生效。
 
@@ -832,16 +828,15 @@ OGOP 是协议，OGO 是参与维护协议并提供实现的组织，OGOP by OGO
 商业公司另开独立链时，链须使用独立名称；新账本和独立维持历史的分叉都属于该范围。同一网络运行不同节点或客户端本身不构成独立开链。不兼容的衍生协议同样使用独立协议名称；兼容不证明同链身份或跨链
 License 能互认。
 
-精确判定由正式生效的\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/naming.md}{命名、版本与兼容性声明规范
+精确判定由正式生效的\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/naming.md}{命名、版本与兼容性声明规范
 1.0}负责。该规范不新增 Core 权限，OIP／ORC
 编号本身也不表示提案已成为标准。
 
 \subsection{许可与采用条件}\label{ux8bb8ux53efux4e0eux91c7ux7528ux6761ux4ef6}
 
-当前仓库已采用\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/README.md\#仓库许可}{轻量许可}：代码和可复用实现材料按
+当前仓库已采用\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/README.md\#仓库许可}{轻量许可}：代码和可复用实现材料按
 Apache-2.0，原创规范、白皮书和研究文本按 CC BY
-4.0，名称使用须遵守命名规范，\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/brand/README.md}{静态与动态标志}及认证标识的使用受\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/TRADEMARKS.md}{品牌说明}约束。该政策不授予规范实现的全面专利权；正式的地区商标检索与审查
-和正式标准阶段的专利承诺仍须在实际采用前分别完成。
+4.0，名称使用须遵守命名规范，\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/brand/README.md}{静态与动态标志}及认证标识的使用受\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/TRADEMARKS.md}{品牌说明}约束。该政策不授予规范实现的全面专利权；正式的地区商标检索与审查和正式标准阶段的专利承诺仍须在实际采用前分别完成。
 
 \Needspace{12\baselineskip}
 
@@ -857,28 +852,28 @@ Apache-2.0，原创规范、白皮书和研究文本按 CC BY
 \section{附录
 配套材料与复核路径}\label{ux9644ux5f55-ux914dux5957ux6750ux6599ux4e0eux590dux6838ux8defux5f84}
 
-\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/DOCUMENTATION_MAP.md}{文档地图}规定全部文件的职责、版本、权威性和冲突处理。按以下路径继续阅读：
+\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/DOCUMENTATION_MAP.md}{文档地图}规定全部文件的职责、版本、权威性和冲突处理。按以下路径继续阅读：
 
 \begin{itemize}
 \tightlist
 \item
-  实现判定：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/core.md}{Core
-  v0.2-draft.1}；后续权限与产品承诺：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/proposals/core-next.md}{Core-next
+  实现判定：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/core.md}{Core
+  v0.2-draft.1}；后续权限与产品承诺：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/proposals/core-next.md}{Core-next
   要求}。
 \item
-  交易规则：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/commerce.md}{Commerce
-  0.1-draft.5}与\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/marketplace.md}{Marketplace
+  交易规则：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/commerce.md}{Commerce
+  0.1-draft.5}与\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/marketplace.md}{Marketplace
   0.1-draft.4}。
 \item
-  名称与声明：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/specification/naming.md}{NAMING
-  1.0}；批准及取代历史：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/DECISIONS.md}{DECISIONS}。
+  名称与声明：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/specification/naming.md}{NAMING
+  1.0}；批准及取代历史：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/DECISIONS.md}{DECISIONS}。
 \item
-  实施和证据：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/implementation/mvp.md}{MVP}、\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/implementation/commerce-marketplace-plan.md}{商业验收计划}、\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/validation/core-v0.2/report.md}{112
+  实施和证据：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/implementation/mvp.md}{MVP}、\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/implementation/commerce-marketplace-plan.md}{商业验收计划}、\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/validation/core-v0.2/report.md}{112
   案例报告}。
 \item
-  分析及法源：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/research/README.md}{研究入口}；来源元数据：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/whitepaper/references.bib}{文献库}与\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/whitepaper/sources.md}{来源用途}。
+  分析及法源：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/README.md}{研究入口}；来源元数据：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/comprehensive-report/references.bib}{文献库}与\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/research/comprehensive-report/sources.md}{来源用途}。
 \item
-  发布追溯：\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/RELEASING.md}{构建说明}说明来源提交、输入哈希和分层检查；具体产物清单随发布文件分发。
+  报告版本与构建方法见\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/RELEASING.md}{构建说明}。
 \end{itemize}
 
 \subsection{设备登记与证据复核}\label{ux8bbeux5907ux767bux8bb0ux4e0eux8bc1ux636eux590dux6838}
@@ -915,10 +910,7 @@ block hash、ownerOf 回复或 EIP-1186 的证明包不足以证明链最终性�
 
 原有 107 个案例保持不变。新增 5
 个案例覆盖未授权发行方退出、空接收方、RevokeAll nonce、Burn deadline
-与空迁移目标。案例还检查期限端点、旧证据重复派生、转让及转回、授权登记幂等、设备名额冷却、委托配额、缺失清单、链冲突和迁移唯一性。详见\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/6c09aef2aca74d83f44c5a668090b606d5931a71/validation/core-v0.2/scope.md}{模型覆盖范围}。
-
-本文仍等待新的外部评审；历史评审结论不因本次编辑自动变成通过。PDF／DOCX／TeX
-均为 Markdown 的生成产物。
+与空迁移目标。案例还检查期限端点、旧证据重复派生、转让及转回、授权登记幂等、设备名额冷却、委托配额、缺失清单、链冲突和迁移唯一性。详见\href{https://github.com/GHOST-AKU/open-game-ownership-protocol/blob/e29987446ef63c9e335ae480acbbf185c778661d/validation/core-v0.2/scope.md}{模型覆盖范围}。
 
 \Needspace{12\baselineskip}
 

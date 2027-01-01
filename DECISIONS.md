@@ -6,11 +6,7 @@
 
 ## 中文
 
-中文部分是当前维护基准；后附英文翻译。翻译不改变本文版本、状态或协议决定。
-
-本文件记录已经确认、后续线程不得擅自推翻的决定。候选想法和未解决问题不放入“已决定”。
-
-本文保存批准理由、取代关系和历史，不代替当前规范正文；适用来源与冲突处理见[文档地图](DOCUMENTATION_MAP.md)。DEC-0027 已由 [Naming 1.0](specification/naming.md)承接，DEC-0028 由 [Commerce §5](specification/commerce.md#53-首购基数计算与分配)承接，DEC-0029 由 [MVP 范围](implementation/mvp.md)承接。以下历史记录中的旧公式、旧阶段与当时未决项，须结合明确取代关系阅读。
+决定的适用范围见[文档地图](DOCUMENTATION_MAP.md)。DEC-0027 已由 [Naming 1.0](specification/naming.md)承接，DEC-0028 由 [Commerce §5](specification/commerce.md#53-首购基数计算与分配)承接，DEC-0029 由 [MVP 范围](implementation/mvp.md)承接。
 
 ### OGOP-DEC-0001：正式命名
 
@@ -98,22 +94,20 @@
 
 - 状态：Recorded, unresolved（2026-09-07）
 - 决定：记录 GitHub Issue #1（初始转让锁）和 #2（社区优先采用）作为下一阶段候选输入；两者不是已批准的 Core、白皮书或品牌改动。
-- 证据：GitHub API 当前对两者都显示作者 `GHOST-AKU`；仓库元数据不区分用户直接创建和通过 ChatGPT 创建。Issue 原文保留在 GitHub，交接文档只记录其范围与边界。
-- 顺序：下一线程先由用户选择优先 Issue；在选择前不实现、不回写、不创建额外治理服务。
 
 ### OGOP-DEC-0016：首购退款与转售资格
 
 - 状态：Accepted direction（2026-09-09）；具体接口与测试待实现。
 - 决定：保留游戏／版本预先披露的正式发售时间基准和独立订单普通首购退款生命周期。普通转让同时要求产品开放、该订单普通路径退出和不存在有效 Owner 退款处理中限制。
 - 权限：退款处理限制来自当前 Owner 明确授权，有预先承诺的上限，不由商店内部状态任意延长；等待期间保留正常使用。转售后原订单普通路径保持关闭，其他合同、法定救济与拒付独立处理，后续争议不自动冻结或销毁下游 License。
-- 版本：本轮确认的是用户要求保留的设计方向，不追溯修改 Core v0.2 或现有 107 个案例。#1 的 mint 后最短持有期方案不是当前文本采用的基准。
+- 版本：Core v0.2 保留原有转移规则。#1 提出的 mint 后最短持有期方案未获采用。
 
 ### OGOP-DEC-0017：首购、二级结算与可选退货分离
 
 - 状态：Accepted principle（2026-09-09）；市场 profile 和兼容要求为待验证工程草案。
 - 决定：一级市场处理普通首购退款资格；二级市场优先保障成交与结算正确性；成交后退货是可选市场服务，不是所有 License 的 Core 权利。尽量通过正确结算减少事后退款。
-- 边界：本轮不新增支付运行信任根、发行方回收权或管理员冻结权限；新反向转让不恢复历史授权或原始首购退款权。
-- 落地：白皮书解释设计，Commerce Adapter 承接详细资金与首购规则，Marketplace Profile 承接二级流程。原子参考、法币保障安排、状态名及兼容最低要求是本轮工程建议，不标为已实现或最终冻结。
+- 边界：该设计不增加支付运行信任根、发行方回收权或管理员冻结权限；新反向转让不恢复历史授权或原始首购退款权。
+- 落地：白皮书解释设计，Commerce Adapter 承接详细资金与首购规则，Marketplace Profile 承接二级流程。原子参考、法币保障安排、状态名及兼容最低要求属于工程建议。
 
 ### OGOP-DEC-0018：持续拥有、内容与退出交付
 
@@ -171,15 +165,14 @@
 - 采纳：补充签名数据库、联盟登记与公共链的选择依据，以及转售对首购贡献、二级分成、后续消费和新增成本的净影响；情景和演算不冒充实证。
 - 赠与：拒绝加入无条件赠与通道。反套利是动机，限期回收和转出限制是手段；豁免费用不豁免条件，也不声称隐藏买卖已被消除。
 - 分层：沿用现有白皮书、Core 扩展、Commerce 与 Marketplace 结构。白皮书说明动机和边界，运行参考方案写入 Core 扩展；第三方实现、部署、安全审计和市场验证属于后续实施，不作为本轮白皮书任务。
-- 运行草案：用户批准细化赠与运行与回收语义；本轮提出 Owner 设备授权、设备启动签名、公开状态检查及持续会话处理的参考方案。该批准不等于消息编码、检查参数或新兼容规则已经冻结，也不构成 Core v0.2 或 107 个案例的变更。
+- 赠与运行草案：Owner 授权设备，设备签署启动证明，客户端检查公开状态。消息编码、检查参数和兼容规则待定。
 
 ### OGOP-DEC-0025：白皮书 v0.3 与中性文档样式
 
 - 状态：Accepted（2026-09-11）。
-- 版本：用户明确选择升为白皮书 v0.3 审阅稿，记录三类转移、赠与、商业模型和独立评审修订的实质扩展。Core v0.2-draft.1、107 个案例及各配套规范的版本分别维护，不用白皮书升版表示实现或验证完成。
+- 版本：白皮书 v0.3 记录三类转移、赠与、商业模型和独立评审修订。
 - 显示：PDF 与 Word 的标题、目录和引用统一为黑色，保留链接功能；Word 清除会覆盖显式颜色的主题色，表头改为中性灰。原始品牌图像不改。
 - 引用：使用同一编号引用样式；有实际发布日期的来源保留其日期，无发布日期的网页显示已有访问日期，不用“不详”占位，也不将访问日期冒充发表日期。
-- Issue：用户授权检查并关闭已完成项。按实时验收条目核对后，#1 尚缺新增可执行向量，#2 尚缺完整公开的版本化兼容最低要求，均保留 OPEN；没有把后续生产任务列为本次白皮书修复的前提。
 
 ### OGOP-DEC-0026：命名、实现版本与独立链身份
 
@@ -193,7 +186,6 @@
 ### OGOP-DEC-0027：命名规则作为正式协议规范生效
 
 - 状态：Effective（2026-09-14）；取代 0026 的交接文档定位及独立链判据待定表述。
-- 授权：用户明确要求将已讨论内容直接写成正式有效的协议内容，而非交接备忘。
 - 规范：[Naming](specification/naming.md) 1.0 是协议规范性组成部分，规定协议／实现身份、分别声明版本、兼容声明的范围与证据、偏差处置、独立链及不兼容协议分叉的命名义务。
 - 独立链：作为独立网络提供，自行确立被接受的状态历史及网络治理或共识安排，包括新账本或独立维持历史的分叉；同一网络的节点或客户端部署本身不属于独立开链。
 - 生效边界：规则正式生效与生产验证分别表述；不修改既有 Core 状态语义、License 权利或 107 个案例。OIP/ORC 的编号、分类和批准流程未由本规范设立。
@@ -217,52 +209,9 @@
 - 顺序：先本地开发链，再公开测试网及外部体验；真实支付渠道后续分别验证。MVP 未支持的赠与、退款、迁移等功能须明确列出且无旁路，不借省略实现声称完整兼容。
 - 声明：遵守 Naming 1.0，实现、协议和白皮书版本分别声明。测试币结果、生产交易、跨实现互操作与市场验证分别报告。
 
-### Evidence log
-
-- 2026-09-27：用户撤销“约五分钟”作为 MVP 演示与验收门槛，并要求修复策划中的任意 90 秒离线窗口。演示视频可剪辑；功能验收继续依据真实交易、许可及客户端证据。同步 MVP 范围、产品策划、商业验收计划和白皮书，不改变协议运行规则。
-
-- 2026-09-18：按用户要求把正式 `specification/` 收敛为 Core、Commerce、Marketplace、Naming 四份 Markdown。Issue #6 曾写入的 DEC-0030 与独立 MVP Transfer Profile 因授权和需求追溯不足撤下；其内容不得作为已接受协议规则。Commerce 的整数算例纠错保留，不改变 DEC-0028 公式。经用户批准，Core v0.2 的原 107 个语义案例全部保留，另增 5 个管理操作与迁移目标边界案例；新增覆盖不改变 Core 版本或扩展到 Commerce／Marketplace。
-
-- 2026-09-15：用户授权按 Issue #5 自主完成文档架构与白皮书重构。新增文档地图、研究归属和发布流程；仅纠正 Core 的历史产物定位及 Core-next 的已决定／未决定状态，保留 DEC-0028／0029、NAMING 和技术规范的已接受语义。本轮没有新增协议决策；当前职责以 `DOCUMENTATION_MAP.md` 为准，发布证据保存在发布清单中。
-
-- 2026-09-14：用户批准两条自审评论的修订。明确 MVP 开发者分成采用同事务足额入库的待领取模式，受益权不可任意撤销，卖方仍实际收款；明确发行方／授权销售方提交首购报价、付款人确认、结算合约核验支付并原子绑定 B。同步 Commerce、Marketplace、MVP 及 CF-11 至 CF-17 验收预期；不表示已实现或已运行测试。
-
-- 2026-09-14：用户就 Issue #3／#4 批准原子交易、成交价内分成、旧离线凭证边界及自主研究方案，并授权文书工作。新增 0028／0029，更新商业规则、MVP 范围及验收计划；实验配置不转为通用参数，线上 issue 的实现验收尚未完成。
-
-
-- 2026-09-14：用户纠正“交接”定位并授权正式规范写作；将 NAMING.md 改为生效规范，补入白皮书命名与兼容性正文，统一入口和品牌规则。
-
-- 2026-09-13：用户明确实现与协议的关系，批准兼容自行声明及版本区分，并要求商业公司独立开链改名；随后授权直接落地本轮讨论。长篇 ChatGPT 交接稿仅为讨论输入，未逐项采纳其架构及指令。
-
-- 2026-09-11：用户批准白皮书升为 v0.3 审阅稿，并要求修正标题、目录和引用颜色及“不详”占位。同步维护版本说明、生成模板与引用样式；按 GitHub 当前 issue 验收条件核对完成范围。
-
-- 2026-09-11：用户对独立评审逐项作出九项批注裁决，授权补充授权衔接、链选择、转售收益和赠与运行语义，明确不改名、不加入无条件赠与、生产验证不属于白皮书工作。对应修改限于文档与配套参考设计；未执行协议实现、真实交易或新增协议测试。
-
-- 2026-09-10：用户完成协议问答对齐后明确授权文字工作。将 0018–0023 写入白皮书及配套规范，权限差异单列后续 Core 扩展要求；未授权的签名主体、首购拒收路径及附着内容去向保持未决。未修改 Core v0.2 或原测试，未实现支付、赠与、收费或豁免合约。
-
-- 2026-09-09：用户明确授权先核对当前文件与 issue，再直接完成白皮书编辑、去重与结构整理，并建立二级退款／结算框架。新增上述两项原则记录和配套草案；只有基本信任模型或 Core 权限变更才另行裁决。Core v0.2 保持不变，线上 issue 未回写，未执行真实交易或新增协议测试。0015 的“先选择 issue”是历史待决状态，本轮已获范围明确的后续授权。
-
-- 2026-09-07：用户批准 Issue #2 的“社区与采用路径”正文写入 Markdown 及其他输出。采用路线为玩家需求与独立开发者试点并行，参考生态形成后再推进大型平台采用；`OGOP Compatible` 的具体最低要求和测试仍待单独定义，不构成认证制度或已运行试点。
-- 2026-09-07：用户提供 OGOP PNG 并批准白色封面、去除封面 BY OGO 与口号；作者署名 GHOST_AKU，邮箱 ghost.aku.ai@gmail.com。图像原样保存为 `brand/ogop-cover-logo.png`。这不是项目或组织改名。
-- 2026-09-07：Issue #1 已形成游戏级开放时间与订单级普通退款路径互斥的候选正文。用户只批准先写入 Markdown 查看差异，再决定是否正式纳入；不得据此修改 Core 或把候选规则计入 107 个已验证案例。
-- 2026-09-06：用户要求轻量研究 0004／0005，控制时间和计算资源；完成约定范围的名称／平台／包名／RDAP 域名初筛，并采用轻量许可政策。封面方向用户回复“待会说”，本次暂停封面修改。
-- 2026-09-06：用户批准将 Core v0.2 与 P1 0002／0003 整合为白皮书 v0.2 审阅稿。四种格式和参考文献同步完成，构建与结构检查通过；沿用停止逐页视觉检查的要求。Core 与 P0 模型未变；未新增正式法律政策、许可裁决或生产就绪声明。
-- 2026-09-06：用户授权“批准完成02、03”。`research/p1-2026-09-06/` 已交付先例比较、指定法律补证和退款模型（18 条人工场景）。现有技术不支持把 NFT 许可／离线借用单独称为原创；退款债务与 Core 处分权限分离。主动授权条款和商业流程是本次提案，不追溯标为 Accepted 合同政策，不代表法律上线批准；命名与范围未变。
-- 2026-09-06：用户授权“我们先完成 P0 吧”。`specification/core.md` 已交付信任/状态模型草案；107 个语义案例在两个不共享判定代码的模型中通过。新增设备登记、冷却和迁移细节是本次工程草案，不追溯标为此前 Accepted 决策；当前验证范围与结果见 `validation/core-v0.2/scope.md` 和 `validation/core-v0.2/report.md`。
-- 2026-09-07：GitHub 记录两个 OPEN Issue：#1 初始转让锁、#2 社区优先采用路径。两者仍以 GitHub Issue 和本文件的证据记录为准；Issue 内容不自动构成已批准的 Core、白皮书或品牌改动。
-- ChatGPT 对话《制作买断制游戏》：原始愿景、DRM、NFT、设备、本地凭证、存档、品牌、OGO Key、命名和许可讨论。
-- ChatGPT 对话《比较分发成本》：自营与平台成本、社交媒体获客、税务、MoR、开放生态和适配器边界。
-- `research/peer-reviews/2026-09-04-external-peer-review-original.md`：独立同行评审原文。
-- `whitepaper/references.bib` 与 `whitepaper/sources.md`：已有外部证据库。
-- Git commits `d77ca95`、`4af3e4a`：OGOP by OGO 命名迁移和旧内部标识清理。
-
 ## English
 
-The Chinese section is the current maintained baseline; this English section is its translation. The translation does not change this document's version, status, or protocol decisions.
-
-This file records decisions that have been confirmed and that subsequent threads MUST NOT overturn unilaterally. Candidate ideas and unresolved questions are not placed under “decided.”
-
-This document preserves approval rationales, supersession relationships, and history; it does not replace the current specification text. See the [documentation map](DOCUMENTATION_MAP.md#english) for applicable sources and conflict handling. DEC-0027 has been carried into [Naming 1.0](specification/naming.md#english), DEC-0028 into [Commerce §5](specification/commerce.md#53-primary-purchase-basis-calculation-and-allocation), and DEC-0029 into the [MVP scope](implementation/mvp.md). Old formulas, old phases, and items that were unresolved at the time in the history below MUST be read together with explicit supersession relationships.
+See the [documentation map](DOCUMENTATION_MAP.md#english) for scope. DEC-0027 has been carried into [Naming 1.0](specification/naming.md#english), DEC-0028 into [Commerce §5](specification/commerce.md#53-primary-purchase-basis-calculation-and-allocation), and DEC-0029 into the [MVP scope](implementation/mvp.md).
 
 ### OGOP-DEC-0001: Formal name
 
@@ -350,22 +299,20 @@ This document preserves approval rationales, supersession relationships, and his
 
 - Status: Recorded, unresolved (2026-09-07)
 - Decision: record GitHub Issue #1 (initial transfer lock) and #2 (community-first adoption) as candidate inputs for the next phase; neither is an approved change to Core, the whitepaper, or the brand.
-- Evidence: the GitHub API currently shows `GHOST-AKU` as the author of both; repository metadata does not distinguish direct creation by the user from creation through ChatGPT. The original Issue text remains on GitHub, and the handoff document records only its scope and boundaries.
-- Sequence: in the next thread, the user first selects the priority Issue; before that choice, do not implement, write back, or create additional governance services.
 
 ### OGOP-DEC-0016: Original-purchase refunds and resale eligibility
 
 - Status: Accepted direction (2026-09-09); concrete interfaces and tests remain to be implemented.
 - Decision: retain a formally disclosed release-time baseline for the game/version and an independent ordinary original-purchase-refund lifecycle for each order. An ordinary transfer requires at the same time that the product be open, that the ordinary path for that order has exited, and that no valid Owner refund-processing restriction exists.
 - Authority: a refund-processing restriction comes from explicit authorization by the current Owner and has a cap committed in advance; it is not extended at will by internal store state. Normal use remains available during the wait. After resale, the ordinary path for the original order remains closed; other contractual remedies, statutory remedies, and chargebacks are handled independently, and a subsequent dispute does not automatically freeze or destroy a downstream License.
-- Version: what was confirmed in this round is the design direction the user required to be preserved; it does not retroactively modify Core v0.2 or the existing 107 cases. The minimum holding period after mint proposed in #1 is not the baseline adopted by the current text.
+- Version: Core v0.2 retains its transfer rules. The minimum holding period after mint proposed in #1 was not adopted.
 
 ### OGOP-DEC-0017: Separation of original purchase, secondary settlement, and optional returns
 
 - Status: Accepted principle (2026-09-09); the marketplace profile and compatibility requirements are engineering drafts awaiting validation.
 - Decision: the primary market handles ordinary original-purchase refund eligibility; the secondary market gives priority to correctness of transaction fulfillment and settlement; a return after completion is an optional marketplace service, not a Core right of every License. Reduce the need for after-the-fact refunds through correct settlement where possible.
-- Boundary: this round adds no runtime payment trust root, issuer recall right, or administrator freeze authority; a new reverse transfer does not restore historical authorizations or the original transaction's original-purchase refund right.
-- Placement: the whitepaper explains the design; the Commerce Adapter carries detailed funds and original-purchase rules; the Marketplace Profile carries the secondary flow. The atomic reference, fiat-protection arrangement, state names, and compatibility minimums are engineering recommendations of this round and are not marked as implemented or finally frozen.
+- Boundary: the design adds no runtime payment trust root, issuer recall right, or administrator freeze authority; a new reverse transfer does not restore historical authorizations or the original transaction's original-purchase refund right.
+- Placement: the whitepaper explains the design; the Commerce Adapter carries detailed funds and original-purchase rules; the Marketplace Profile carries the secondary flow. The atomic reference, fiat-protection arrangement, state names, and compatibility minimums are engineering recommendations.
 
 ### OGOP-DEC-0018: Continuing ownership, content, and exit delivery
 
@@ -423,15 +370,14 @@ This document preserves approval rationales, supersession relationships, and his
 - Adopted: add the rationale for choosing among a signed database, consortium registry, and public chain, as well as the net effect of resale on original-purchase contribution, secondary share, follow-on consumption, and incremental cost; scenarios and calculations are not presented as empirical evidence.
 - Gifts: reject adding an unconditional gift channel. Anti-arbitrage is the motivation, while time-limited recall and transfer-out restrictions are the means; fee exemptions do not exempt the conditions, and the text does not claim that hidden sales have been eliminated.
 - Layering: retain the existing whitepaper, Core extension, Commerce, and Marketplace structure. The whitepaper explains motivations and boundaries; the runtime reference design goes into the Core extension. Third-party implementation, deployment, security audit, and market validation belong to subsequent implementation and are not part of this whitepaper task.
-- Runtime draft: the user approved refinement of gift runtime and recall semantics; this round proposed a reference design using Owner device authorization, device start signatures, public-state checks, and continuing-session handling. This approval does not mean that message encoding, check parameters, or new compatibility rules have been frozen, and it does not constitute a change to Core v0.2 or the 107 cases.
+- Gift runtime draft: the Owner authorizes a device, the device signs a launch proof, and the client checks public state. Message encoding, check parameters and compatibility rules remain open.
 
 ### OGOP-DEC-0025: Whitepaper v0.3 and neutral document styling
 
 - Status: Accepted (2026-09-11).
-- Version: the user explicitly chose to advance the whitepaper to a v0.3 review draft, recording substantive expansion of the three transfer types, gifts, the commerce model, and independent-review revisions. Core v0.2-draft.1, the 107 cases, and the versions of the supporting specifications are maintained separately; the whitepaper version increase does not mean implementation or verification is complete.
+- Version: Whitepaper v0.3 documented the three transfer types, gifts, the commercial model and revisions following independent review.
 - Display: PDF and Word titles, tables of contents, and citations are uniformly black while retaining link function; Word theme colors that would override explicit colors are cleared, and table headers use neutral gray. The original brand images are unchanged.
 - Citations: use one numbered citation style; sources with an actual publication date retain that date, web pages without one display the existing access date, no “unknown” placeholder is used, and access dates are not presented as publication dates.
-- Issues: the user authorized checking and closing completed items. Against the live acceptance criteria, #1 still lacked a new executable vector and #2 still lacked complete, publicly available, versioned compatibility minimums, so both remained OPEN; subsequent production work was not made a prerequisite for this whitepaper repair.
 
 ### OGOP-DEC-0026: Naming, implementation versions, and independent-chain identity
 
@@ -445,7 +391,6 @@ This document preserves approval rationales, supersession relationships, and his
 ### OGOP-DEC-0027: Naming rules take effect as a formal protocol specification
 
 - Status: Effective (2026-09-14); supersedes 0026's characterization as a handoff document and its statement that the independent-chain criterion was undecided.
-- Authorization: the user explicitly required the discussed content to be written directly as formally effective protocol content rather than as a handoff memorandum.
 - Specification: [Naming](specification/naming.md#english) 1.0 is a normative component of the protocol. It governs protocol/implementation identity, separate version declarations, scope and evidence for compatibility claims, handling of deviations, and the naming obligations for independent chains and incompatible protocol forks.
 - Independent chain: offered as an independent network and establishing its own accepted state history and network governance or consensus arrangement, including a new ledger or a fork with independently maintained history; deployment of nodes or clients on the same network is not in itself an independent chain.
 - Effective boundary: the formal effect of the rules and production validation are stated separately; existing Core state semantics, License rights, and the 107 cases are not changed. This specification does not establish OIP/ORC numbering, classification, or approval processes.
@@ -468,41 +413,3 @@ This document preserves approval rationales, supersession relationships, and his
 - Acceptance: demonstrate an actual successful transaction, failed rollback, and the old-credential boundary; after stopping the store service, retain chain access and verify independent activation. A demonstration video may be edited; its length is not a functional acceptance condition, and the complete execution and failure evidence must remain reviewable. Collect at least one round of structured criticism from an external experience as the basis for further expansion.
 - Sequence: first a local development chain, then a public testnet and external experience; real payment channels are verified separately afterward. Gift, refund, migration, and other features not supported by the MVP MUST be listed clearly and have no bypass; omitted implementation is not used to claim full compatibility.
 - Claim: comply with Naming 1.0 and declare implementation, protocol, and whitepaper versions separately. Report test-token results, production transactions, cross-implementation interoperability, and market validation separately.
-
-### Evidence log
-
-- 2026-09-27: The user removed “about five minutes” as an MVP demonstration and acceptance threshold and requested correction of the arbitrary 90-second offline window in the product plan. A demonstration video may be edited; functional acceptance still rests on real transaction, License, and client evidence. The MVP scope, product plan, commerce acceptance plan, and whitepaper were aligned without changing protocol runtime rules.
-
-- 2026-09-18: at the user's request, the formal `specification/` set was narrowed to four Markdown files: Core, Commerce, Marketplace, and Naming. DEC-0030 and the standalone MVP Transfer Profile introduced by Issue #6 were withdrawn because authorization and requirements traceability were insufficient; their content MUST NOT be treated as accepted protocol rules. The correction to the Commerce integer example was retained and does not change the DEC-0028 formula. With user approval, all of Core v0.2's original 107 semantic cases were retained and five cases covering administrative operations and migration-target boundaries were added; this additional coverage does not change the Core version or extend it to Commerce/Marketplace.
-
-- 2026-09-15: the user authorized autonomous completion of the documentation architecture and whitepaper restructuring under Issue #5. A documentation map, research ownership, and release process were added; only the historical-artifact characterization of Core and the decided/undecided status of Core-next were corrected, while the accepted semantics of DEC-0028/0029, NAMING, and the technical specifications were preserved. This round added no protocol decision; current responsibilities are governed by `DOCUMENTATION_MAP.md`, and release evidence is preserved in the release checklist.
-
-- 2026-09-14: the user approved revisions for two self-review comments. It was clarified that the MVP developer share uses a claimable-balance model fully deposited in the same transaction, with beneficial rights not arbitrarily revocable and with the seller still actually paid; it was also clarified that the issuer/authorized seller submits the original-purchase quote, the payer confirms it, and the settlement contract verifies actual payment and atomically binds B. Commerce, Marketplace, the MVP, and the CF-11 through CF-17 acceptance expectations were aligned; this does not mean implementation or tests were run.
-
-- 2026-09-14: for Issue #3/#4, the user approved atomic transactions, developer share within the transaction price, the old-offline-credential boundary, and the autonomous research plan, and authorized documentation work. 0028/0029 were added, and the commerce rules, MVP scope, and acceptance plan were updated; the experimental configuration was not converted into a general parameter, and implementation acceptance for the online issues had not been completed.
-
-- 2026-09-14: the user corrected the “handoff” positioning and authorized formal specification writing; `NAMING.md` was changed into an effective specification, naming and compatibility text was added to the whitepaper, and entry points and brand rules were unified.
-
-- 2026-09-13: the user clarified the relationship between implementation and protocol, approved compatibility self-declaration and version separation, and required a commercial company's separate chain to be renamed; the user then authorized direct implementation of that round's discussion. The long ChatGPT handoff draft was only discussion input, and its architecture and instructions were not adopted item by item.
-
-- 2026-09-11: the user approved advancing the whitepaper to a v0.3 review draft and required corrections to title, table of contents, citation colors, and “unknown” placeholders. Version notes, generation templates, and citation styles were maintained in sync; completed scope was checked against the current GitHub Issue acceptance criteria.
-
-- 2026-09-11: the user made nine item-by-item rulings on the independent review and authorized additions on authorization continuity, chain choice, resale proceeds, and gift runtime semantics, while specifying no renaming, no unconditional gifts, and that production validation was outside the whitepaper work. Corresponding changes were limited to documents and supporting reference designs; no protocol implementation, real transaction, or new protocol test was performed.
-
-- 2026-09-10: after completing protocol Q&A alignment, the user explicitly authorized text work. 0018–0023 were written into the whitepaper and supporting specifications, and authority differences were listed separately as requirements for a later Core extension; the unauthorized signer, original-gift rejection path, and destination of attached content remained unresolved. Core v0.2 and the original tests were not modified, and no payment, gift, fee, or exemption contract was implemented.
-
-- 2026-09-09: the user explicitly authorized first checking the current files and Issues and then directly completing whitepaper editing, deduplication, and structural organization, and establishing a secondary refund/settlement framework. The two principles above and supporting drafts were added; only a basic trust-model or Core-authority change required another ruling. Core v0.2 remained unchanged, no online Issue was written back, and no real transaction or new protocol test was performed. The instruction in 0015 to “select the Issue first” was a historical unresolved state; this round had later authorization with explicit scope.
-
-- 2026-09-07: the user approved adding the “community and adoption path” text from Issue #2 to the Markdown and other outputs. The adoption route combines player demand with independent-developer pilots, then advances adoption by large platforms after a reference ecosystem emerges; the concrete minimum requirements and tests for `OGOP Compatible` remained to be defined separately and did not constitute a certification system or a pilot already in operation.
-- 2026-09-07: the user provided the OGOP PNG and approved a white cover with BY OGO and the slogan removed; the author credit is GHOST_AKU and the email is ghost.aku.ai@gmail.com. The image was preserved unchanged as `brand/ogop-cover-logo.png`. This was not a project or organization rename.
-- 2026-09-07: Issue #1 had produced candidate text making the game-level opening time and order-level ordinary refund path mutually exclusive. The user approved only writing it into the Markdown first to review the diff, and would later decide whether to adopt it formally; it MUST NOT on that basis modify Core or count the candidate rule among the 107 verified cases.
-- 2026-09-06: the user requested lightweight research for 0004/0005 with bounded time and compute resources; the agreed preliminary screening of names/platforms/package names/RDAP domains was completed, and the lightweight licensing policy was adopted. The user's response on the cover direction was “discuss later,” so cover changes were paused in that round.
-- 2026-09-06: the user approved integrating Core v0.2 and P1 0002/0003 into a whitepaper v0.2 review draft. Four formats and references were synchronized, and build and structural checks passed; the instruction to stop page-by-page visual inspection remained in effect. Core and the P0 model were unchanged; no formal legal policy, licensing adjudication, or production-readiness claim was added.
-- 2026-09-06: the user authorized “approve completion of 02 and 03.” `research/p1-2026-09-06/` delivered precedent comparison, specified legal supplementation, and a refund model (18 manually authored scenarios). Existing technology did not support describing an NFT License/offline loan by itself as original; refund debt was separated from Core disposition authority. The proactive authorization terms and commerce flow were proposals of that round, not retroactively marked as Accepted contract policy, and did not represent legal approval for launch; naming and scope were unchanged.
-- 2026-09-06: the user authorized “let's complete P0 first.” `specification/core.md` delivered a trust/state-model draft; 107 semantic cases passed in two models that did not share decision code. The newly added device registration, cooldown, and migration details were engineering drafts from that round and were not retroactively marked as previously Accepted decisions; current validation scope and results are in `validation/core-v0.2/scope.md` and `validation/core-v0.2/report.md`.
-- 2026-09-07: GitHub recorded two OPEN Issues: #1 initial transfer lock and #2 community-first adoption path. They remain governed by their GitHub Issues and the evidence record in this file; Issue content does not automatically constitute an approved Core, whitepaper, or brand change.
-- ChatGPT conversation “制作买断制游戏” (“Making a Buy-to-Own Game”): original vision and discussions of DRM, NFT, devices, local credentials, saves, brand, OGO Key, naming, and licensing.
-- ChatGPT conversation “比较分发成本” (“Comparing Distribution Costs”): self-distribution and platform costs, customer acquisition through social media, tax, MoR, open ecosystem, and adapter boundaries.
-- `research/peer-reviews/2026-09-04-external-peer-review-original.md`: original independent peer review.
-- `whitepaper/references.bib` and `whitepaper/sources.md`: existing external evidence library.
-- Git commits `d77ca95` and `4af3e4a`: OGOP by OGO naming migration and cleanup of old internal identifiers.

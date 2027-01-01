@@ -22,14 +22,14 @@ Open Gaming Oasis (OGO) maintains OGOP, an open protocol for buy-to-own video ga
 
 ## Current Status
 
-[Naming 1.0](specification/naming.md#english) is in effect. [Core 0.2](specification/core.md#english), [Commerce 0.1](specification/commerce.md#english) and [Marketplace 0.1](specification/marketplace.md#english) are drafts. Whitepaper v0.3 is open for review. The priority is a local demo and external feedback under [Issue #3](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3). The full game and wallet workflow still awaits acceptance.
+[Naming 1.0](specification/naming.md#english) is in effect. [Core 0.2](specification/core.md#english), [Commerce 0.1](specification/commerce.md#english) and [Marketplace 0.1](specification/marketplace.md#english) are drafts. The priority is a local demo and external feedback under [Issue #3](https://github.com/GHOST-AKU/open-game-ownership-protocol/issues/3). The full game and wallet workflow still awaits acceptance.
 
 ## Where to Start
 
 | Goal | Entry point |
 |---|---|
 | Learn about OGOP | [Official website](https://ghost-aku.github.io/ogop-site/) · [Website source](https://github.com/GHOST-AKU/ogop-site) |
-| Understand what a player buys | [English whitepaper](whitepaper/ogop-independent-game-ownership.en.pdf) · [中文 PDF](whitepaper/ogop-independent-game-ownership.pdf) · [Research report](whitepaper/README.md#english) |
+| Understand what a player buys | [English whitepaper](whitepaper/ogop-independent-game-ownership.en.pdf) · [中文 PDF](whitepaper/ogop-independent-game-ownership.pdf) · [Research report](research/comprehensive-report/README.md#english) |
 | Try the Windows prerelease | [Download OGOP Blocks alpha.2](https://github.com/GHOST-AKU/open-game-ownership-protocol/releases/tag/ogop-blocks-v0.2.0-alpha.2) · [Installation and checksums](implementation/releases/ogop-blocks-v0.2.0-alpha.2.md) |
 | Run the 0.2.0-dev source | [Local MVP](prototype/activation/README.md) · [Mobile wallet pairing](tools/activation-wallet/SHOP.md#手机钱包购买与游戏激活) is available in source only and absent from alpha.2 |
 | Check progress and remaining work | [Current status](implementation/current-status.md#english) · [MVP scope](implementation/mvp.md) · [Commerce acceptance plan](implementation/commerce-marketplace-plan.md) |

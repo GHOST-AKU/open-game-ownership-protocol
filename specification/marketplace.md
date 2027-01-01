@@ -4,8 +4,6 @@
 
 ## 中文
 
-中文部分是当前维护基准；后附英文翻译。翻译不改变本文版本、状态或协议决定。
-
 文档 ID：`OGOP-PROFILE-MARKETPLACE-0001`。版本：`0.1-draft.4`。日期：2026-09-15。
 
 状态：二级市场设计草案；结算最低保护、三类转移和赠与方向已确认，精确接口仍待实现，尚无生产合约或支付集成结果。本文件复用 [Commerce Adapter Specification](commerce.md) 的订单、对账、收费与首购历史规则。
@@ -196,8 +194,6 @@ SETTLED 关闭本次 ordinary secondary settlement refund（普通结算失败�
 没有新增冻结、支付接入或生产兼容结论。早期版本变化保留于 Git 历史。
 
 ## English
-
-The Chinese section is the current maintained baseline; this English section is its translation. The translation does not change this document's version, status, or protocol decisions.
 
 Document ID: `OGOP-PROFILE-MARKETPLACE-0001`. Version: `0.1-draft.4`. Date: 2026-09-15.
 

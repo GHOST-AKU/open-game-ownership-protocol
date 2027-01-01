@@ -6,8 +6,6 @@
 
 ## 中文
 
-本节中文文本是本规范的维护基准。后附英文为忠实翻译；翻译不改变本规范的版本、状态或政策，若两种语言存在差异，以中文为准。
-
 版本：1.0。状态：正式生效。生效日期：2026-09-14。
 
 本规范是 OGOP 的规范性组成部分，适用于协议名称、实现与发行版名称、版本标识、兼容性声明及独立链身份。本文中的“必须”“不得”为强制要求，“可以”为允许行为。本文版本仅标识本规范，不代表 OGOP 协议、Core 或实现升级。
@@ -78,8 +76,6 @@ OIP 与 ORC 的分类、编号、批准及修订机制不在本规范中设立�
 本规范自所载生效日期起作为 OGOP 名称及兼容性声明的现行依据。既有发行版的技术判定仍依据其明确声明的规范版本，不能借本规范改写既有 License 权利或历史测试结论。后续修改须更新本规范版本并记录变更；白皮书对上述规则作解释性陈述，精确判定以本规范为准。
 
 ## English
-
-The Chinese section is the maintained source of this specification. This English section is a faithful translation; the translation does not change the version, status, or policy of this specification, and the Chinese text controls in case of any discrepancy.
 
 Version: 1.0. Status: In force. Effective date: 2026-09-14.
 

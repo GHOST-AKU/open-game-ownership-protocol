@@ -10,15 +10,15 @@ from pathlib import Path
 import importlib.metadata
 
 ROOT = Path(__file__).resolve().parents[1]
-STEM = 'whitepaper/open-game-ownership-protocol-whitepaper'
-INPUTS = [STEM + '.md', 'whitepaper/references.bib', 'whitepaper/ogop-numeric.csl',
-          'whitepaper/pandoc-latex-template.tex', 'whitepaper/pandoc-print.html',
+STEM = 'research/comprehensive-report/ogop-research-report'
+INPUTS = [STEM + '.md', 'research/comprehensive-report/references.bib', 'research/comprehensive-report/ogop-numeric.csl',
+          'research/comprehensive-report/pandoc-latex-template.tex', 'research/comprehensive-report/pandoc-print.html',
           'tools/print_whitepaper.py', 'tools/publication_fonts.py', 'tools/translations/zh.yaml', 'brand/ogop-cover-logo.png',
           'tools/whitepaper-tables.lua', 'tools/publication-links.lua',
           'tools/style_docx.py', 'tools/build_pdf.ps1', 'tools/build_docx.ps1',
           'tools/build_release.ps1', 'tools/release_manifest.py']
 OUTPUTS = [STEM + suffix for suffix in ['.tex', '.pdf', '.docx']]
-MANIFEST = ROOT / 'whitepaper/release-manifest.json'
+MANIFEST = ROOT / 'research/comprehensive-report/release-manifest.json'
 PENDING = ROOT / 'tmp/release-inputs.json'
 
 def digest(path):
@@ -36,7 +36,7 @@ def source_metadata():
     for key,field in [('date','editorial_date'),('version','display_version')]:
         match=re.search(r'^'+key+r':\s*"([^"]+)"\s*$',source,re.M)
         if not match:
-            raise ValueError('Missing whitepaper front-matter field: '+key)
+            raise ValueError('Missing report front-matter field: '+key)
         values[field]=match.group(1)
     return values
 
@@ -99,7 +99,7 @@ def main():
     metadata=source_metadata()
     print_report = json.loads((FONTS.parent / 'print.json').read_text(encoding='utf-8'))
     data = {
-        'document': 'OGOP whitepaper', 'version': 'v0.3', 'status': 'review draft',
+        'document': 'OGOP comprehensive research report', 'version': '2026-12', 'status': 'research',
         'verification_scope': 'current-inputs',
         'editorial_date': metadata['editorial_date'], 'source_commit': commit,
         'source_path': STEM + '.md',
@@ -120,7 +120,6 @@ def main():
                       weight: digest(FONTS / f'SourceHanSansCN-{weight}.ttf')
                       for weight in ('Regular', 'Bold')}},
         'reproducibility': 'Same source and toolchain reproduce content; PDF/DOCX metadata and font/runtime versions can change output bytes. Hashes identify this build.',
-        'visual_qa': 'No visual inspection performed. Text, structure and hashes only.'
     }
     MANIFEST.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     print('PASS: release manifest written')
